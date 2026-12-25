@@ -1,0 +1,145 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+loom {
+    mods { "zombie" { sourceSet sourceSets.main } }
+}
+
+def generatedAssets = layout.buildDirectory.dir("generated/zero-hour-assets")
+
+tasks.register("generateZeroHourAssets") {
+    outputs.dir(generatedAssets)
+    doLast {
+        File root = generatedAssets.get().asFile
+        def labels = [
+            v9:"V-9", k47:"K-47", m60:"M-60", m24:"M-24", s14:"S-14", h50:"H-50",
+            p12:"P-12", d12:"D-12", a12:"A-12", ammo:"Universal Cartridge",
+            iron_shard:"Iron Shard", tomato_can:"Canned Tomatoes", meat_can:"Canned Meat",
+            hardtack:"Hardtack", raw_stew:"Uncooked Meat Stew", meat_stew:"Hearty Meat Stew",
+            bandage:"Bandage", blank_syringe:"Empty Syringe", blood_syringe:"Infected Blood Sample",
+            suppressant:"Infection Suppressant", mutant_flesh:"Mutant Tissue",
+            stabilizer:"Expansion Agent", engineering_table:"Engineering Workbench",
+            engine:"Motorcycle Engine", motorcycle:"Motorcycle"
+        ]
+        def weapons = ["v9","k47","m60","m24","s14","h50","p12","d12","a12"] as Set
+        labels.each { id, label ->
+            File itemDef = new File(root, "assets/zombie/items/${id}.json")
+            itemDef.parentFile.mkdirs()
+            itemDef.text = groovy.json.JsonOutput.toJson([model:[type:"minecraft:model", model:"zombie:item/${id}"]])
+            File modelFile = new File(root, "assets/zombie/models/item/${id}.json")
+            modelFile.parentFile.mkdirs()
+            modelFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                parent: (weapons.contains(id) || ["motorcycle","engine","engineering_table"].contains(id)) ? "minecraft:item/handheld" : "minecraft:item/generated",
+                textures:[layer0:"zombie:item/${id}"]
+            ]))
+
+            def img = new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = img.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            def dark = new java.awt.Color(20,23,24)
+            def steel = new java.awt.Color(57,63,64)
+            def edge = new java.awt.Color(120,119,105)
+            def wood = new java.awt.Color(77,53,38)
+            def red = new java.awt.Color(154,35,30)
+            def glass = new java.awt.Color(44,82,83)
+            def brass = new java.awt.Color(170,129,54)
+            g.setColor(new java.awt.Color(0,0,0,0)); g.fillRect(0,0,64,64)
+            if (weapons.contains(id)) {
+                int barrel = id=="h50" ? 43 : (id=="m60" ? 38 : (id=="m24" || id=="s14" ? 40 : 30))
+                int y=30
+                g.setColor(dark); g.fillRect(4,y+7,barrel+20,7)
+                g.setColor(steel); g.fillRect(15,y,barrel,9)
+                g.setColor(edge); g.fillRect(17,y+1,barrel-5,2)
+                g.setColor(wood); g.fillRect(4,y+3,11,10)
+                g.setColor(dark); g.fillRect(12,y+11,7,12)
+                g.setColor(steel); g.fillRect(25,y+8,5,12)
+                g.setColor(dark); g.fillRect(28,y+7,8,5)
+                if (["p12","d12","a12"].contains(id)) { g.setColor(edge); g.fillRect(17,y-4,barrel-3,3) }
+                if (!["m24","s14","h50"].contains(id)) {
+                    g.setColor(dark); g.fillRect(24,y-8,14,4)
+                    g.setColor(glass); g.fillRect(27,y-7,8,2)
+                    g.setColor(red); g.fillRect(30,y-9,2,2)
+                } else {
+                    g.setColor(dark); g.fillRect(32,y-6,14,5)
+                    g.setColor(glass); g.fillRect(35,y-5,8,3)
+                }
+                g.setColor(brass); g.fillRect(27,y+13,3,4)
+            } else {
+                g.setColor(dark)
+                switch(id) {
+                    case "ammo": g.fillRect(25,10,14,44); g.setColor(brass); g.fillRect(27,8,10,10); break
+                    case "iron_shard": g.fillRect(14,18,36,28); g.setColor(edge); g.fillRect(18,14,24,8); break
+                    case "tomato_can": case "meat_can": g.fillRect(17,10,30,44); g.setColor(id=="tomato_can"?red:wood); g.fillRect(20,15,24,33); g.setColor(edge); g.fillRect(17,10,30,5); break
+                    case "hardtack": g.setColor(wood); g.fillRect(14,18,36,28); g.setColor(brass); g.fillRect(18,22,7,7); g.fillRect(34,34,8,7); break
+                    case "raw_stew": case "meat_stew": g.setColor(steel); g.fillRect(15,23,34,24); g.setColor(wood); g.fillRect(20,29,8,8); g.fillRect(35,30,8,8); break
+                    case "bandage": g.setColor(new java.awt.Color(156,148,126)); g.fillRect(12,22,40,20); g.setColor(red); g.fillRect(30,26,4,12); break
+                    case "blank_syringe": case "blood_syringe": g.setColor(edge); g.fillRect(12,29,40,7); g.fillRect(8,27,5,11); g.setColor(id=="blood_syringe"?red:glass); g.fillRect(18,30,25,5); break
+                    case "suppressant": case "stabilizer": g.setColor(glass); g.fillRect(22,14,20,38); g.setColor(edge); g.fillRect(24,10,16,6); g.setColor(id=="suppressant"?red:brass); g.fillRect(24,31,16,17); break
+                    case "mutant_flesh": g.setColor(red); g.fillRect(15,18,34,30); g.setColor(dark); g.fillRect(20,22,7,7); g.fillRect(37,35,8,7); break
+                    case "engineering_table": g.setColor(steel); g.fillRect(12,17,40,25); g.setColor(dark); g.fillRect(16,42,5,10); g.fillRect(43,42,5,10); break
+                    case "engine": g.setColor(steel); g.fillRect(14,19,36,30); g.setColor(dark); g.fillRect(21,14,22,8); g.setColor(brass); g.fillRect(25,26,14,13); break
+                    case "motorcycle": g.setColor(dark); g.fillRect(10,35,44,5); g.fillRect(14,26,8,16); g.fillRect(43,26,8,16); g.setColor(steel); g.fillRect(21,24,22,10); g.setColor(red); g.fillRect(30,19,12,5); break
+                }
+            }
+            g.dispose()
+            File png = new File(root, "assets/zombie/textures/item/${id}.png")
+            png.parentFile.mkdirs()
+            javax.imageio.ImageIO.write(img, "png", png)
+        }
+        File lang = new File(root, "assets/zombie/lang/ko_kr.json")
+        lang.parentFile.mkdirs()
+        lang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
+            labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
+        ))
+    }
+}
+
+sourceSets.main.resources.srcDir(generatedAssets)
+tasks.named("processResources") {
+    dependsOn("generateZeroHourAssets")
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = "UTF-8"
+}
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    withSourcesJar()
+}
+
+tasks.register("resourcePackZip", Zip) {
+    dependsOn("generateZeroHourAssets")
+    archiveFileName = "ZeroHour_Resource_Pack_26.3.zip"
+    destinationDirectory = layout.buildDirectory.dir("distributions")
+    from("resource-pack/pack.mcmeta")
+    from(generatedAssets)
+}
+tasks.register("worldPackZip", Zip) {
+    archiveFileName = "ZeroHour_World_Pack_26.3.zip"
+    destinationDirectory = layout.buildDirectory.dir("distributions")
+    from("world-template/datapacks")
+}
+tasks.register("completePackZip", Zip) {
+    dependsOn("remapJar", "resourcePackZip", "worldPackZip")
+    archiveFileName = "ZeroHour_26.3_Complete_Pack.zip"
+    destinationDirectory = layout.buildDirectory.dir("distributions")
+    from(tasks.named("remapJar")) { into("mods") }
+    from(layout.buildDirectory.file("distributions/ZeroHour_Resource_Pack_26.3.zip")) { into("resourcepacks") }
+    from(layout.buildDirectory.file("distributions/ZeroHour_World_Pack_26.3.zip")) { into("world-packs") }
+    from("INSTALL_KO.txt")
+}
+tasks.named("build") { finalizedBy("completePackZip") }

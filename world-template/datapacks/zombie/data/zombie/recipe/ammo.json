@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["S", "I"],
+  "key": {
+    "S": {"item": "zombie:iron_shard"},
+    "I": {"item": "minecraft:iron_ingot"}
+  },
+  "result": {"id": "zombie:ammo", "count": 4}
+}

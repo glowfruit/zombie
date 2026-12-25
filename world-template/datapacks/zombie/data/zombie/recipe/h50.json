@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["III","RCS","ISI"],"key":{"I":{"item":"minecraft:iron_block"},"R":{"item":"minecraft:spyglass"},"C":{"item":"minecraft:crossbow"},"S":{"item":"minecraft:stick"}},"result":{"id":"zombie:h50","count":1}}

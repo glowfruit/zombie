@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["III","IFI","SSS"],"key":{"I":{"item":"minecraft:iron_ingot"},"F":{"item":"minecraft:furnace"},"S":{"item":"minecraft:smooth_stone"}},"result":{"id":"zombie:engine","count":1}}

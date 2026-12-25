@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "zombie:tomato_can"},
+    {"item": "zombie:meat_can"}
+  ],
+  "result": {"id": "zombie:raw_stew", "count": 1}
+}
