@@ -1,21 +1,29 @@
 ZERO HOUR: Infection Protocol — Minecraft Java 26.4.1 / Fabric
 
-중요: 이제 ZIP에 실제 월드 세이브가 포함됩니다.
-1. ZIP을 풀어 ZeroHour_Ashfall_World_26.4.1.zip 파일을 찾습니다.
-2. 이 월드 ZIP을 .minecraft/saves 안에 그대로 복사합니다. ZIP 내부 최상위 폴더가 ZERO_HOUR_Ashfall 이어야 합니다.
-3. Fabric Loader 0.20.1 이상과 Fabric API 0.170.1+26.4.1을 설치합니다.
-4. mods 폴더의 zero-hour-0.2.0.jar를 .minecraft/mods에 넣습니다.
-5. resourcepacks 폴더의 ZeroHour_Resource_Pack_26.4.1.zip을 .minecraft/resourcepacks에 넣고 활성화합니다.
-6. 게임을 실행하고 싱글플레이에서 ZERO_HOUR_Ashfall 월드를 선택합니다.
+월드가 싱글플레이 목록에 나오게 설치하는 방법
+1. GitHub Actions 산출물 ZIP을 다운로드하고 압축을 풉니다.
+2. 그 안의 ZERO_HOUR_Ashfall_World_26.4.1.zip을 다시 압축 해제합니다.
+3. 압축을 푼 ZERO_HOUR_Ashfall 폴더를 .minecraft/saves 안에 넣습니다.
+4. 최종 경로가 .minecraft/saves/ZERO_HOUR_Ashfall/level.dat 가 되어야 합니다. region 폴더와 datapacks 폴더도 같은 ZERO_HOUR_Ashfall 폴더 안에 있어야 합니다.
+5. Fabric Loader 0.20.1 이상을 Minecraft 26.4.1에 설치합니다.
+6. Complete Pack의 mods 폴더에서 zero-hour-0.2.0.jar와 fabric-api-0.170.1+26.4.1.jar를 .minecraft/mods에 넣습니다.
+7. resourcepacks 폴더의 ZeroHour_Resource_Pack_26.4.1.zip을 .minecraft/resourcepacks에 넣고 게임 설정에서 활성화합니다.
+8. Minecraft 26.4.1 Fabric 프로필로 실행하고 싱글플레이에서 ZERO_HOUR_Ashfall을 선택합니다.
 
-별도 데이터팩만 설치하려는 경우:
-월드 폴더/datapacks/zombie 안에 pack.mcmeta와 data 폴더가 있어야 합니다. ZIP 파일을 datapacks 폴더 안에 두는 방식도 가능합니다. ZIP이 saves 폴더에 있다고 월드로 표시되지는 않습니다.
+중요
+- 월드 ZIP은 압축 파일 자체를 saves에 넣는 것이 아닙니다. 압축을 풀어 level.dat가 월드 폴더 바로 안에 있어야 합니다.
+- 데이터팩은 이미 월드의 datapacks/zombie 안에 포함되어 있습니다. 별도로 설치할 필요가 없습니다.
+- 처음 빌드 때 월드 생성 서버가 setup/start 함수를 실행하고 저장하므로, 새 월드에서 다시 실행할 필요가 없습니다.
+- 30,000,000 × 30,000,000은 월드 경계입니다. 전체 면적이 사전 생성된 것이 아니라 15개 도시 거점과 주변 지역이 실제로 미리 생성되어 있습니다.
 
-월드 생성 기준
-- 실제 level.dat 및 지역 파일(region)을 포함한 Minecraft 월드 세이브입니다.
-- 30,000,000 × 30,000,000은 월드 경계이며, 그 전체가 미리 만들어진 지도는 아닙니다.
-- 도시 중심지 및 시작 마을은 월드에 미리 배치하고, 나머지 지형은 플레이하며 생성됩니다.
+현재 작동하는 기능
+- 9종 총기 아이템, 좌클릭 사격, 공통 탄약 소비, 무기별 발사 간격과 내구도.
+- 우클릭 기본 조준(Spyglass 동작 기반), 스나이퍼 피해/사거리 구분.
+- 토마토/고기 통조림, 건빵, 스튜, 붕대, 주사기, 억제제, 치료제 아이템.
+- 감염체 우클릭 혈액 채취, 감염 확률, 분당 침식, 억제제, 치료제 사용 및 7일 격리 대기.
+- 15개 도시 거점, 435개 건물 외형/상자, 연결 도로, 강, 부서진 철교, 산악 지형, 자동차 잔해.
+- 5개 보스 시설, 보스 소환, 근접 패턴, 하수인 소환, 격리실 잠금 해제.
+- 64×64 아이템 텍스처와 좀비 계열 텍스처.
 
-현재 구현 범위와 제한
-- 구현: Fabric 26.4.1 기반 모드, 9종 총기 아이템, 공통 탄약, 생존/치료 재료, 64×64 아이템 텍스처, 제작법, 월드 시작 설정, 시작 마을/도시 중심 구조물, 데이터팩 퀘스트/스폰 함수.
-- 프로토타입/미완성: 3D 손 모델과 정교한 총기 애니메이션, 완전한 10종 전용 몹 모델/AI, 5종 보스 고유 패턴과 잠금 방 보상, 15개 도시의 대규모 실내 구조, 정식 감염/엔딩 컷신, 오토바이 엔티티 물리/연료.
+아직 완성되지 않은 부분
+실제 3D 총기 손 모델/애니메이션, 레드닷과 4배율 전용 조준 HUD, 10종 좀비의 독립 3D 모델/AI/고유 사운드, 보스바 체력 동기화와 정교한 보스 페이즈, 모든 건물의 세밀한 실내 인테리어/전리품 확률, 오토바이 2인승/연료/주행 물리, 타워 레이저와 엔딩 컷신은 완성되지 않았습니다. 현재 보스와 좀비는 일부 바닐라 엔티티를 기반으로 한 동작 프로토타입입니다.
