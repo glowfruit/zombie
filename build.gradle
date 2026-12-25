@@ -161,7 +161,9 @@ tasks.register("generateZeroHourAssets") {
         }
         File english = new File(root, "assets/zombie/lang/en_us.json")
         english.parentFile.mkdirs()
-        english.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(\n            labels.collectEntries { k,v -> ["item.zombie.\${k}":v] }\n        ))
+        english.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
+            labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
+        ))
     }
 }
 
