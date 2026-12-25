@@ -29,7 +29,7 @@ tasks.register("generateZeroHourAssets") {
             hardtack:"Hardtack", raw_stew:"Uncooked Meat Stew", meat_stew:"Hearty Meat Stew",
             bandage:"Bandage", blank_syringe:"Empty Syringe", blood_syringe:"Infected Blood Sample",
             suppressant:"Infection Suppressant", mutant_flesh:"Mutant Tissue",
-            stabilizer:"Expansion Agent", engineering_table:"Engineering Workbench",
+            stabilizer:"Expansion Agent", cure:"Final Antidote", engineering_table:"Engineering Workbench",
             engine:"Motorcycle Engine", motorcycle:"Motorcycle", city_map:"City Route Map"
         ]
         def weapons = ["v9","k47","m60","m24","s14","h50","p12","d12","a12"] as Set
@@ -102,6 +102,49 @@ tasks.register("generateZeroHourAssets") {
         lang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
             labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
         ))
+        // Original 64x64 pixel-art infected body skins for the zombie family.
+        def palettes = [
+            zombie:[new java.awt.Color(92,112,66),new java.awt.Color(53,71,45),new java.awt.Color(115,36,31)],
+            husk:[new java.awt.Color(155,132,91),new java.awt.Color(92,76,57),new java.awt.Color(121,48,35)],
+            drowned:[new java.awt.Color(53,108,105),new java.awt.Color(29,64,69),new java.awt.Color(132,45,43)],
+            zombie_villager:[new java.awt.Color(89,111,77),new java.awt.Color(50,64,49),new java.awt.Color(111,37,32)]
+        ]
+        palettes.each { variant, palette ->
+            def skin = new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def sg = skin.createGraphics()
+            def base = palette[0], shade = palette[1], wound = palette[2]
+            sg.setColor(new java.awt.Color(0,0,0,0)); sg.fillRect(0,0,64,64)
+            // Head UV islands, with blood-dark eye sockets and cracked mouth.
+            sg.setColor(base); sg.fillRect(0,0,32,16)
+            sg.setColor(shade); sg.fillRect(8,8,8,8); sg.fillRect(16,8,8,8)
+            sg.setColor(java.awt.Color.BLACK); sg.fillRect(9,10,2,2); sg.fillRect(19,10,2,2)
+            sg.setColor(new java.awt.Color(190,183,151)); sg.fillRect(12,13,8,2)
+            sg.setColor(wound); sg.fillRect(6,5,4,2); sg.fillRect(23,3,5,3)
+            // Torso / arms / legs UV regions.
+            sg.setColor(base); sg.fillRect(16,16,24,16); sg.fillRect(40,16,16,16); sg.fillRect(0,16,16,16)
+            sg.setColor(shade); sg.fillRect(20,20,8,12); sg.fillRect(32,20,8,12); sg.fillRect(44,20,4,12)
+            sg.setColor(base); sg.fillRect(0,32,16,16); sg.fillRect(16,32,16,16); sg.fillRect(32,32,16,16); sg.fillRect(48,32,16,16)
+            sg.setColor(shade); sg.fillRect(4,34,8,12); sg.fillRect(20,34,8,12); sg.fillRect(36,34,8,12); sg.fillRect(52,34,8,12)
+            // Irregular wounds, stitches and decay marks.
+            sg.setColor(wound)
+            for (int n=0; n<30; n++) {
+                int x = (n*17 + variant.length()*7) % 64
+                int y = 16 + ((n*11 + variant.length()*3) % 32)
+                sg.fillRect(x,y,1+(n%3),1+(n%2))
+            }
+            sg.setColor(new java.awt.Color(176,164,130))
+            for (int n=0; n<12; n++) {
+                int x = (n*7+19)%64, y = 20+(n*5)%26
+                sg.fillRect(x,y,3,1)
+            }
+            sg.dispose()
+            File skinFile = new File(root, "assets/minecraft/textures/entity/zombie/${variant}.png")
+            skinFile.parentFile.mkdirs()
+            javax.imageio.ImageIO.write(skin, "png", skinFile)
+        }
+        File english = new File(root, "assets/zombie/lang/en_us.json")
+        english.parentFile.mkdirs()
+        english.text = lang.text
     }
 }
 
