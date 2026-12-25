@@ -31,6 +31,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.GameType;
 import org.slf4j.Logger;
@@ -195,7 +198,7 @@ public final class ZeroHour implements ModInitializer {
         ItemStack weapon = player.getMainHandItem();
         if (!(weapon.getItem() instanceof GunItem gun)) return;
 
-        long now = player.server.overworld().getGameTime();
+        long now = player.level().getGameTime();
         String reloadPrefix = "zh_reload_finish_" + gun.gunId() + "_";
         if (longTag(player, reloadPrefix, -1L) >= now) return;
 
@@ -225,9 +228,15 @@ public final class ZeroHour implements ModInitializer {
                     (player.getRandom().nextFloat() - 0.5F) * spread * 2.0F
             ).normalize();
 
+            Vec3 end = start.add(direction.scale(maxRange));
+            BlockHitResult wallHit = level.clip(new ClipContext(
+                    start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
+            ));
+            double clearRange = wallHit.getType() == HitResult.Type.BLOCK
+                    ? start.distanceTo(wallHit.getLocation()) : maxRange;
             AABB search = player.getBoundingBox()
-                    .expandTowards(direction.scale(maxRange))
-                    .inflate(2.0D + maxRange * spread);
+                    .expandTowards(direction.scale(clearRange))
+                    .inflate(2.0D + clearRange * spread);
             var targets = level.getEntitiesOfClass(LivingEntity.class, search,
                     target -> target.isAlive() && target != player && !(target instanceof Player));
             LivingEntity closest = null;
@@ -237,7 +246,7 @@ public final class ZeroHour implements ModInitializer {
             for (LivingEntity target : targets) {
                 Vec3 delta = target.getEyePosition().subtract(start);
                 double distance = delta.length();
-                if (distance < 0.1D || distance > maxRange) continue;
+                if (distance < 0.1D || distance > clearRange) continue;
                 if (direction.dot(delta.scale(1.0D / distance)) >= cone && distance < closestDistance) {
                     closest = target;
                     closestDistance = distance;
