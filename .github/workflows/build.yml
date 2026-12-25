@@ -37,6 +37,7 @@ jobs:
           test -s build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
           test -s build/distributions/ZeroHour_Data_Pack_26.4.1.zip
           test -s build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip
+          test -s build/distributions/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip
           test -s build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
           unzip -t build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
           unzip -t build/distributions/ZeroHour_Data_Pack_26.4.1.zip
@@ -45,8 +46,14 @@ jobs:
           python3 - <<'PY'
           import zipfile
           world = "build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip"
+          saves = "build/distributions/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip"
           pack = "build/distributions/ZeroHour_26.4.1_Complete_Pack.zip"
           with zipfile.ZipFile(world) as z:
+              names = set(z.namelist())
+              assert "ZERO_HOUR_Ashfall/level.dat" in names
+              assert any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
+              assert "ZERO_HOUR_Ashfall/datapacks/zombie/pack.mcmeta" in names
+          with zipfile.ZipFile(saves) as z:
               names = set(z.namelist())
               assert "ZERO_HOUR_Ashfall/level.dat" in names
               assert any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
@@ -57,6 +64,7 @@ jobs:
               assert "resourcepacks/ZeroHour_Resource_Pack_26.4.1.zip" in names
               assert "data-packs/ZeroHour_Data_Pack_26.4.1.zip" in names
               assert "worlds/ZERO_HOUR_Ashfall_World_26.4.1.zip" in names
+              assert "worlds/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip" in names
               assert any(n.startswith("mods/fabric-api-") and n.endswith(".jar") for n in names)
           print("Verified: real save has level.dat + region/*.mca + installed datapack.")
           PY
