@@ -73,7 +73,7 @@ def rcon_connect():
     for _ in range(60):
         try:
             sock = socket.create_connection(("127.0.0.1", RCON_PORT), timeout=5)
-            sock.settimeout(180)
+            sock.settimeout(900)
             send_packet(sock, 71, 3, RCON_PASSWORD)
             response_id, _, message = receive_packet(sock)
             if response_id == -1:
