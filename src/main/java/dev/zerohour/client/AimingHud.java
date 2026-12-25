@@ -19,13 +19,26 @@ public final class AimingHud {
 
     private static void render(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || !mc.player.isUsingItem()) return;
-
-        ItemStack used = mc.player.getUseItem();
-        if (!(used.getItem() instanceof GunItem gun)) return;
+        if (mc.player == null) return;
 
         int cx = mc.getWindow().getGuiScaledWidth() / 2;
         int cy = mc.getWindow().getGuiScaledHeight() / 2;
+
+        if (mc.player.getMainHandItem().getItem() instanceof GunItem heldGun) {
+            int remaining = ZeroHourClient.reloadTicksRemaining(mc);
+            if (remaining > 0) {
+                int barWidth = 88;
+                float progress = 1.0F - remaining / (float) heldGun.reloadTicks();
+                graphics.fill(cx - barWidth / 2, cy + 38, cx + barWidth / 2, cy + 42, 0xCC17191A);
+                graphics.fill(cx - barWidth / 2 + 1, cy + 39,
+                        cx - barWidth / 2 + 1 + (int) ((barWidth - 2) * progress), cy + 41, 0xFFE0A45B);
+                graphics.text(mc.font, "RELOADING", cx - 28, cy + 27, 0xFFFFD6A0);
+            }
+        }
+
+        if (!mc.player.isUsingItem()) return;
+        ItemStack used = mc.player.getUseItem();
+        if (!(used.getItem() instanceof GunItem gun)) return;
 
         if (!gun.isSniper()) {
             // Red-dot optic: compact emitter dot with four short hash marks.
