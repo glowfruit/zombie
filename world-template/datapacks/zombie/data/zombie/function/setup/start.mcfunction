@@ -1,10 +1,7 @@
 worldborder center 0 0
 worldborder set 30000000 1
 difficulty normal
-gamerule doMobSpawning false
-gamerule doDaylightCycle true
-gamerule doWeatherCycle true
-gamerule commandBlockOutput false
+gamerule spawn_mobs false
 time set midnight
 weather rain 600000
 setworldspawn -8000 66 2000
