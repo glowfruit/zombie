@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"item":"zombie:blood_syringe"},
+    {"item":"zombie:suppressant"},
+    {"item":"zombie:mutant_flesh"},
+    {"item":"zombie:stabilizer"}
+  ],
+  "result": {"id":"zombie:cure","count":1}
+}

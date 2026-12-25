@@ -1,4 +1,3 @@
 scoreboard objectives add zh_clock dummy
-scoreboard objectives add zh_boss dummy
 scoreboard objectives add zh_quest dummy
-scoreboard players set #spawn zh_clock 0
+execute unless score #init zh_quest matches 1 run function zombie:setup/initialize

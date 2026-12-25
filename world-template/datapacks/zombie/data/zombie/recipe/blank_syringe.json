@@ -1,10 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [" I ", " G ", " S "],
-  "key": {
-    "I": {"item": "zombie:iron_shard"},
-    "G": {"item": "minecraft:glass"},
-    "S": {"item": "minecraft:iron_ingot"}
+  "type":"minecraft:crafting_shaped",
+  "category":"misc",
+  "pattern":[" I "," G "," S "],
+  "key":{
+    "I":{"item":"zombie:iron_shard"},
+    "G":{"item":"minecraft:glass"},
+    "S":{"item":"minecraft:iron_ingot"}
   },
-  "result": {"id": "zombie:blank_syringe", "count": 1}
+  "result":{"id":"zombie:blank_syringe","count":1}
 }

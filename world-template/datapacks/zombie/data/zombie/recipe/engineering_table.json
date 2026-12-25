@@ -1,10 +1,11 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": ["SSS", "ITI", "III"],
-  "key": {
-    "S": {"item": "minecraft:smooth_stone"},
-    "I": {"item": "minecraft:iron_ingot"},
-    "T": {"item": "minecraft:crafting_table"}
+  "type":"minecraft:crafting_shaped",
+  "category":"misc",
+  "pattern":["SSS","ITI","III"],
+  "key":{
+    "S":{"item":"minecraft:smooth_stone"},
+    "I":{"item":"minecraft:iron_ingot"},
+    "T":{"item":"minecraft:crafting_table"}
   },
-  "result": {"id": "zombie:engineering_table", "count": 1}
+  "result":{"id":"zombie:engineering_table","count":1}
 }

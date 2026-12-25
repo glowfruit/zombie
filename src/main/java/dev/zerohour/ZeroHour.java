@@ -1,54 +1,340 @@
 package dev.zerohour;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.GameType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public final class ZeroHour implements ModInitializer {
     public static final String MOD_ID = "zombie";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static final Item V9 = item("v9", 1);
-    public static final Item K47 = item("k47", 1);
-    public static final Item M60 = item("m60", 1);
-    public static final Item M24 = item("m24", 1);
-    public static final Item S14 = item("s14", 1);
-    public static final Item H50 = item("h50", 1);
-    public static final Item P12 = item("p12", 1);
-    public static final Item D12 = item("d12", 1);
-    public static final Item A12 = item("a12", 1);
+    public static final Item V9 = gun("v9", 800, false);
+    public static final Item K47 = gun("k47", 1100, false);
+    public static final Item M60 = gun("m60", 1600, false);
+    public static final Item M24 = gun("m24", 700, true);
+    public static final Item S14 = gun("s14", 1000, true);
+    public static final Item H50 = gun("h50", 500, true);
+    public static final Item P12 = gun("p12", 750, false);
+    public static final Item D12 = gun("d12", 450, false);
+    public static final Item A12 = gun("a12", 900, false);
+
     public static final Item AMMO = item("ammo", 64);
     public static final Item IRON_SHARD = item("iron_shard", 64);
-    public static final Item TOMATO_CAN = item("tomato_can", 16);
-    public static final Item MEAT_CAN = item("meat_can", 16);
-    public static final Item HARDTACK = item("hardtack", 64);
+    public static final Item TOMATO_CAN = food("tomato_can", 16, 5, 0.30F, false);
+    public static final Item MEAT_CAN = food("meat_can", 16, 8, 0.375F, false);
+    public static final Item HARDTACK = food("hardtack", 64, 2, 0.25F, true);
     public static final Item RAW_STEW = item("raw_stew", 16);
-    public static final Item MEAT_STEW = item("meat_stew", 16);
-    public static final Item BANDAGE = item("bandage", 16);
+    public static final Item MEAT_STEW = food("meat_stew", 16, 9, 0.5556F, false);
+    public static final Item BANDAGE = register("bandage", new BandageItem(properties("bandage").stacksTo(16)));
     public static final Item BLANK_SYRINGE = item("blank_syringe", 16);
     public static final Item BLOOD_SYRINGE = item("blood_syringe", 16);
-    public static final Item SUPPRESSANT = item("suppressant", 16);
+    public static final Item SUPPRESSANT = register("suppressant", new SuppressantItem(properties("suppressant").stacksTo(16)));
     public static final Item MUTANT_FLESH = item("mutant_flesh", 16);
     public static final Item STABILIZER = item("stabilizer", 16);
+    public static final Item CURE = register("cure", new CureItem(properties("cure").stacksTo(1)));
     public static final Item ENGINEERING_TABLE = item("engineering_table", 64);
     public static final Item ENGINE = item("engine", 1);
     public static final Item MOTORCYCLE = item("motorcycle", 1);
+    public static final Item CITY_MAP = register("city_map", new RouteMapItem(properties("city_map").stacksTo(1)));
+
+    private static final Map<UUID, Long> LAST_SHOT = new HashMap<>();
+    private static final Map<UUID, Float> LAST_HEALTH = new HashMap<>();
+
+    private static Item.Properties properties(String path) {
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(MOD_ID, path));
+        return new Item.Properties().setId(key);
+    }
+
+    private static Item register(String path, Item value) {
+        return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, path), value);
+    }
 
     private static Item item(String path, int stackSize) {
-        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, path);
-        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-        Item value = new Item(new Item.Properties().setId(key).stacksTo(stackSize));
-        return Registry.register(BuiltInRegistries.ITEM, id, value);
+        return register(path, new Item(properties(path).stacksTo(stackSize)));
+    }
+
+    private static Item food(String path, int stackSize, int nutrition, float saturation, boolean fast) {
+        FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
+        if (fast) food.fast();
+        return register(path, new Item(properties(path).stacksTo(stackSize).food(food.build())));
+    }
+
+    private static Item gun(String path, int durability, boolean sniper) {
+        return register(path, new GunItem(properties(path).stacksTo(1).durability(durability), sniper));
     }
 
     @Override
     public void onInitialize() {
-        LOGGER.info("ZERO HOUR: Infection Protocol item registry initialized.");
+        PayloadTypeRegistry.playC2S().register(GunFirePayload.TYPE, GunFirePayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(GunFirePayload.TYPE, (payload, context) -> fire(context.player()));
+
+        UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+            ItemStack held = player.getItemInHand(hand);
+            if (!level.isClientSide && held.is(BLANK_SYRINGE)
+                    && entity instanceof Zombie zombie && zombie.isAlive()) {
+                held.shrink(1);
+                ItemStack sample = new ItemStack(BLOOD_SYRINGE);
+                if (!player.getInventory().add(sample)) player.drop(sample, false);
+                player.sendSystemMessage(Component.literal("감염체 혈액을 주사기에 채취했다."));
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
+        });
+
+        ServerTickEvents.END_SERVER_TICK.register(ZeroHour::tickInfection);
+        LOGGER.info("ZERO HOUR 0.2.0 for Minecraft 26.4.1 loaded.");
+    }
+
+    private static void fire(ServerPlayer player) {
+        ItemStack weapon = player.getMainHandItem();
+        if (!(weapon.getItem() instanceof GunItem)) return;
+        ServerLevel level = player.serverLevel();
+        long now = level.getGameTime();
+        long previous = LAST_SHOT.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2);
+        if (now - previous < fireDelay(weapon)) return;
+        LAST_SHOT.put(player.getUUID(), now);
+
+        if (!consumeAmmo(player)) {
+            player.displayClientMessage(Component.literal("탄약이 없다."), true);
+            return;
+        }
+
+        Vec3 start = player.getEyePosition();
+        Vec3 direction = player.getLookAngle().normalize();
+        double maxRange = range(weapon);
+        AABB search = player.getBoundingBox().expandTowards(direction.scale(maxRange)).inflate(2.0D);
+        var targets = level.getEntitiesOfClass(LivingEntity.class, search,
+                target -> target.isAlive() && target != player && !(target instanceof Player));
+        LivingEntity closest = null;
+        double closestDistance = Double.MAX_VALUE;
+        double cone = isSniper(weapon) ? 0.9992D : (isShotgun(weapon) ? 0.91D : 0.984D);
+
+        for (LivingEntity target : targets) {
+            Vec3 delta = target.getEyePosition().subtract(start);
+            double distance = delta.length();
+            if (distance < 0.1D || distance > maxRange) continue;
+            if (direction.dot(delta.scale(1.0D / distance)) >= cone && distance < closestDistance) {
+                closest = target;
+                closestDistance = distance;
+            }
+        }
+
+        if (closest != null) {
+            double amount = damage(weapon);
+            if (isShotgun(weapon)) amount *= Math.max(0.25D, 1.0D - closestDistance / maxRange * 0.65D);
+            closest.hurt(level.damageSources().playerAttack(player), (float) amount);
+            level.sendParticles(ParticleTypes.CRIT, closest.getX(), closest.getEyeY(), closest.getZ(),
+                    isShotgun(weapon) ? 9 : 3, 0.12D, 0.12D, 0.12D, 0.02D);
+        }
+
+        level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
+                SoundSource.PLAYERS, 0.85F, 0.72F + player.getRandom().nextFloat() * 0.18F);
+        level.sendParticles(ParticleTypes.SMOKE, start.x + direction.x * 0.7D,
+                start.y + direction.y * 0.7D, start.z + direction.z * 0.7D,
+                2, 0.025D, 0.025D, 0.025D, 0.01D);
+
+        weapon.setDamageValue(weapon.getDamageValue() + 1);
+        if (weapon.getDamageValue() >= weapon.getMaxDamage()) {
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.displayClientMessage(Component.literal("총기가 파손되었다."), true);
+        }
+    }
+
+    private static boolean consumeAmmo(ServerPlayer player) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack.is(AMMO)) {
+                stack.shrink(1);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isSniper(ItemStack stack) {
+        return stack.getItem() instanceof GunItem gun && gun.isSniper();
+    }
+
+    private static boolean isShotgun(ItemStack stack) {
+        return stack.is(P12) || stack.is(D12) || stack.is(A12);
+    }
+
+    private static int fireDelay(ItemStack stack) {
+        if (stack.is(V9)) return 2;
+        if (stack.is(K47)) return 3;
+        if (stack.is(M60) || stack.is(A12)) return 1;
+        if (stack.is(S14)) return 4;
+        if (stack.is(P12)) return 9;
+        if (stack.is(D12)) return 16;
+        if (stack.is(M24)) return 18;
+        return 28;
+    }
+
+    private static double damage(ItemStack stack) {
+        if (stack.is(V9)) return 5;
+        if (stack.is(K47)) return 8;
+        if (stack.is(M60)) return 6;
+        if (stack.is(M24)) return 22;
+        if (stack.is(S14)) return 14;
+        if (stack.is(H50)) return 30;
+        if (stack.is(P12)) return 16;
+        if (stack.is(D12)) return 20;
+        if (stack.is(A12)) return 12;
+        return 4;
+    }
+
+    private static double range(ItemStack stack) {
+        if (stack.is(H50)) return 120;
+        if (stack.is(M24)) return 100;
+        if (stack.is(S14)) return 85;
+        if (stack.is(K47)) return 48;
+        if (stack.is(M60)) return 40;
+        if (stack.is(V9)) return 28;
+        if (stack.is(P12)) return 12;
+        if (stack.is(A12)) return 10;
+        return 8;
+    }
+
+    private static void tickInfection(MinecraftServer server) {
+        long worldTime = server.overworld().getDayTime();
+        boolean minute = worldTime % 1200L == 0L;
+        for (ServerLevel level : server.getAllLevels()) {
+            for (ServerPlayer player : level.players()) {
+                long respawnAt = longTag(player, "zh_respawn_at_", -1L);
+                if (respawnAt >= 0L && worldTime >= respawnAt) {
+                    clearInfection(player);
+                    player.setGameMode(GameType.SURVIVAL);
+                    player.setHealth(player.getMaxHealth());
+                    player.removeTag("zh_waiting_7d");
+                    player.displayClientMessage(Component.literal("7일이 지났다. 격리 후 생존 지점으로 돌아왔다."), false);
+                }
+
+                if (player.getTags().contains("zh_waiting_7d")) continue;
+                float health = player.getHealth();
+                float oldHealth = LAST_HEALTH.getOrDefault(player.getUUID(), health);
+                if (health < oldHealth && !player.getTags().contains("zh_infected")) {
+                    boolean attackedByZombie = !level.getEntitiesOfClass(Zombie.class,
+                            player.getBoundingBox().inflate(3.5D), Mob::isAlive).isEmpty();
+                    if (attackedByZombie) {
+                        int chance = Math.min(100, intTag(player, "zh_exposure_", 0) + 1 + player.getRandom().nextInt(4));
+                        setLongTag(player, "zh_exposure_", chance);
+                        if (player.getRandom().nextInt(100) < chance) {
+                            player.addTag("zh_infected");
+                            setLongTag(player, "zh_contamination_", 0);
+                            player.sendSystemMessage(Component.literal("감염되었다. 억제제 또는 치료제를 찾아야 한다."));
+                        }
+                    }
+                }
+                LAST_HEALTH.put(player.getUUID(), health);
+
+                if (!player.getTags().contains("zh_infected")) continue;
+                if (worldTime % 20L == 0L) {
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.DARKNESS, 40, 0, true, false, true));
+                }
+                if (minute) {
+                    if (player.getRandom().nextInt(100) < 5) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.NAUSEA, 100, 0));
+                    }
+                    if (player.getRandom().nextInt(100) < 7) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.POISON, 80, 0));
+                    }
+                    if (!player.getTags().contains("zh_suppressed")) {
+                        int contamination = intTag(player, "zh_contamination_", 0) + 1;
+                        setLongTag(player, "zh_contamination_", contamination);
+                        if (contamination >= 200) transformPlayer(player, worldTime);
+                    }
+                }
+            }
+        }
+    }
+
+    private static void transformPlayer(ServerPlayer player, long worldTime) {
+        if (player.getTags().contains("zh_waiting_7d")) return;
+        Zombie infected = EntityType.ZOMBIE.create(player.serverLevel());
+        if (infected != null) {
+            infected.setCustomName(Component.literal("감염된 " + player.getName().getString()));
+            infected.setCustomNameVisible(true);
+            infected.setPersistenceRequired();
+            infected.setPos(player.position());
+            infected.addTag("zh_former_player");
+            player.serverLevel().addFreshEntity(infected);
+        }
+        player.addTag("zh_waiting_7d");
+        setLongTag(player, "zh_respawn_at_", worldTime + 168000L);
+        player.setGameMode(GameType.SPECTATOR);
+        player.sendSystemMessage(Component.literal("침식이 한계에 도달했다. 7일 동안 격리된다."));
+    }
+
+    private static void clearInfection(ServerPlayer player) {
+        for (String tag : new ArrayList<>(player.getTags())) {
+            if (tag.equals("zh_infected") || tag.equals("zh_suppressed")
+                    || tag.startsWith("zh_exposure_") || tag.startsWith("zh_contamination_")
+                    || tag.startsWith("zh_respawn_at_")) player.removeTag(tag);
+        }
+        player.removeEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
+        player.removeEffect(net.minecraft.world.effect.MobEffects.NAUSEA);
+        player.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+    }
+
+    private static int intTag(Player player, String prefix, int fallback) {
+        long value = longTag(player, prefix, fallback);
+        return (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, value));
+    }
+
+    private static long longTag(Player player, String prefix, long fallback) {
+        for (String tag : player.getTags()) {
+            if (tag.startsWith(prefix)) {
+                try {
+                    return Long.parseLong(tag.substring(prefix.length()));
+                } catch (NumberFormatException ignored) {
+                    return fallback;
+                }
+            }
+        }
+        return fallback;
+    }
+
+    private static void setLongTag(Player player, String prefix, long value) {
+        for (String tag : new ArrayList<>(player.getTags())) {
+            if (tag.startsWith(prefix)) player.removeTag(tag);
+        }
+        player.addTag(prefix + value);
     }
 }

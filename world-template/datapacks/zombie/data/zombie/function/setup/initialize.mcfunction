@@ -1,0 +1,9 @@
+scoreboard players set #init zh_quest 1
+scoreboard players set #mapbuilt zh_quest 0
+scoreboard players set #army zh_quest 0
+scoreboard players set #factory zh_quest 0
+scoreboard players set #lab zh_quest 0
+scoreboard players set #capitol zh_quest 0
+scoreboard players set #hospital zh_quest 0
+scoreboard players set #spawn zh_clock 0
+scoreboard players set #bossclock zh_clock 0

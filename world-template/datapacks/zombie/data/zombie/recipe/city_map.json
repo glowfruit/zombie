@@ -1,0 +1,12 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "category":"misc",
+  "pattern":["PPP","TCS","PPP"],
+  "key":{
+    "P":{"item":"minecraft:paper"},
+    "T":{"item":"minecraft:clock"},
+    "C":{"item":"minecraft:compass"},
+    "S":{"item":"minecraft:ink_sac"}
+  },
+  "result":{"id":"zombie:city_map","count":1}
+}
