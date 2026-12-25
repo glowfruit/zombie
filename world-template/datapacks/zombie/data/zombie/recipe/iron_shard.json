@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "materials",
   "ingredients": [
     "minecraft:iron_nugget",
     "minecraft:iron_nugget"

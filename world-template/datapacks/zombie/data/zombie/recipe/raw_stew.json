@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "food",
   "ingredients": [
     "zombie:tomato_can",
     "zombie:meat_can"
