@@ -27,6 +27,17 @@ jobs:
           gradle-version: '9.9.4'
       - name: Compile Fabric mod and resource/data packs
         run: gradle --no-daemon clean build
+      - name: Upload installable mod and packs early
+        uses: actions/upload-artifact@v7
+        with:
+          name: ZERO-HOUR-26.4.1-Mod-And-Packs
+          if-no-files-found: error
+          retention-days: 90
+          path: |
+            build/libs/zero-hour-0.2.0.jar
+            build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
+            build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+            INSTALL_KO.txt
       - name: Generate real Fabric world save
         run: python3 tools/build_world_save.py
       - name: Verify JAR, resource pack, datapack, world save and combined package
