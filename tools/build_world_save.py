@@ -176,7 +176,7 @@ def main() -> None:
     log_path = SERVER_DIR / "world-build-server.log"
     with log_path.open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            ["java", "-Xms1G", "-Xmx5G", "-XX:+UseG1GC", "-jar", str(launch_jar), "nogui"],
+            ["java", "-Xms2G", "-Xmx7G", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=200", "-jar", str(launch_jar), "nogui"],
             cwd=SERVER_DIR, stdout=log, stderr=subprocess.STDOUT
         )
         try:
