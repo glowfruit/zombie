@@ -9,6 +9,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -29,6 +30,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import java.util.List;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -283,6 +285,14 @@ public final class ZeroHour implements ModInitializer {
         level.sendParticles(ParticleTypes.FLAME, start.x + baseDirection.x * 0.75D,
                 start.y + baseDirection.y * 0.75D, start.z + baseDirection.z * 0.75D,
                 gun.isShotgun() ? 3 : 1, 0.015D, 0.015D, 0.015D, 0.005D);
+
+        // A short-lived brass-coloured item particle gives non-shotgun weapons a visible ejected casing.
+        if (!gun.isShotgun()) {
+            Vec3 right = new Vec3(-baseDirection.z, 0.0D, baseDirection.x).normalize();
+            Vec3 casing = start.add(right.scale(0.28D)).add(0.0D, -0.08D, 0.0D);
+            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.GOLD_NUGGET),
+                    casing.x, casing.y, casing.z, 1, 0.025D, 0.025D, 0.025D, 0.11D);
+        }
 
         weapon.setDamageValue(weapon.getDamageValue() + 1);
         if (weapon.getDamageValue() >= weapon.getMaxDamage()) {
