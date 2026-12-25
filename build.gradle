@@ -139,8 +139,8 @@ tasks.register("completePackZip", Zip) {
     archiveFileName = "ZeroHour_26.4.1_Complete_Pack.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
     from(tasks.named("jar")) { into("mods") }
-    from(layout.buildDirectory.file("distributions/ZeroHour_Resource_Pack_26.3.zip")) { into("resourcepacks") }
-    from(layout.buildDirectory.file("distributions/ZeroHour_World_Pack_26.3.zip")) { into("data-packs") }
+    from(layout.buildDirectory.file("distributions/ZeroHour_Resource_Pack_26.4.1.zip")) { into("resourcepacks") }
+    from(layout.buildDirectory.file("distributions/ZeroHour_Data_Pack_26.4.1.zip")) { into("data-packs") }
     from("INSTALL_KO.txt")
 }
 tasks.named("build") { finalizedBy("completePackZip") }
