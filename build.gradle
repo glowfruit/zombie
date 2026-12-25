@@ -200,9 +200,10 @@ tasks.register("generateZeroHourAssets") {
         ]
         File lang = new File(root, "assets/zombie/lang/ko_kr.json")
         lang.parentFile.mkdirs()
-        lang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
-            koreanLabels.collectEntries { k,v -> ["item.zombie.${k}":v] }
-        ))
+        def koreanTranslations = koreanLabels.collectEntries { k,v -> ["item.zombie.${k}":v] }
+        koreanTranslations["key.zombie.reload"] = "재장전"
+        koreanTranslations["key.category.zombie.weapons"] = "무기"
+        lang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(koreanTranslations))
         // Original 64x64 pixel-art infected body skins for the zombie family.
         def palettes = [
             zombie:[new java.awt.Color(92,112,66),new java.awt.Color(53,71,45),new java.awt.Color(115,36,31)],
@@ -248,9 +249,10 @@ tasks.register("generateZeroHourAssets") {
         }
         File english = new File(root, "assets/zombie/lang/en_us.json")
         english.parentFile.mkdirs()
-        english.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
-            labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
-        ))
+        def englishTranslations = labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
+        englishTranslations["key.zombie.reload"] = "Reload"
+        englishTranslations["key.category.zombie.weapons"] = "Weapons"
+        english.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(englishTranslations))
     }
 }
 
