@@ -2,8 +2,11 @@
 
 ## Implemented in this build
 - Java 25 / Minecraft 26.4.1 / Fabric Loader 0.20.1 / Fabric API 0.170.1+26.4.1 build.
-- Nine registered weapon item IDs. Left-click sends a server-validated firing request; server checks inventory ammo, rate limits, approximate aim ray, damage, range and durability. All weapons consume the same ammo item.
-- Right-click aiming uses the native SpyglassItem behavior. Sniper items have higher damage/range and tighter hit cone; exact 4× optics vs red-dot HUD is not yet customized.
+- Nine registered firearm item IDs with generated low-poly 3D meshes and first-/third-person display transforms.
+- Left-click/hold firing is server-rate-limited. Each weapon has a magazine capacity; pressing R reserves universal ammo from the inventory and completes a timed reload. Empty magazines cannot fire.
+- Shotguns fire eight separately scattered hitscan pellets per shell. All weapon rays stop at solid block collision, so bullets do not pass through walls.
+- Client view recoil is weapon-specific and settles back after each shot. Muzzle smoke/flash and brass-coloured casing particles are emitted on firing.
+- Right-click aiming uses the SpyglassItem use state. Regular firearms show a red-dot reticle; sniper rifles use a 4× FOV and graduated scope reticle.
 - Food values: canned tomatoes 5 hunger/3 saturation, canned meat 8/6, hardtack 2/1 with fast eating, stew 9/10. Bandage heals 2 hearts.
 - Empty syringe can be used on a zombie to obtain an infected blood sample. Suppressant pauses contamination but leaves symptoms. Cure item removes infection status/effects.
 - Infection prototype: damage taken near zombies increases exposure chance by a random 1–4%; if infected, darkness is repeatedly applied, per-minute nausea/poison chance is checked, contamination increases by one per Minecraft minute. At 200, a named zombie is created and the player is held in spectator mode for seven Minecraft days before return.
@@ -15,8 +18,10 @@
 - Build-time 64×64 item icons and zombie/husk/drowned/villager-zombie family texture overrides.
 
 ## Prototype limitations / not complete
-- Guns are hitscan ray checks, not physical projectiles. The client uses SpyglassItem zoom for right-click; the requested red-dot reticle and true 4× sniper scope UI are not implemented separately. The three shotgun pellets/spread pattern is not simulated as a real multi-pellet cone.
-- Weapon models are generated 2D inventory icons, not custom animated first-person 3D models; reload/inspect/recoil/shell ejection animations and custom gunshot audio are absent.
+- Bullets remain server-side hitscan traces, not physical moving projectiles. Magazine counts are stored per player and weapon type, not per individual copy of a weapon.
+- Firearms use low-poly cuboid 3D item meshes, not detailed skinned weapon rigs. Reload timing is visible in the HUD, but there is no articulated hand/weapon reload or inspect animation.
+- Recoil is a client view kick with recovery; it is not a full animated weapon/arm rig. Brass casing ejection is currently a short-lived item particle, not a dedicated casing entity/model.
+- Weapon classes currently use different vanilla sound events/pitches. Custom-recorded firearm sound assets and layered indoor/outdoor sound attenuation are not complete.
 - Ten zombies are still mostly named vanilla entities, not ten original 3D mesh/texture/AI packages. Spawn templates are a functional first encounter pass, not final balanced creature behaviors.
 - Boss health bars are simple named bars, not yet synchronized to actual remaining HP. Boss encounters use the vanilla zombie/husk/drowned entities with potion effects; attack patterns are intentionally lightweight prototypes.
 - Generated buildings have exterior shells, repeated floor plates, glass windows and loot containers. They are not fully furnished interiors and every chest is not yet matched to a detailed shop/room-specific loot table.
