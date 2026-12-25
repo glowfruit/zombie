@@ -50,14 +50,12 @@ public final class ZeroHourClient implements ClientModInitializer {
                 recoilYawRecovery -= recovery;
             }
 
-            if (client.screen != null) return;
-
             if (RELOAD_KEY.consumeClick()) {
                 if (client.player.getMainHandItem().getItem() instanceof GunItem gun) {
                     ClientPlayNetworking.send(new GunReloadPayload(0));
                     localReloadFinishTick = client.level.getGameTime() + gun.reloadTicks();
                 } else {
-                    client.player.displayClientMessage(Component.literal("재장전할 총을 주무기에 들어야 한다."), true);
+                    client.player.sendOverlayMessage(Component.literal("재장전할 총을 주무기에 들어야 한다."));
                 }
             }
 
