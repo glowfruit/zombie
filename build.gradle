@@ -33,16 +33,103 @@ tasks.register("generateZeroHourAssets") {
             engine:"Motorcycle Engine", motorcycle:"Motorcycle", city_map:"City Route Map"
         ]
         def weapons = ["v9","k47","m60","m24","s14","h50","p12","d12","a12"] as Set
+        // Shared 64x64 material atlas for the 3D firearm meshes. Each 16px tile is one material.
+        def gunMaterialTiles = [
+            dark:[0,0], steel:[1,0], edge:[2,0], wood:[3,0],
+            black:[0,1], red:[1,1], glass:[2,1], brass:[3,1]
+        ]
+        def atlas = new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def atlasGraphics = atlas.createGraphics()
+        def materialColors = [
+            new java.awt.Color(24,27,29), new java.awt.Color(76,83,85),
+            new java.awt.Color(137,139,128), new java.awt.Color(91,61,42),
+            new java.awt.Color(9,12,14), new java.awt.Color(164,40,34),
+            new java.awt.Color(55,103,109), new java.awt.Color(177,139,65)
+        ]
+        materialColors.eachWithIndex { color, index ->
+            int x = (index % 4) * 16, y = (index.intdiv(4)) * 16
+            atlasGraphics.setColor(color); atlasGraphics.fillRect(x,y,16,16)
+            atlasGraphics.setColor(color.brighter()); atlasGraphics.fillRect(x,y,16,2)
+            atlasGraphics.setColor(color.darker()); atlasGraphics.fillRect(x,y+13,16,3)
+            atlasGraphics.setColor(new java.awt.Color(255,255,255,30))
+            atlasGraphics.drawLine(x+2,y+4,x+13,y+4)
+        }
+        atlasGraphics.dispose()
+        File atlasFile = new File(root, "assets/zombie/textures/item/gun_materials.png")
+        atlasFile.parentFile.mkdirs()
+        javax.imageio.ImageIO.write(atlas, "png", atlasFile)
         labels.each { id, label ->
             File itemDef = new File(root, "assets/zombie/items/${id}.json")
             itemDef.parentFile.mkdirs()
             itemDef.text = groovy.json.JsonOutput.toJson([model:[type:"minecraft:model", model:"zombie:item/${id}"]])
             File modelFile = new File(root, "assets/zombie/models/item/${id}.json")
             modelFile.parentFile.mkdirs()
-            modelFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
-                parent: (weapons.contains(id) || ["motorcycle","engine","engineering_table"].contains(id)) ? "minecraft:item/handheld" : "minecraft:item/generated",
-                textures:[layer0:"zombie:item/${id}"]
-            ]))
+            if (weapons.contains(id)) {
+                def elements = []
+                def addGunBox = { List from, List to, String material ->
+                    def tile = gunMaterialTiles[material]
+                    def uv = [tile[0] * 16, tile[1] * 16, (tile[0] + 1) * 16, (tile[1] + 1) * 16]
+                    def faces = [:]
+                    ["north","south","east","west","up","down"].each { face ->
+                        faces[face] = [uv:uv, texture:"#material"]
+                    }
+                    elements << [from:from, to:to, faces:faces]
+                }
+
+                // A real low-poly 3D firearm: barrel, receiver, stock, grip, magazine and optic.
+                addGunBox([0,7,7], [15,9,9], "steel")
+                addGunBox([2,6,5], [7,10,11], "dark")
+                addGunBox([6,5,4], [13,11,12], "steel")
+                addGunBox([12,6,6], [16,10,10], id in ["m24","s14","h50"] ? "dark" : "wood")
+                addGunBox([8,1,7], [10,6,10], "dark")
+                addGunBox([7,2,5], [10,6,11], "black")
+                addGunBox([9,4,11], [12,5,12], "black")
+                if (id in ["p12","d12","a12"]) {
+                    addGunBox([2,5,4], [8,7,12], "wood")
+                    addGunBox([3,4,5], [7,5,11], "brass")
+                }
+                if (id == "d12") {
+                    addGunBox([0,6,5], [15,7,7], "steel")
+                    addGunBox([0,9,5], [15,10,7], "steel")
+                }
+                if (id == "m60") {
+                    addGunBox([4,4,1], [9,9,4], "black")
+                    addGunBox([5,5,1], [8,8,2], "brass")
+                }
+                if (id in ["m24","s14","h50"]) {
+                    addGunBox([5,11,6], [11,14,10], "black")
+                    addGunBox([6,12,5], [10,13,11], "glass")
+                    addGunBox([5,11,5], [6,14,11], "steel")
+                    addGunBox([10,11,5], [11,14,11], "steel")
+                } else {
+                    addGunBox([6,11,6], [10,13,10], "black")
+                    addGunBox([7,12,5], [9,13,11], "red")
+                }
+                if (id == "h50") {
+                    addGunBox([0,6,6], [3,10,10], "steel")
+                    addGunBox([2,10,6], [5,12,10], "black")
+                }
+
+                def display = [
+                    thirdperson_righthand:[rotation:[0,-90,55], translation:[0,2.5,1.5], scale:[0.85,0.85,0.85]],
+                    thirdperson_lefthand:[rotation:[0,90,-55], translation:[0,2.5,1.5], scale:[0.85,0.85,0.85]],
+                    firstperson_righthand:[rotation:[0,-90,25], translation:[1.0,3.0,1.0], scale:[0.78,0.78,0.78]],
+                    firstperson_lefthand:[rotation:[0,90,-25], translation:[1.0,3.0,1.0], scale:[0.78,0.78,0.78]],
+                    gui:[rotation:[25,225,0], translation:[0,0,0], scale:[0.9,0.9,0.9]],
+                    ground:[translation:[0,2,0], scale:[0.65,0.65,0.65]],
+                    fixed:[rotation:[0,90,0], scale:[0.7,0.7,0.7]]
+                ]
+                modelFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    textures:[layer0:"zombie:item/${id}", material:"zombie:item/gun_materials"],
+                    elements:elements,
+                    display:display
+                ]))
+            } else {
+                modelFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    parent: (["motorcycle","engine","engineering_table"].contains(id)) ? "minecraft:item/handheld" : "minecraft:item/generated",
+                    textures:[layer0:"zombie:item/${id}"]
+                ]))
+            }
 
             def img = new java.awt.image.BufferedImage(64,64,java.awt.image.BufferedImage.TYPE_INT_ARGB)
             def g = img.createGraphics()
