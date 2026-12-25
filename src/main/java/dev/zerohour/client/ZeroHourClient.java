@@ -21,6 +21,8 @@ public final class ZeroHourClient implements ClientModInitializer {
 
     private static long nextShotTick;
     private static long localReloadFinishTick = -1L;
+    private static float recoilPitchRecovery;
+    private static float recoilYawRecovery;
 
     @Override
     public void onInitializeClient() {
@@ -31,7 +33,21 @@ public final class ZeroHourClient implements ClientModInitializer {
             if (client.player == null || client.level == null) {
                 nextShotTick = 0L;
                 localReloadFinishTick = -1L;
+                recoilPitchRecovery = 0.0F;
+                recoilYawRecovery = 0.0F;
                 return;
+            }
+
+            // Smoothly settle the view after each shot.
+            if (recoilPitchRecovery > 0.0F) {
+                float recovery = Math.min(0.18F, recoilPitchRecovery);
+                client.player.setXRot(Math.min(89.5F, client.player.getXRot() + recovery));
+                recoilPitchRecovery -= recovery;
+            }
+            if (recoilYawRecovery != 0.0F) {
+                float recovery = Math.max(-0.045F, Math.min(0.045F, recoilYawRecovery));
+                client.player.setYRot(client.player.getYRot() + recovery);
+                recoilYawRecovery -= recovery;
             }
 
             if (client.screen != null) return;
@@ -57,6 +73,8 @@ public final class ZeroHourClient implements ClientModInitializer {
                     float yaw = (client.player.getRandom().nextFloat() - 0.5F) * gun.recoilYaw() * 2.0F;
                     client.player.setXRot(Math.max(-89.5F, Math.min(89.5F, client.player.getXRot() - pitch)));
                     client.player.setYRot(client.player.getYRot() + yaw);
+                    recoilPitchRecovery += pitch;
+                    recoilYawRecovery -= yaw;
                 }
             } else if (!client.options.keyAttack.isDown()) {
                 nextShotTick = Math.min(nextShotTick, client.level.getGameTime());
