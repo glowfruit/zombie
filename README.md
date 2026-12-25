@@ -32,8 +32,10 @@ The GitHub Actions pipeline starts a temporary Fabric 26.4.1 server, runs the wo
 The world border is 30,000,000 × 30,000,000. Fifteen named city/village hubs (2 villages, 6 small, 4 medium, 3 large), 435 building shells, road connections, a river/bridge, an outer ridge, wreck props and five story facilities form the first playable region. This does not pre-generate the entire 30-million-block square.
 
 ## In-game controls
-- Left click: fire (server checks ammo, cadence, range and durability).
+- Left click / hold: fire. The server checks magazine ammo, fire rate, range, walls, damage and durability.
+- R: reload the current firearm from universal ammo in the inventory. Reload takes time; each firearm has its own magazine capacity.
 - Right click: aim (red-dot reticle on regular firearms, 4× scope on sniper rifles).
+- Firearms now use low-poly 3D item meshes, per-class muzzle sounds, view recoil/recovery, muzzle flash, casing particles and 8-pellet shotgun spread.
 - Right click city map: open the city-route screen. Press Esc to close.
 
 See `docs/FEATURE_STATUS.md` for the precise implemented/prototype status.
