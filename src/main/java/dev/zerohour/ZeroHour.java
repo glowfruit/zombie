@@ -25,6 +25,7 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -90,8 +91,10 @@ public final class ZeroHour implements ModInitializer {
 
     private static Item food(String path, int stackSize, int nutrition, float saturation, boolean fast) {
         FoodProperties.Builder food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
-        if (fast) food.fast();
-        return register(path, new Item(properties(path).stacksTo(stackSize).food(food.build())));
+        Consumable consumable = Consumable.builder()
+                .consumeSeconds(fast ? 0.4F : 1.6F)
+                .build();
+        return register(path, new Item(properties(path).stacksTo(stackSize).food(food.build(), consumable)));
     }
 
     private static Item gun(String path, int durability, boolean sniper) {
@@ -109,8 +112,11 @@ public final class ZeroHour implements ModInitializer {
                     && entity instanceof Zombie zombie && zombie.isAlive()) {
                 held.shrink(1);
                 ItemStack sample = new ItemStack(BLOOD_SYRINGE);
-                if (!player.getInventory().add(sample)) // The sample is only awarded when an inventory slot is available.
-                
+                if (!player.getInventory().add(sample)) {
+                    player.sendSystemMessage(Component.literal("인벤토리가 가득 차서 혈액 주사기를 받지 못했다."));
+                    held.grow(1);
+                    return InteractionResult.FAIL;
+                }
                 player.sendSystemMessage(Component.literal("감염체 혈액을 주사기에 채취했다."));
                 return InteractionResult.SUCCESS;
             }
@@ -289,19 +295,26 @@ public final class ZeroHour implements ModInitializer {
 
     private static void transformPlayer(ServerPlayer player, long worldTime) {
         if (player.entityTags().contains("zh_waiting_7d")) return;
-        Zombie infected = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(Identifier.fromNamespaceAndPath("minecraft", "zombie")).create(player.level(), EntitySpawnReason.COMMAND);
-        if (infected != null) {
+        Entity created = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .get(Identifier.fromNamespaceAndPath("minecraft", "zombie"))
+                .create(player.level(), EntitySpawnReason.COMMAND);
+        if (created instanceof Zombie infected) {
             infected.setCustomName(Component.literal("감염된 " + player.getName().getString()));
             infected.setCustomNameVisible(true);
             infected.setPersistenceRequired();
             infected.setPos(player.position());
             infected.addTag("zh_former_player");
-            player.level().addFreshEntity(infected);
+            if (player.level() instanceof ServerLevel serverLevel) {
+                serverLevel.addFreshEntity(infected);
+            }
         }
         player.addTag("zh_waiting_7d");
         setLongTag(player, "zh_respawn_at_", worldTime + 168000L);
         player.setGameMode(GameType.SPECTATOR);
         player.sendSystemMessage(Component.literal("침식이 한계에 도달했다. 7일 동안 격리된다."));
+        if (player.level() instanceof ServerLevel serverLevel) {
+            player.kill(serverLevel);
+        }
     }
 
     private static void clearInfection(ServerPlayer player) {
