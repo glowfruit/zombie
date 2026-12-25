@@ -1,10 +1,13 @@
 {
-  "type":"minecraft:crafting_shapeless",
-  "category":"misc",
-  "ingredients":[
-    {"item":"zombie:blood_syringe"},
-    {"item":"minecraft:sugar"},
-    {"item":"minecraft:glowstone_dust"}
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "zombie:blood_syringe",
+    "minecraft:sugar",
+    "minecraft:glowstone_dust"
   ],
-  "result":{"id":"zombie:suppressant","count":1}
+  "result": {
+    "id": "zombie:suppressant",
+    "count": 1
+  }
 }

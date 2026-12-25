@@ -1,1 +1,15 @@
-{"type":"minecraft:crafting_shaped","pattern":["WWW"," W "],"key":{"W":{"item":"minecraft:wheat"}},"result":{"id":"zombie:hardtack","count":4}}
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "WWW",
+    " W "
+  ],
+  "key": {
+    "W": "minecraft:wheat"
+  },
+  "result": {
+    "id": "zombie:hardtack",
+    "count": 4
+  }
+}

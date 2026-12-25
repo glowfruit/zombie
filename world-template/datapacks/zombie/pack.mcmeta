@@ -1,7 +1,13 @@
 {
   "pack": {
-    "description": "ZERO HOUR • 26.4.1 world functions, quests and loot",
-    "min_format": 129,
-    "max_format": 129
+    "description": "ZERO HOUR • Minecraft 26.4.1 world functions, quests and loot",
+    "min_format": [
+      128,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ]
   }
 }

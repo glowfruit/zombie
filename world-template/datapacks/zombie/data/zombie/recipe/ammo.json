@@ -1,9 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": ["S", "I"],
+  "category": "combat",
+  "pattern": [
+    "S",
+    "I"
+  ],
   "key": {
-    "S": {"item": "zombie:iron_shard"},
-    "I": {"item": "minecraft:iron_ingot"}
+    "S": "zombie:iron_shard",
+    "I": "minecraft:iron_ingot"
   },
-  "result": {"id": "zombie:ammo", "count": 4}
+  "result": {
+    "id": "zombie:ammo",
+    "count": 4
+  }
 }

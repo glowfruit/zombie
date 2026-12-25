@@ -1,1 +1,12 @@
-{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"minecraft:white_wool"},{"item":"minecraft:paper"}],"result":{"id":"zombie:bandage","count":2}}
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "zombie:bandage",
+    "count": 2
+  }
+}

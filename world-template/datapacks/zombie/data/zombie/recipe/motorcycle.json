@@ -1,1 +1,19 @@
-{"type":"minecraft:crafting_shaped","pattern":["SA ","E  ","W W"],"key":{"S":{"item":"minecraft:saddle"},"A":{"item":"minecraft:iron_bars"},"E":{"item":"zombie:engine"},"W":{"item":"minecraft:black_wool"}},"result":{"id":"zombie:motorcycle","count":1}}
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SA ",
+    "E  ",
+    "W W"
+  ],
+  "key": {
+    "S": "minecraft:saddle",
+    "A": "minecraft:iron_bars",
+    "E": "zombie:engine",
+    "W": "minecraft:black_wool"
+  },
+  "result": {
+    "id": "zombie:motorcycle",
+    "count": 1
+  }
+}
