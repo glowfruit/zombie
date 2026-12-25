@@ -291,17 +291,32 @@ def main() -> None:
                 arcname = f"{WORLD_NAME}/{path.relative_to(world_dir).as_posix()}"
                 archive.write(path, arcname)
 
+    # A second archive is laid out exactly like .minecraft/saves.
+    # Extract it directly into the saves directory; the result is
+    # saves/ZERO_HOUR_Ashfall/level.dat, which appears in Singleplayer.
+    saves_zip = DIST / "ZERO_HOUR_26.4.1_SAVES_INSTALL.zip"
+    if saves_zip.exists():
+        saves_zip.unlink()
+    with zipfile.ZipFile(saves_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
+        for path in sorted(world_dir.rglob("*")):
+            if path.is_file():
+                arcname = f"{WORLD_NAME}/{path.relative_to(world_dir).as_posix()}"
+                archive.write(path, arcname)
+
     complete_zip = DIST / "ZeroHour_26.4.1_Complete_Pack.zip"
     with zipfile.ZipFile(complete_zip, "a", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
         archive.write(world_zip, "worlds/" + world_zip.name)
+        archive.write(saves_zip, "worlds/" + saves_zip.name)
 
-    with zipfile.ZipFile(world_zip) as archive:
-        names = archive.namelist()
-        assert f"{WORLD_NAME}/level.dat" in names
-        assert any(name.startswith(f"{WORLD_NAME}/region/") and name.endswith(".mca") for name in names)
-        assert f"{WORLD_NAME}/datapacks/zombie/pack.mcmeta" in names
+    for candidate in (world_zip, saves_zip):
+        with zipfile.ZipFile(candidate) as archive:
+            names = archive.namelist()
+            assert f"{WORLD_NAME}/level.dat" in names
+            assert any(name.startswith(f"{WORLD_NAME}/region/") and name.endswith(".mca") for name in names)
+            assert f"{WORLD_NAME}/datapacks/zombie/pack.mcmeta" in names
 
     print(f"Created real world save: {world_zip} ({world_zip.stat().st_size} bytes)", flush=True)
+    print(f"Created direct saves install ZIP: {saves_zip} ({saves_zip.stat().st_size} bytes)", flush=True)
     print(f"Mod used: {mod_jar.name}; Fabric API: {api_jar.name}", flush=True)
 
 
