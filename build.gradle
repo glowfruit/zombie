@@ -89,7 +89,9 @@ tasks.register("generateZeroHourAssets") {
                     case "mutant_flesh": g.setColor(red); g.fillRect(15,18,34,30); g.setColor(dark); g.fillRect(20,22,7,7); g.fillRect(37,35,8,7); break
                     case "engineering_table": g.setColor(steel); g.fillRect(12,17,40,25); g.setColor(dark); g.fillRect(16,42,5,10); g.fillRect(43,42,5,10); break
                     case "engine": g.setColor(steel); g.fillRect(14,19,36,30); g.setColor(dark); g.fillRect(21,14,22,8); g.setColor(brass); g.fillRect(25,26,14,13); break
-                    case "motorcycle": g.setColor(dark); g.fillRect(10,35,44,5); g.fillRect(14,26,8,16); g.fillRect(43,26,8,16); g.setColor(steel); g.fillRect(21,24,22,10); g.setColor(red); g.fillRect(30,19,12,5); break\n                    case "city_map": g.setColor(new java.awt.Color(95,112,85)); g.fillRect(9,8,46,48); g.setColor(new java.awt.Color(55,67,52)); g.fillRect(13,12,12,9); g.fillRect(31,11,17,13); g.fillRect(16,32,16,17); g.setColor(new java.awt.Color(42,94,132)); g.fillRect(38,30,10,20); g.setColor(new java.awt.Color(191,172,125)); g.fillRect(27,8,3,48); g.fillRect(9,27,46,3); g.setColor(red); g.fillRect(34,20,5,5); break
+                    case "motorcycle": g.setColor(dark); g.fillRect(10,35,44,5); g.fillRect(14,26,8,16); g.fillRect(43,26,8,16); g.setColor(steel); g.fillRect(21,24,22,10); g.setColor(red); g.fillRect(30,19,12,5); break
+                    case "cure": g.setColor(new java.awt.Color(52,96,72)); g.fillRect(16,12,32,42); g.setColor(new java.awt.Color(192,198,176)); g.fillRect(22,8,20,8); g.setColor(new java.awt.Color(160,35,28)); g.fillRect(29,21,6,23); g.fillRect(21,29,22,6); break
+                    case "city_map": g.setColor(new java.awt.Color(95,112,85)); g.fillRect(9,8,46,48); g.setColor(new java.awt.Color(55,67,52)); g.fillRect(13,12,12,9); g.fillRect(31,11,17,13); g.fillRect(16,32,16,17); g.setColor(new java.awt.Color(42,94,132)); g.fillRect(38,30,10,20); g.setColor(new java.awt.Color(191,172,125)); g.fillRect(27,8,3,48); g.fillRect(9,27,46,3); g.setColor(red); g.fillRect(34,20,5,5); break
                 }
             }
             g.dispose()
@@ -138,7 +140,10 @@ tasks.register("generateZeroHourAssets") {
                 sg.fillRect(x,y,3,1)
             }
             sg.dispose()
-            File skinFile = new File(root, "assets/minecraft/textures/entity/zombie/${variant}.png")
+            File skinPath = variant == "zombie_villager" ?
+                    new File(root, "assets/minecraft/textures/entity/zombie_villager/zombie_villager.png") :
+                    new File(root, "assets/minecraft/textures/entity/zombie/${variant}.png")
+            File skinFile = skinPath
             skinFile.parentFile.mkdirs()
             javax.imageio.ImageIO.write(skin, "png", skinFile)
         }
