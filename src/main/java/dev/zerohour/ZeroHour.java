@@ -141,7 +141,7 @@ public final class ZeroHour implements ModInitializer {
             return;
         }
 
-        long now = player.server.overworld().getGameTime();
+        long now = player.level().getGameTime();
         String finishPrefix = "zh_reload_finish_" + gun.gunId() + "_";
         if (longTag(player, finishPrefix, -1L) >= now) {
             player.sendSystemMessage(Component.literal("이미 재장전 중이다."), true);
@@ -168,9 +168,9 @@ public final class ZeroHour implements ModInitializer {
     }
 
     private static void tickWeaponReloads(MinecraftServer server) {
-        long now = server.overworld().getGameTime();
         List<Item> guns = List.of(V9, K47, M60, M24, S14, H50, P12, D12, A12);
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            long now = player.level().getGameTime();
             for (Item item : guns) {
                 GunItem gun = (GunItem) item;
                 String id = gun.gunId();
