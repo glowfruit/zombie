@@ -155,7 +155,8 @@ def main() -> None:
         "difficulty": "normal",
         "gamemode": "survival",
         "view-distance": "4",
-        "simulation-distance": "4",
+        "simulation-distance": "3",
+        "pause-when-empty-seconds": "-1",
         "max-tick-time": "-1",
         "enable-command-block": "true",
         "motd": "ZERO HOUR • ASHFALL"
@@ -175,7 +176,7 @@ def main() -> None:
     log_path = SERVER_DIR / "world-build-server.log"
     with log_path.open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            ["java", "-Xms1G", "-Xmx3G", "-jar", str(launch_jar), "nogui"],
+            ["java", "-Xms1G", "-Xmx5G", "-XX:+UseG1GC", "-jar", str(launch_jar), "nogui"],
             cwd=SERVER_DIR, stdout=log, stderr=subprocess.STDOUT
         )
         try:
@@ -251,13 +252,23 @@ def main() -> None:
                     raise RuntimeError("City generation failed (east_metro): " + result)
                 rcon_command(sock, "save-all flush", 99)
                 time.sleep(1)
-                result = rcon_command(sock, "function zombie:world/finalize", 100)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("World finalization failed: " + result)
-                rcon_command(sock, "scoreboard players set #mapbuilt zh_quest 1", 101)
-                rcon_command(sock, "save-all flush", 102)
+                # Keep the heaviest final pass split into individual function calls.
+                # This limits one command chain's transient memory and flushes chunks
+                # between roads, terrain and the five story facilities.
+                for label, command, request_id in (
+                    ("roads", "function zombie:world/roads", 100),
+                    ("terrain", "function zombie:world/terrain", 101),
+                    ("story facilities", "function zombie:world/build_story", 102),
+                ):
+                    result = rcon_command(sock, command, request_id)
+                    if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                        raise RuntimeError(f"World finalization failed ({label}): " + result)
+                    rcon_command(sock, "save-all flush", request_id + 20)
+                    time.sleep(2)
+                rcon_command(sock, "scoreboard players set #mapbuilt zh_quest 1", 110)
+                rcon_command(sock, "save-all flush", 111)
                 time.sleep(5)
-                rcon_command(sock, "stop", 103)
+                rcon_command(sock, "stop", 112)
             finally:
                 sock.close()
             process.wait(timeout=180)
