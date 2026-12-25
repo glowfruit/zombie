@@ -30,7 +30,7 @@ tasks.register("generateZeroHourAssets") {
             bandage:"Bandage", blank_syringe:"Empty Syringe", blood_syringe:"Infected Blood Sample",
             suppressant:"Infection Suppressant", mutant_flesh:"Mutant Tissue",
             stabilizer:"Expansion Agent", engineering_table:"Engineering Workbench",
-            engine:"Motorcycle Engine", motorcycle:"Motorcycle"
+            engine:"Motorcycle Engine", motorcycle:"Motorcycle", city_map:"City Route Map"
         ]
         def weapons = ["v9","k47","m60","m24","s14","h50","p12","d12","a12"] as Set
         labels.each { id, label ->
@@ -89,7 +89,7 @@ tasks.register("generateZeroHourAssets") {
                     case "mutant_flesh": g.setColor(red); g.fillRect(15,18,34,30); g.setColor(dark); g.fillRect(20,22,7,7); g.fillRect(37,35,8,7); break
                     case "engineering_table": g.setColor(steel); g.fillRect(12,17,40,25); g.setColor(dark); g.fillRect(16,42,5,10); g.fillRect(43,42,5,10); break
                     case "engine": g.setColor(steel); g.fillRect(14,19,36,30); g.setColor(dark); g.fillRect(21,14,22,8); g.setColor(brass); g.fillRect(25,26,14,13); break
-                    case "motorcycle": g.setColor(dark); g.fillRect(10,35,44,5); g.fillRect(14,26,8,16); g.fillRect(43,26,8,16); g.setColor(steel); g.fillRect(21,24,22,10); g.setColor(red); g.fillRect(30,19,12,5); break
+                    case "motorcycle": g.setColor(dark); g.fillRect(10,35,44,5); g.fillRect(14,26,8,16); g.fillRect(43,26,8,16); g.setColor(steel); g.fillRect(21,24,22,10); g.setColor(red); g.fillRect(30,19,12,5); break\n                    case "city_map": g.setColor(new java.awt.Color(95,112,85)); g.fillRect(9,8,46,48); g.setColor(new java.awt.Color(55,67,52)); g.fillRect(13,12,12,9); g.fillRect(31,11,17,13); g.fillRect(16,32,16,17); g.setColor(new java.awt.Color(42,94,132)); g.fillRect(38,30,10,20); g.setColor(new java.awt.Color(191,172,125)); g.fillRect(27,8,3,48); g.fillRect(9,27,46,3); g.setColor(red); g.fillRect(34,20,5,5); break
                 }
             }
             g.dispose()
@@ -124,23 +124,23 @@ tasks.named("sourcesJar") { dependsOn("generateZeroHourAssets") }
 
 tasks.register("resourcePackZip", Zip) {
     dependsOn("generateZeroHourAssets")
-    archiveFileName = "ZeroHour_Resource_Pack_26.3.zip"
+    archiveFileName = "ZeroHour_Resource_Pack_26.4.1.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
     from("resource-pack/pack.mcmeta")
     from(generatedAssets)
 }
 tasks.register("worldPackZip", Zip) {
-    archiveFileName = "ZeroHour_World_Pack_26.3.zip"
+    archiveFileName = "ZeroHour_Data_Pack_26.4.1.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
     from("world-template/datapacks")
 }
 tasks.register("completePackZip", Zip) {
     dependsOn("jar", "resourcePackZip", "worldPackZip")
-    archiveFileName = "ZeroHour_26.3_Complete_Pack.zip"
+    archiveFileName = "ZeroHour_26.4.1_Complete_Pack.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
     from(tasks.named("jar")) { into("mods") }
     from(layout.buildDirectory.file("distributions/ZeroHour_Resource_Pack_26.3.zip")) { into("resourcepacks") }
-    from(layout.buildDirectory.file("distributions/ZeroHour_World_Pack_26.3.zip")) { into("world-packs") }
+    from(layout.buildDirectory.file("distributions/ZeroHour_World_Pack_26.3.zip")) { into("data-packs") }
     from("INSTALL_KO.txt")
 }
 tasks.named("build") { finalizedBy("completePackZip") }
