@@ -254,14 +254,20 @@ public final class ZeroHour implements ModInitializer {
             }
         }
 
-        var sound = gun.isShotgun()
-                ? SoundEvents.FIRECHARGE_USE
-                : (gun.isSniper() ? SoundEvents.TRIDENT_THROW : SoundEvents.CROSSBOW_SHOOT);
         float pitch = gun.isSniper() ? 0.55F
                 : (gun.isShotgun() ? 0.72F : (gun.gunId().equals("m60") ? 0.62F : 0.92F));
-        level.playSound(null, player.blockPosition(), sound,
-                SoundSource.PLAYERS, gun.isShotgun() ? 1.15F : 0.9F,
-                pitch + player.getRandom().nextFloat() * 0.08F);
+        float volume = gun.isShotgun() ? 1.15F : 0.9F;
+        float variedPitch = pitch + player.getRandom().nextFloat() * 0.08F;
+        if (gun.isShotgun()) {
+            level.playSound(null, player.blockPosition(), SoundEvents.FIRECHARGE_USE,
+                    SoundSource.PLAYERS, volume, variedPitch);
+        } else if (gun.isSniper()) {
+            level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW,
+                    SoundSource.PLAYERS, volume, variedPitch);
+        } else {
+            level.playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_SHOOT,
+                    SoundSource.PLAYERS, volume, variedPitch);
+        }
         level.sendParticles(ParticleTypes.SMOKE, start.x + baseDirection.x * 0.7D,
                 start.y + baseDirection.y * 0.7D, start.z + baseDirection.z * 0.7D,
                 gun.isShotgun() ? 5 : 2, 0.04D, 0.04D, 0.04D, 0.015D);
