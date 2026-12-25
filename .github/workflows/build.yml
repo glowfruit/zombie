@@ -37,6 +37,8 @@ jobs:
             build/libs/zero-hour-0.2.0.jar
             build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
             build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+            build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
+            build/distribution-extra-mods/*.jar
             INSTALL_KO.txt
       - name: Generate real Fabric world save
         run: python3 tools/build_world_save.py
