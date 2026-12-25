@@ -3,14 +3,17 @@
   "id": "zombie",
   "version": "${version}",
   "name": "ZERO HOUR: Infection Protocol",
-  "description": "Survival-horror foundation for Minecraft 26.3 with custom equipment, survival supplies, and companion resource/world packs.",
+  "description": "Zombie-apocalypse survival project for Minecraft 26.4.1 with firearms, infection, survival items and a companion world save.",
   "authors": ["glowfruit"],
   "license": "All-Rights-Reserved",
   "environment": "*",
-  "entrypoints": { "main": ["dev.zerohour.ZeroHour"] },
+  "entrypoints": {
+    "main": ["dev.zerohour.ZeroHour"],
+    "client": ["dev.zerohour.client.ZeroHourClient"]
+  },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4.1",
     "java": ">=25",
     "fabric-api": "*"
   }
