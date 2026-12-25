@@ -1,4 +1,4 @@
-name: Build ZERO HOUR
+name: Build ZERO HOUR 26.4.1
 on:
   push:
     branches: [main]
@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -24,21 +25,47 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.9.4'
-      - name: Build mod and distribution packs
+      - name: Compile Fabric mod and resource/data packs
         run: gradle --no-daemon clean build
-      - name: Upload built ZIPs and mod JAR
-        uses: actions/upload-artifact@v7
-        with:
-          name: ZERO-HOUR-26.3-Complete-Package
-          if-no-files-found: error
-          path: |
-            build/libs/*.jar
-            build/distributions/*.zip
-      - name: Verify package outputs
+      - name: Generate real Fabric world save
+        run: python3 tools/build_world_save.py
+      - name: Verify JAR, resource pack, datapack, world save and combined package
         shell: bash
         run: |
-          test -s build/libs/zero-hour-0.1.0.jar
-          test -s build/distributions/ZeroHour_Resource_Pack_26.3.zip
-          test -s build/distributions/ZeroHour_World_Pack_26.3.zip
-          test -s build/distributions/ZeroHour_26.3_Complete_Pack.zip
-          unzip -l build/distributions/ZeroHour_26.3_Complete_Pack.zip
+          set -euo pipefail
+          test -s build/libs/zero-hour-0.2.0.jar
+          test -s build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
+          test -s build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+          test -s build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip
+          test -s build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
+          unzip -t build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
+          unzip -t build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+          unzip -t build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip
+          unzip -t build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
+          python3 - <<'PY'
+          import zipfile
+          world = "build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip"
+          pack = "build/distributions/ZeroHour_26.4.1_Complete_Pack.zip"
+          with zipfile.ZipFile(world) as z:
+              names = set(z.namelist())
+              assert "ZERO_HOUR_Ashfall/level.dat" in names
+              assert any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
+              assert "ZERO_HOUR_Ashfall/datapacks/zombie/pack.mcmeta" in names
+          with zipfile.ZipFile(pack) as z:
+              names = set(z.namelist())
+              assert "mods/zero-hour-0.2.0.jar" in names
+              assert "resourcepacks/ZeroHour_Resource_Pack_26.4.1.zip" in names
+              assert "data-packs/ZeroHour_Data_Pack_26.4.1.zip" in names
+              assert "worlds/ZERO_HOUR_Ashfall_World_26.4.1.zip" in names
+              assert any(n.startswith("mods/fabric-api-") and n.endswith(".jar") for n in names)
+          print("Verified: real save has level.dat + region/*.mca + installed datapack.")
+          PY
+      - name: Upload downloadable artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: ZERO-HOUR-26.4.1-Complete-Package
+          if-no-files-found: error
+          retention-days: 90
+          path: |
+            build/libs/zero-hour-0.2.0.jar
+            build/distributions/*.zip
