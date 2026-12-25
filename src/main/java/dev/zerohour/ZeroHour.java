@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -297,6 +298,8 @@ public final class ZeroHour implements ModInitializer {
         if (player.entityTags().contains("zh_waiting_7d")) return;
         Entity created = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
                 .get(Identifier.fromNamespaceAndPath("minecraft", "zombie"))
+                .orElseThrow()
+                .value()
                 .create(player.level(), EntitySpawnReason.COMMAND);
         if (created instanceof Zombie infected) {
             infected.setCustomName(Component.literal("감염된 " + player.getName().getString()));
