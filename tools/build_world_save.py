@@ -193,12 +193,71 @@ def main() -> None:
             sock = rcon_connect()
             try:
                 result = rcon_command(sock, "function zombie:setup/start", 72)
-                if "Unknown function" in result or "Failed" in result:
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
                     raise RuntimeError("World setup function did not run: " + result)
-                time.sleep(3)
-                rcon_command(sock, "save-all flush", 73)
+                time.sleep(2)
+                result = rcon_command(sock, "function zombie:world/city_start_haven", 80)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (start_haven): " + result)
+                result = rcon_command(sock, "function zombie:world/city_maple_junction", 81)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (maple_junction): " + result)
+                result = rcon_command(sock, "function zombie:world/city_riverbend", 82)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (riverbend): " + result)
+                rcon_command(sock, "save-all flush", 83)
+                time.sleep(1)
+                result = rcon_command(sock, "function zombie:world/city_quarrytown", 84)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (quarrytown): " + result)
+                result = rcon_command(sock, "function zombie:world/city_pinecrest", 85)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (pinecrest): " + result)
+                result = rcon_command(sock, "function zombie:world/city_redfield", 86)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (redfield): " + result)
+                rcon_command(sock, "save-all flush", 87)
+                time.sleep(1)
+                result = rcon_command(sock, "function zombie:world/city_lakeside", 88)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (lakeside): " + result)
+                result = rcon_command(sock, "function zombie:world/city_dry_creek", 89)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (dry_creek): " + result)
+                result = rcon_command(sock, "function zombie:world/city_industrial_district", 90)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (industrial_district): " + result)
+                rcon_command(sock, "save-all flush", 91)
+                time.sleep(1)
+                result = rcon_command(sock, "function zombie:world/city_port_garrison", 92)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (port_garrison): " + result)
+                result = rcon_command(sock, "function zombie:world/city_airport_metro", 93)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (airport_metro): " + result)
+                result = rcon_command(sock, "function zombie:world/city_west_borough", 94)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (west_borough): " + result)
+                rcon_command(sock, "save-all flush", 95)
+                time.sleep(1)
+                result = rcon_command(sock, "function zombie:world/city_central_metro", 96)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (central_metro): " + result)
+                result = rcon_command(sock, "function zombie:world/city_west_metro", 97)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (west_metro): " + result)
+                result = rcon_command(sock, "function zombie:world/city_east_metro", 98)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("City generation failed (east_metro): " + result)
+                rcon_command(sock, "save-all flush", 99)
+                time.sleep(1)
+                result = rcon_command(sock, "function zombie:world/finalize", 100)
+                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                    raise RuntimeError("World finalization failed: " + result)
+                rcon_command(sock, "scoreboard players set #mapbuilt zh_quest 1", 101)
+                rcon_command(sock, "save-all flush", 102)
                 time.sleep(5)
-                rcon_command(sock, "stop", 74)
+                rcon_command(sock, "stop", 103)
             finally:
                 sock.close()
             process.wait(timeout=180)
