@@ -99,10 +99,22 @@ tasks.register("generateZeroHourAssets") {
             png.parentFile.mkdirs()
             javax.imageio.ImageIO.write(img, "png", png)
         }
+        def koreanLabels = [
+            v9:"V-9 기관단총", k47:"K-47 돌격소총", m60:"M-60 경기관총",
+            m24:"M-24 저격소총", s14:"S-14 반자동 저격소총", h50:"H-50 대물 저격소총",
+            p12:"P-12 펌프액션 산탄총", d12:"D-12 더블배럴 산탄총", a12:"A-12 자동 산탄총",
+            ammo:"공용 탄약", iron_shard:"철 조각", tomato_can:"토마토 통조림",
+            meat_can:"고기 통조림", hardtack:"건빵", raw_stew:"조리 전 고기 스튜",
+            meat_stew:"고기 스튜", bandage:"붕대", blank_syringe:"빈 주사기",
+            blood_syringe:"감염체 혈액 주사기", suppressant:"감염 억제제",
+            mutant_flesh:"변이 좀비 살점", stabilizer:"확장제", cure:"최종 치료제",
+            engineering_table:"공학 제작대", engine:"오토바이 엔진",
+            motorcycle:"오토바이", city_map:"도시 지도"
+        ]
         File lang = new File(root, "assets/zombie/lang/ko_kr.json")
         lang.parentFile.mkdirs()
         lang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(
-            labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
+            koreanLabels.collectEntries { k,v -> ["item.zombie.${k}":v] }
         ))
         // Original 64x64 pixel-art infected body skins for the zombie family.
         def palettes = [
@@ -149,7 +161,7 @@ tasks.register("generateZeroHourAssets") {
         }
         File english = new File(root, "assets/zombie/lang/en_us.json")
         english.parentFile.mkdirs()
-        english.text = lang.text
+        english.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(\n            labels.collectEntries { k,v -> ["item.zombie.\${k}":v] }\n        ))
     }
 }
 
