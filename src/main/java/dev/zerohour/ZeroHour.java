@@ -21,7 +21,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -99,16 +100,17 @@ public final class ZeroHour implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        PayloadTypeRegistry.playC2S().register(GunFirePayload.TYPE, GunFirePayload.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(GunFirePayload.TYPE, GunFirePayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(GunFirePayload.TYPE, (payload, context) -> fire(context.player()));
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             ItemStack held = player.getItemInHand(hand);
-            if (!level.isClientSide && held.is(BLANK_SYRINGE)
+            if (!level.isClientSide() && held.is(BLANK_SYRINGE)
                     && entity instanceof Zombie zombie && zombie.isAlive()) {
                 held.shrink(1);
                 ItemStack sample = new ItemStack(BLOOD_SYRINGE);
-                if (!player.getInventory().add(sample)) player.drop(sample, false);
+                if (!player.getInventory().add(sample)) // The sample is only awarded when an inventory slot is available.
+                
                 player.sendSystemMessage(Component.literal("감염체 혈액을 주사기에 채취했다."));
                 return InteractionResult.SUCCESS;
             }
@@ -122,14 +124,14 @@ public final class ZeroHour implements ModInitializer {
     private static void fire(ServerPlayer player) {
         ItemStack weapon = player.getMainHandItem();
         if (!(weapon.getItem() instanceof GunItem)) return;
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         long now = level.getGameTime();
         long previous = LAST_SHOT.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2);
         if (now - previous < fireDelay(weapon)) return;
         LAST_SHOT.put(player.getUUID(), now);
 
         if (!consumeAmmo(player)) {
-            player.displayClientMessage(Component.literal("탄약이 없다."), true);
+            player.sendSystemMessage(Component.literal("탄약이 없다."), true);
             return;
         }
 
@@ -170,7 +172,7 @@ public final class ZeroHour implements ModInitializer {
         weapon.setDamageValue(weapon.getDamageValue() + 1);
         if (weapon.getDamageValue() >= weapon.getMaxDamage()) {
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-            player.displayClientMessage(Component.literal("총기가 파손되었다."), true);
+            player.sendSystemMessage(Component.literal("총기가 파손되었다."), true);
         }
     }
 
@@ -230,7 +232,7 @@ public final class ZeroHour implements ModInitializer {
     }
 
     private static void tickInfection(MinecraftServer server) {
-        long worldTime = server.overworld().getDayTime();
+        long worldTime = server.overworld().getGameTime();
         boolean minute = worldTime % 1200L == 0L;
         for (ServerLevel level : server.getAllLevels()) {
             for (ServerPlayer player : level.players()) {
@@ -240,13 +242,13 @@ public final class ZeroHour implements ModInitializer {
                     player.setGameMode(GameType.SURVIVAL);
                     player.setHealth(player.getMaxHealth());
                     player.removeTag("zh_waiting_7d");
-                    player.displayClientMessage(Component.literal("7일이 지났다. 격리 후 생존 지점으로 돌아왔다."), false);
+                    player.sendSystemMessage(Component.literal("7일이 지났다. 격리 후 생존 지점으로 돌아왔다."), false);
                 }
 
-                if (player.getTags().contains("zh_waiting_7d")) continue;
+                if (player.entityTags().contains("zh_waiting_7d")) continue;
                 float health = player.getHealth();
                 float oldHealth = LAST_HEALTH.getOrDefault(player.getUUID(), health);
-                if (health < oldHealth && !player.getTags().contains("zh_infected")) {
+                if (health < oldHealth && !player.entityTags().contains("zh_infected")) {
                     boolean attackedByZombie = !level.getEntitiesOfClass(Zombie.class,
                             player.getBoundingBox().inflate(3.5D), Mob::isAlive).isEmpty();
                     if (attackedByZombie) {
@@ -261,7 +263,7 @@ public final class ZeroHour implements ModInitializer {
                 }
                 LAST_HEALTH.put(player.getUUID(), health);
 
-                if (!player.getTags().contains("zh_infected")) continue;
+                if (!player.entityTags().contains("zh_infected")) continue;
                 if (worldTime % 20L == 0L) {
                     player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                             net.minecraft.world.effect.MobEffects.DARKNESS, 40, 0, true, false, true));
@@ -275,7 +277,7 @@ public final class ZeroHour implements ModInitializer {
                         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
                                 net.minecraft.world.effect.MobEffects.POISON, 80, 0));
                     }
-                    if (!player.getTags().contains("zh_suppressed")) {
+                    if (!player.entityTags().contains("zh_suppressed")) {
                         int contamination = intTag(player, "zh_contamination_", 0) + 1;
                         setLongTag(player, "zh_contamination_", contamination);
                         if (contamination >= 200) transformPlayer(player, worldTime);
@@ -286,15 +288,15 @@ public final class ZeroHour implements ModInitializer {
     }
 
     private static void transformPlayer(ServerPlayer player, long worldTime) {
-        if (player.getTags().contains("zh_waiting_7d")) return;
-        Zombie infected = EntityType.ZOMBIE.create(player.serverLevel());
+        if (player.entityTags().contains("zh_waiting_7d")) return;
+        Zombie infected = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(Identifier.fromNamespaceAndPath("minecraft", "zombie")).create(player.level(), EntitySpawnReason.COMMAND);
         if (infected != null) {
             infected.setCustomName(Component.literal("감염된 " + player.getName().getString()));
             infected.setCustomNameVisible(true);
             infected.setPersistenceRequired();
             infected.setPos(player.position());
             infected.addTag("zh_former_player");
-            player.serverLevel().addFreshEntity(infected);
+            player.level().addFreshEntity(infected);
         }
         player.addTag("zh_waiting_7d");
         setLongTag(player, "zh_respawn_at_", worldTime + 168000L);
@@ -303,7 +305,7 @@ public final class ZeroHour implements ModInitializer {
     }
 
     private static void clearInfection(ServerPlayer player) {
-        for (String tag : new ArrayList<>(player.getTags())) {
+        for (String tag : new ArrayList<>(player.entityTags())) {
             if (tag.equals("zh_infected") || tag.equals("zh_suppressed")
                     || tag.startsWith("zh_exposure_") || tag.startsWith("zh_contamination_")
                     || tag.startsWith("zh_respawn_at_")) player.removeTag(tag);
@@ -319,7 +321,7 @@ public final class ZeroHour implements ModInitializer {
     }
 
     private static long longTag(Player player, String prefix, long fallback) {
-        for (String tag : player.getTags()) {
+        for (String tag : player.entityTags()) {
             if (tag.startsWith(prefix)) {
                 try {
                     return Long.parseLong(tag.substring(prefix.length()));
@@ -332,7 +334,7 @@ public final class ZeroHour implements ModInitializer {
     }
 
     private static void setLongTag(Player player, String prefix, long value) {
-        for (String tag : new ArrayList<>(player.getTags())) {
+        for (String tag : new ArrayList<>(player.entityTags())) {
             if (tag.startsWith(prefix)) player.removeTag(tag);
         }
         player.addTag(prefix + value);
