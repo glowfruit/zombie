@@ -1,15 +1,21 @@
-ZERO HOUR: Infection Protocol — Minecraft Java 26.3 / Fabric
+ZERO HOUR: Infection Protocol — Minecraft Java 26.4.1 / Fabric
 
-설치 순서
-1. Java 25와 Minecraft Java 26.3을 준비합니다.
-2. Fabric Loader 0.20.1 이상 및 Fabric API 0.170.0+26.3을 설치합니다.
-3. Complete ZIP 안의 mods 폴더에서 zero-hour-0.1.0.jar를 .minecraft/mods에 넣습니다.
-4. resourcepacks 폴더의 ZeroHour_Resource_Pack_26.3.zip을 .minecraft/resourcepacks에 넣고 게임에서 활성화합니다.
-5. 새 월드를 생성합니다.
-6. world-packs 안의 ZeroHour_World_Pack_26.3.zip을 열고, 내부 zombie 폴더를 해당 월드의 datapacks 폴더에 복사합니다.
-7. 월드에 입장해 /reload를 실행한 뒤 /function zombie:setup/start 를 실행합니다.
+중요: 이제 ZIP에 실제 월드 세이브가 포함됩니다.
+1. ZIP을 풀어 ZeroHour_Ashfall_World_26.4.1.zip 파일을 찾습니다.
+2. 이 월드 ZIP을 .minecraft/saves 안에 그대로 복사합니다. ZIP 내부 최상위 폴더가 ZERO_HOUR_Ashfall 이어야 합니다.
+3. Fabric Loader 0.20.1 이상과 Fabric API 0.170.1+26.4.1을 설치합니다.
+4. mods 폴더의 zero-hour-0.2.0.jar를 .minecraft/mods에 넣습니다.
+5. resourcepacks 폴더의 ZeroHour_Resource_Pack_26.4.1.zip을 .minecraft/resourcepacks에 넣고 활성화합니다.
+6. 게임을 실행하고 싱글플레이에서 ZERO_HOUR_Ashfall 월드를 선택합니다.
 
-주의
-- 30,000,000 × 30,000,000은 월드 경계입니다. 그 면적 전체가 미리 건설된 지도라는 뜻은 아닙니다.
-- 현재 월드 팩은 시작 대피소, 기초 스폰 제어, 이름이 붙은 좀비 템플릿과 보스 소환 명령을 포함한 초기 프로토타입입니다.
-- 총기 발사/조준/반동/내구도, 전용 애니메이션 모델, 고유 좀비 AI와 보스 패턴, 감염/치료 로직, 15개 대도시급 구조물과 타워 엔딩은 아직 구현되지 않았습니다.
+별도 데이터팩만 설치하려는 경우:
+월드 폴더/datapacks/zombie 안에 pack.mcmeta와 data 폴더가 있어야 합니다. ZIP 파일을 datapacks 폴더 안에 두는 방식도 가능합니다. ZIP이 saves 폴더에 있다고 월드로 표시되지는 않습니다.
+
+월드 생성 기준
+- 실제 level.dat 및 지역 파일(region)을 포함한 Minecraft 월드 세이브입니다.
+- 30,000,000 × 30,000,000은 월드 경계이며, 그 전체가 미리 만들어진 지도는 아닙니다.
+- 도시 중심지 및 시작 마을은 월드에 미리 배치하고, 나머지 지형은 플레이하며 생성됩니다.
+
+현재 구현 범위와 제한
+- 구현: Fabric 26.4.1 기반 모드, 9종 총기 아이템, 공통 탄약, 생존/치료 재료, 64×64 아이템 텍스처, 제작법, 월드 시작 설정, 시작 마을/도시 중심 구조물, 데이터팩 퀘스트/스폰 함수.
+- 프로토타입/미완성: 3D 손 모델과 정교한 총기 애니메이션, 완전한 10종 전용 몹 모델/AI, 5종 보스 고유 패턴과 잠금 방 보상, 15개 도시의 대규모 실내 구조, 정식 감염/엔딩 컷신, 오토바이 엔티티 물리/연료.
