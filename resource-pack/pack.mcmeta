@@ -1,7 +1,7 @@
 {
   "pack": {
-    "description": "ZERO HOUR • Ashfall Resource Pack • 64x • Minecraft 26.3",
-    "min_format": [97, 1],
-    "max_format": [97, 1]
+    "description": "ZERO HOUR • Ashfall Resource Pack • 64x • Minecraft 26.4.1",
+    "min_format": 104,
+    "max_format": 104
   }
 }
