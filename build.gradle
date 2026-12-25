@@ -134,10 +134,10 @@ tasks.register("worldPackZip", Zip) {
     from("world-template/datapacks")
 }
 tasks.register("completePackZip", Zip) {
-    dependsOn("remapJar", "resourcePackZip", "worldPackZip")
+    dependsOn("jar", "resourcePackZip", "worldPackZip")
     archiveFileName = "ZeroHour_26.3_Complete_Pack.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
-    from(tasks.named("remapJar")) { into("mods") }
+    from(tasks.named("jar")) { into("mods") }
     from(layout.buildDirectory.file("distributions/ZeroHour_Resource_Pack_26.3.zip")) { into("resourcepacks") }
     from(layout.buildDirectory.file("distributions/ZeroHour_World_Pack_26.3.zip")) { into("world-packs") }
     from("INSTALL_KO.txt")
