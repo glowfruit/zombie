@@ -101,7 +101,7 @@ public final class ZombieSystem {
             double dz = player.getZ() - sz;
             for (int i = 1; i <= 6; i++) {
                 double t = i / 7.0D;
-                level.sendParticles(ParticleTypes.DRAGON_BREATH,
+                level.sendParticles(ParticleTypes.SPIT,
                         sx + dx * t, sy + dy * t, sz + dz * t,
                         3, 0.12D, 0.12D, 0.12D, 0.01D);
             }
@@ -125,8 +125,12 @@ public final class ZombieSystem {
                 && distance <= 10.0D
                 && now >= readLongTag(zombie, "zh_brute_slam_next_", 0L)) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 45, 1));
-            player.knockback(0.72D, player.getX() - zombie.getX(),
+            Vec3 away = new Vec3(player.getX() - zombie.getX(), 0.0D,
                     player.getZ() - zombie.getZ());
+            if (away.lengthSqr() > 1.0E-5D) {
+                away = away.normalize().scale(0.48D);
+                player.setDeltaMovement(player.getDeltaMovement().add(away.x, 0.22D, away.z));
+            }
             level.sendParticles(ParticleTypes.CLOUD, player.getX(),
                     player.getY() + 0.15D, player.getZ(), 16, 0.9D, 0.15D, 0.9D, 0.05D);
             level.playSound(null, zombie.blockPosition(), SoundEvents.RAVAGER_ATTACK,
