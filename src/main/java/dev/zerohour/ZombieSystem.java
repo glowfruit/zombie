@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -69,6 +70,33 @@ public final class ZombieSystem {
     private static void tickVariant(Zombie zombie, ServerPlayer player, ServerLevel level) {
         long now = level.getGameTime();
         double distance = zombie.distanceToSqr(player);
+
+        // CRAWLER: keeps a low, prone swim pose on dry land and lunges faster near prey.
+        if (zombie.entityTags().contains("zh_crawler")) {
+            zombie.setPose(Pose.SWIMMING);
+            if (distance <= 9.0D * 9.0D && now % 30L == 0L) {
+                zombie.addEffect(new MobEffectInstance(MobEffects.SPEED, 36, 0, true, false));
+                level.playSound(null, zombie.blockPosition(), SoundEvents.SPIDER_AMBIENT,
+                        SoundSource.HOSTILE, 0.65F, 0.72F);
+            }
+        }
+
+        // COMMON INFECTED: groups of four or more move as a rushing horde.
+        if (zombie.entityTags().contains("zh_common") && now % 40L == 0L) {
+            int nearbyAllies = level.getEntitiesOfClass(
+                    Zombie.class, zombie.getBoundingBox().inflate(5.0D),
+                    ally -> ally.isAlive() && ally.entityTags().contains("zh_infected_mob")
+            ).size();
+            if (nearbyAllies >= 4) {
+                zombie.addEffect(new MobEffectInstance(MobEffects.SPEED, 55, 0, true, false));
+            }
+        }
+
+        // RUNNER: gains a short sprint burst when it gets close to a player.
+        if (zombie.entityTags().contains("zh_runner")
+                && distance <= 14.0D * 14.0D && now % 24L == 0L) {
+            zombie.addEffect(new MobEffectInstance(MobEffects.SPEED, 32, 3, true, false));
+        }
 
         // CLIMBER: actively pushes upward while its path is blocked by a wall.
         if (zombie.entityTags().contains("zh_climber")

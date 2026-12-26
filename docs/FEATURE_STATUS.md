@@ -20,7 +20,7 @@
 
 ## Zombie combat and behaviour pass
 
-- Server-side special-infected AI now runs in loaded player areas: climbers gain upward movement when colliding with walls; acid infected perform a visible medium-range toxic spit with a cooldown; brutes use a close-range slam that slows and knocks back; bloaters emit warning spores before their existing toxic death cloud; howlers issue periodic calls while the datapack spawns reinforcements; ambushers reveal themselves near players and re-hide after disengaging.
+- Server-side special-infected AI now runs in loaded player areas: climbers gain upward movement when colliding with walls; acid infected perform a visible medium-range toxic spit with a cooldown; brutes use a close-range slam that slows and knocks back; bloaters emit warning spores before their existing toxic death cloud; howlers issue periodic calls while the datapack spawns reinforcements; ambushers reveal themselves near players and re-hide after disengaging; crawlers use a prone movement pose and lunge at close range; groups of common infected gain a horde rush; runners gain a short chase sprint.
 - Acid, bloater, climber and howler spawn templates now use distinct head/body equipment silhouettes. Existing runner, brute, soldier and crawler templates retain their class gear and baby/vanilla entity base.
 - This pass improves combat behaviours and silhouettes, but it does **not** add custom animated mesh rigs or original recorded sound files. Those remain separate visual/audio work.
 

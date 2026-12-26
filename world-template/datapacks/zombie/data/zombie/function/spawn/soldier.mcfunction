@@ -5,3 +5,4 @@ item replace entity @e[tag=zh_soldier,limit=1,sort=nearest] armor.head with mine
 item replace entity @e[tag=zh_soldier,limit=1,sort=nearest] armor.chest with minecraft:iron_chestplate
 item replace entity @e[tag=zh_soldier,limit=1,sort=nearest] armor.legs with minecraft:chainmail_leggings
 item replace entity @e[tag=zh_soldier,limit=1,sort=nearest] armor.feet with minecraft:iron_boots
+item replace entity @e[tag=zh_soldier,limit=1,sort=nearest] weapon.mainhand with minecraft:iron_sword
