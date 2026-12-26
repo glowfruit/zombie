@@ -28,7 +28,8 @@ public final class ZombieSystem {
                                     float baseDamageTaken, float damageTaken, boolean blocked) {
         if (!(victim instanceof ServerPlayer player) || blocked || damageTaken <= 0.0F) return;
         if (!(source.getEntity() instanceof LivingEntity attacker)) return;
-        if (!(attacker instanceof Zombie) && !attacker.entityTags().contains("zh_infected_mob")) return;
+        if (!(attacker instanceof Zombie) && !attacker.entityTags().contains("zh_infected_mob")
+                && !attacker.entityTags().contains("zh_boss")) return;
         if (player.entityTags().contains("zh_infected")
                 || player.entityTags().contains("zh_waiting_7d")) return;
 
@@ -57,7 +58,12 @@ public final class ZombieSystem {
 
     private static int infectionChance(LivingEntity infected, int exposure) {
         int base = 6;
-        if (infected.entityTags().contains("zh_runner")) base = 9;
+        if (infected.entityTags().contains("zh_boss_factory")) base = 26;
+        else if (infected.entityTags().contains("zh_boss_lab")) base = 22;
+        else if (infected.entityTags().contains("zh_boss_hospital")) base = 20;
+        else if (infected.entityTags().contains("zh_boss_army")) base = 18;
+        else if (infected.entityTags().contains("zh_boss_capitol")) base = 16;
+        else if (infected.entityTags().contains("zh_runner")) base = 9;
         else if (infected.entityTags().contains("zh_crawler")) base = 8;
         else if (infected.entityTags().contains("zh_brute")) base = 22;
         else if (infected.entityTags().contains("zh_soldier")) base = 8;
