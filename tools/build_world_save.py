@@ -95,6 +95,62 @@ def rcon_command(sock: socket.socket, command: str, request_id: int) -> str:
     return response
 
 
+
+def run_server_batch(launch_jar: Path, batch_name: str, commands: list[tuple[str, str, int]]) -> None:
+    """Run a small set of world edits, flush them, then restart to release chunk memory."""
+    log_path = SERVER_DIR / f"world-build-{batch_name}.log"
+    with log_path.open("w", encoding="utf-8") as log:
+        process = subprocess.Popen(
+            ["java", "-Xms1G", "-Xmx5G", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=150",
+             "-XX:+ParallelRefProcEnabled", "-jar", str(launch_jar), "nogui"],
+            cwd=SERVER_DIR, stdout=log, stderr=subprocess.STDOUT
+        )
+        sock = None
+        try:
+            deadline = time.time() + 300
+            while time.time() < deadline:
+                if process.poll() is not None:
+                    raise RuntimeError(f"Fabric server exited early in {batch_name} with code {process.returncode}")
+                server_log = log_path.read_text(encoding="utf-8", errors="replace")
+                if "Done (" in server_log and "For help, type" in server_log:
+                    break
+                time.sleep(2)
+            else:
+                raise TimeoutError(f"Fabric server did not start for batch {batch_name} in 300 seconds")
+
+            sock = rcon_connect()
+            for label, command, request_id in commands:
+                result = rcon_command(sock, command, request_id)
+                if any(marker in result for marker in (
+                    "Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument"
+                )):
+                    raise RuntimeError(f"World generation failed ({batch_name}/{label}): {result}")
+            rcon_command(sock, "save-all flush", 900)
+            time.sleep(2)
+            rcon_command(sock, "stop", 901)
+            sock.close()
+            sock = None
+            process.wait(timeout=240)
+            if process.returncode != 0:
+                raise RuntimeError(f"Fabric server stopped with code {process.returncode} after {batch_name}")
+        except Exception:
+            if sock is not None:
+                try:
+                    sock.close()
+                except OSError:
+                    pass
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=20)
+            if log_path.exists():
+                print(log_path.read_text(encoding="utf-8", errors="replace")[-16000:], file=sys.stderr)
+            raise
+
+
 def main() -> None:
     DIST.mkdir(parents=True, exist_ok=True)
     SERVER_DIR.mkdir(parents=True, exist_ok=True)
@@ -173,130 +229,54 @@ def main() -> None:
             raise FileNotFoundError("Fabric installer did not create fabric-server-launch.jar")
         launch_jar = candidates[0]
 
-    log_path = SERVER_DIR / "world-build-server.log"
-    with log_path.open("w", encoding="utf-8") as log:
-        process = subprocess.Popen(
-            ["java", "-Xms2G", "-Xmx7G", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=200", "-jar", str(launch_jar), "nogui"],
-            cwd=SERVER_DIR, stdout=log, stderr=subprocess.STDOUT
-        )
-        try:
-            deadline = time.time() + 240
-            while time.time() < deadline:
-                if process.poll() is not None:
-                    raise RuntimeError(f"Fabric server exited early with code {process.returncode}")
-                text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
-                if "Done (" in text and "For help, type" in text:
-                    break
-                time.sleep(2)
-            else:
-                raise TimeoutError("Fabric server did not finish startup in 240 seconds")
 
-            sock = rcon_connect()
-            try:
-                result = rcon_command(sock, "function zombie:setup/start", 72)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("World setup function did not run: " + result)
-                time.sleep(2)
-                result = rcon_command(sock, "function zombie:world/city_start_haven", 80)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (start_haven): " + result)
-                result = rcon_command(sock, "function zombie:world/city_maple_junction", 81)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (maple_junction): " + result)
-                result = rcon_command(sock, "function zombie:world/city_riverbend", 82)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (riverbend): " + result)
-                rcon_command(sock, "save-all flush", 83)
-                time.sleep(1)
-                result = rcon_command(sock, "function zombie:world/city_quarrytown", 84)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (quarrytown): " + result)
-                result = rcon_command(sock, "function zombie:world/city_pinecrest", 85)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (pinecrest): " + result)
-                result = rcon_command(sock, "function zombie:world/city_redfield", 86)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (redfield): " + result)
-                rcon_command(sock, "save-all flush", 87)
-                time.sleep(1)
-                result = rcon_command(sock, "function zombie:world/city_lakeside", 88)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (lakeside): " + result)
-                result = rcon_command(sock, "function zombie:world/city_dry_creek", 89)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (dry_creek): " + result)
-                result = rcon_command(sock, "function zombie:world/city_industrial_district", 90)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (industrial_district): " + result)
-                rcon_command(sock, "save-all flush", 91)
-                time.sleep(1)
-                result = rcon_command(sock, "function zombie:world/city_port_garrison", 92)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (port_garrison): " + result)
-                result = rcon_command(sock, "function zombie:world/city_airport_metro", 93)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (airport_metro): " + result)
-                result = rcon_command(sock, "function zombie:world/city_west_borough", 94)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (west_borough): " + result)
-                rcon_command(sock, "save-all flush", 95)
-                time.sleep(1)
-                result = rcon_command(sock, "function zombie:world/city_central_metro", 96)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (central_metro): " + result)
-                result = rcon_command(sock, "function zombie:world/city_west_metro", 97)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (west_metro): " + result)
-                result = rcon_command(sock, "function zombie:world/city_east_metro", 98)
-                if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                    raise RuntimeError("City generation failed (east_metro): " + result)
-                rcon_command(sock, "save-all flush", 99)
-                time.sleep(1)
-                # Keep the heaviest final pass split into individual function calls.
-                # This limits one command chain's transient memory and flushes chunks
-                # between roads, terrain and the five story facilities.
-                for label, command, request_id in (
-                    ("roads 1/4", "function zombie:world/roads_01", 100),
-                    ("roads 2/4", "function zombie:world/roads_02", 101),
-                    ("roads 3/4", "function zombie:world/roads_03", 102),
-                    ("roads 4/4", "function zombie:world/roads_04", 103),
-                    ("terrain", "function zombie:world/terrain", 104),
-                    ("story facilities", "function zombie:world/build_story", 105),
-                    ("building interiors 1/3", "function zombie:world/interiors_01", 106),
-                    ("building interiors 2/3", "function zombie:world/interiors_02", 107),
-                    ("building interiors 3/3", "function zombie:world/interiors_03", 108),
-                ):
-                    result = rcon_command(sock, command, request_id)
-                    if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                        raise RuntimeError(f"World finalization failed ({label}): " + result)
-                    rcon_command(sock, "save-all flush", request_id + 20)
-                    time.sleep(2)
-                # Furnish the remaining shells in each settlement and metro hub.
-                for index in range(1, 16):
-                    label = f"building interiors {index}/15"
-                    request_id = 200 + index
-                    result = rcon_command(sock, f"function zombie:world/buildings_{index:02d}", request_id)
-                    if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
-                        raise RuntimeError(f"World building pass failed ({label}): " + result)
-                    rcon_command(sock, "save-all flush", request_id + 20)
-                    time.sleep(1)
-                rcon_command(sock, "scoreboard players set #mapbuilt zh_quest 1", 110)
-                rcon_command(sock, "save-all flush", 111)
-                time.sleep(5)
-                rcon_command(sock, "stop", 112)
-            finally:
-                sock.close()
-            process.wait(timeout=180)
-        except Exception:
-            if process.poll() is None:
-                process.terminate()
-                try:
-                    process.wait(timeout=15)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-            if log_path.exists():
-                print(log_path.read_text(encoding="utf-8", errors="replace")[-12000:], file=sys.stderr)
-            raise
+    # Generate settlements in one pass. The previous failure occurred only after
+    # the long road pass, so the roads are now divided into small batches with a
+    # clean server restart after every batch to release cached chunks.
+    city_names = [
+        "start_haven", "maple_junction", "riverbend", "quarrytown", "pinecrest",
+        "redfield", "lakeside", "dry_creek", "industrial_district", "port_garrison",
+        "airport_metro", "west_borough", "central_metro", "west_metro", "east_metro",
+    ]
+    initial_commands = [("campaign setup", "function zombie:setup/start", 72)]
+    initial_commands += [
+        (f"city {name}", f"function zombie:world/city_{name}", 80 + index)
+        for index, name in enumerate(city_names, start=1)
+    ]
+    run_server_batch(launch_jar, "settlements", initial_commands)
+
+    road_batches = []
+    for road_name, part_count in (("roads_01", 4), ("roads_02", 4), ("roads_03", 5), ("roads_04", 5)):
+        for part in range(1, part_count + 1):
+            road_batches.append(
+                (f"{road_name}_{part:02d}", f"function zombie:world/{road_name}_{part:02d}", 100 + len(road_batches))
+            )
+    for label, command, request_id in road_batches:
+        run_server_batch(launch_jar, label, [(label, command, request_id)])
+
+    final_functions = [
+        ("terrain", "function zombie:world/terrain"),
+        ("story facilities and extraction beacon", "function zombie:world/build_story"),
+        ("key interiors 1/3", "function zombie:world/interiors_01"),
+        ("key interiors 2/3", "function zombie:world/interiors_02"),
+        ("key interiors 3/3", "function zombie:world/interiors_03"),
+    ]
+    final_functions += [
+        (f"building interiors {index:02d}/15", f"function zombie:world/buildings_{index:02d}")
+        for index in range(1, 16)
+    ]
+    for batch_index in range(0, len(final_functions), 3):
+        batch = final_functions[batch_index:batch_index + 3]
+        commands = [
+            (label, command, 300 + batch_index + offset)
+            for offset, (label, command) in enumerate(batch)
+        ]
+        run_server_batch(launch_jar, f"final_{batch_index // 3 + 1:02d}", commands)
+
+    run_server_batch(
+        launch_jar, "complete",
+        [("mark map complete", "scoreboard players set #mapbuilt zh_quest 1", 700)]
+    )
 
     world_dir = SERVER_DIR / WORLD_NAME
     level_dat = world_dir / "level.dat"
