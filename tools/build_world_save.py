@@ -194,7 +194,12 @@ def main() -> None:
     shutil.copy2(api_jar, mods_dir / api_jar.name)
 
     world_datapack = ROOT / "world-template" / "datapacks" / "zombie"
-    datapack_target = SERVER_DIR / WORLD_NAME / "datapacks" / "zombie"
+    # Never reuse a half-generated world from an earlier interrupted attempt.
+    # A clean save prevents stale chunks or missing regions from surviving a retry.
+    previous_world = SERVER_DIR / WORLD_NAME
+    if previous_world.exists():
+        shutil.rmtree(previous_world)
+    datapack_target = previous_world / "datapacks" / "zombie"
     datapack_target.parent.mkdir(parents=True, exist_ok=True)
     if datapack_target.exists():
         shutil.rmtree(datapack_target)
