@@ -80,7 +80,6 @@ public final class ZeroHour implements ModInitializer {
     public static final Item CITY_MAP = register("city_map", new RouteMapItem(properties("city_map").stacksTo(1)));
 
     private static final Map<UUID, Long> LAST_SHOT = new HashMap<>();
-    private static final Map<UUID, Float> LAST_HEALTH = new HashMap<>();
 
     private static Item.Properties properties(String path) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM,
@@ -110,6 +109,7 @@ public final class ZeroHour implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ZombieSystem.register();
         PayloadTypeRegistry.serverboundPlay().register(GunFirePayload.TYPE, GunFirePayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(GunReloadPayload.TYPE, GunReloadPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(GunFirePayload.TYPE, (payload, context) -> fire(context.player()));
@@ -386,40 +386,60 @@ public final class ZeroHour implements ModInitializer {
                 }
 
                 if (player.entityTags().contains("zh_waiting_7d")) continue;
-                float health = player.getHealth();
-                float oldHealth = LAST_HEALTH.getOrDefault(player.getUUID(), health);
-                if (health < oldHealth && !player.entityTags().contains("zh_infected")) {
-                    boolean attackedByZombie = !level.getEntitiesOfClass(Zombie.class,
-                            player.getBoundingBox().inflate(3.5D), Mob::isAlive).isEmpty();
-                    if (attackedByZombie) {
-                        int chance = Math.min(100, intTag(player, "zh_exposure_", 0) + 1 + player.getRandom().nextInt(4));
-                        setLongTag(player, "zh_exposure_", chance);
-                        if (player.getRandom().nextInt(100) < chance) {
-                            player.addTag("zh_infected");
-                            setLongTag(player, "zh_contamination_", 0);
-                            player.sendSystemMessage(Component.literal("감염되었다. 억제제 또는 치료제를 찾아야 한다."));
-                        }
-                    }
+                long suppressantUntil = longTag(player, "zh_suppress_until_", -1L);
+                if (player.entityTags().contains("zh_suppressed")
+                        && suppressantUntil >= 0L && worldTime >= suppressantUntil) {
+                    player.removeTag("zh_suppressed");
+                    removeTagPrefix(player, "zh_suppress_until_");
+                    player.sendSystemMessage(Component.literal("감염 억제제의 효과가 끝났다. 침식이 다시 진행된다."));
                 }
-                LAST_HEALTH.put(player.getUUID(), health);
 
                 if (!player.entityTags().contains("zh_infected")) continue;
+                int contamination = intTag(player, "zh_contamination_", 0);
                 if (worldTime % 20L == 0L) {
-                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                            net.minecraft.world.effect.MobEffects.DARKNESS, 40, 0, true, false, true));
-                }
-                if (minute) {
-                    if (player.getRandom().nextInt(100) < 5) {
+                    if (contamination >= 30) {
                         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.NAUSEA, 100, 0));
+                                net.minecraft.world.effect.MobEffects.HUNGER, 45, 0, true, false, true));
                     }
-                    if (player.getRandom().nextInt(100) < 7) {
+                    if (contamination >= 80) {
                         player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.POISON, 80, 0));
+                                net.minecraft.world.effect.MobEffects.WEAKNESS, 45, 0, true, false, true));
+                    }
+                    if (contamination >= 130) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.DARKNESS, 45, 0, true, false, true));
+                    }
+                    if (contamination >= 180) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.SLOWNESS, 45, 1, true, false, true));
+                    }
+                }
+
+                if (minute) {
+                    if (contamination >= 60 && player.getRandom().nextInt(100) < 12) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.NAUSEA, 160, 0));
+                    }
+                    if (contamination >= 120 && player.getRandom().nextInt(100) < 10) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.POISON, 100, 0));
+                    }
+                    if (contamination >= 170 && player.getRandom().nextInt(100) < 8) {
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.POISON, 160, 1));
                     }
                     if (!player.entityTags().contains("zh_suppressed")) {
-                        int contamination = intTag(player, "zh_contamination_", 0) + 1;
+                        contamination++;
                         setLongTag(player, "zh_contamination_", contamination);
+                        if (contamination == 30) {
+                            player.sendSystemMessage(Component.literal("감염 1단계: 식욕이 사라지고 몸이 무거워진다."));
+                        } else if (contamination == 80) {
+                            player.sendSystemMessage(Component.literal("감염 2단계: 근력 저하와 메스꺼움이 시작된다."));
+                        } else if (contamination == 130) {
+                            player.sendSystemMessage(Component.literal("감염 3단계: 시야가 흔들리고 독성이 혈액에 퍼진다."));
+                        } else if (contamination == 180) {
+                            player.sendSystemMessage(Component.literal("감염 말기: 움직임이 둔해진다. 즉시 치료제를 찾아라."));
+                        }
                         if (contamination >= 200) transformPlayer(player, worldTime);
                     }
                 }
@@ -457,7 +477,7 @@ public final class ZeroHour implements ModInitializer {
         for (String tag : new ArrayList<>(player.entityTags())) {
             if (tag.equals("zh_infected") || tag.equals("zh_suppressed")
                     || tag.startsWith("zh_exposure_") || tag.startsWith("zh_contamination_")
-                    || tag.startsWith("zh_respawn_at_")) player.removeTag(tag);
+                    || tag.startsWith("zh_respawn_at_") || tag.startsWith("zh_suppress_until_")) player.removeTag(tag);
         }
         player.removeEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
         player.removeEffect(net.minecraft.world.effect.MobEffects.NAUSEA);

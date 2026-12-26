@@ -9,7 +9,8 @@
 - Right-click aiming uses the SpyglassItem use state. Regular firearms show a red-dot reticle; sniper rifles use a 4× FOV and graduated scope reticle.
 - Food values: canned tomatoes 5 hunger/3 saturation, canned meat 8/6, hardtack 2/1 with fast eating, stew 9/10. Bandage heals 2 hearts.
 - Empty syringe can be used on a zombie to obtain an infected blood sample. Suppressant pauses contamination but leaves symptoms. Cure item removes infection status/effects.
-- Infection prototype: damage taken near zombies increases exposure chance by a random 1–4%; if infected, darkness is repeatedly applied, per-minute nausea/poison chance is checked, contamination increases by one per Minecraft minute. At 200, a named zombie is created and the player is held in spectator mode for seven Minecraft days before return.
+- Zombie infection: only confirmed damage from a zombie bite adds exposure; each infected subtype has its own infection chance and special bite effect. Infection progresses through four escalating symptom stages and reaches transformation at 200 Minecraft minutes unless suppressed. Suppressant pauses progression for 30 Minecraft minutes but does not remove symptoms; the final cure removes infection.
+- Special infected behavior: acid/bloater deaths create toxic clouds; brute/bloater drop mutant tissue, soldiers can drop ammunition, and howler deaths speed nearby infected. Ten named zombie-family variants are defined in the datapack.
 - Map item with route coordinates and a 3×3 map recipe.
 - Datapack-driven zombie encounter templates for ten named types, with distinct vanilla entity bases for some variants.
 - Five story facilities. Entering each arena starts its named boss; simple boss-specific debuffs/teleport patterns and periodic minion waves run. A bedrock-sealed side room opens after the boss entity is gone. Facility rooms contain loot/report chests.
@@ -22,7 +23,7 @@
 - Firearms use low-poly cuboid 3D item meshes, not detailed skinned weapon rigs. Reload timing is visible in the HUD, but there is no articulated hand/weapon reload or inspect animation.
 - Recoil is a client view kick with recovery; it is not a full animated weapon/arm rig. Brass casing ejection is currently a short-lived item particle, not a dedicated casing entity/model.
 - Weapon classes currently use different vanilla sound events/pitches. Custom-recorded firearm sound assets and layered indoor/outdoor sound attenuation are not complete.
-- Ten zombies are still mostly named vanilla entities, not ten original 3D mesh/texture/AI packages. Spawn templates are a functional first encounter pass, not final balanced creature behaviors.
+- Ten infected types remain based on vanilla zombie-family entities rather than original animated mesh rigs. Their distinct first-pass behaviors are now linked to bite effects, area hazards, drops and nearby-ally buffs. Custom geometry, wall-climbing pathfinding and final balance tuning remain incomplete.
 - Boss health bars are simple named bars, not yet synchronized to actual remaining HP. Boss encounters use the vanilla zombie/husk/drowned entities with potion effects; attack patterns are intentionally lightweight prototypes.
 - Generated buildings have exterior shells, repeated floor plates, glass windows and loot containers. They are not fully furnished interiors and every chest is not yet matched to a detailed shop/room-specific loot table.
 - The map is a 15-hub playable region, not a pre-generated 30,000,000 × 30,000,000 city map. The boundary is set to the requested size; unvisited terrain remains vanilla-generated.
