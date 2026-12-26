@@ -113,7 +113,7 @@ LOOT = {
 }
 
 ITEM_ROW = re.compile(
-    r"^item replace block (-?[0-9]+) (-?[0-9]+) (-?[0-9]+) container[.][0-9]+ with [a-z0-9_:]+ [0-9]+$"
+    r"^item replace block (-?\\d+) (-?\\d+) (-?\\d+) container\\.\\d+ with [a-z0-9_:]+ \\d+$"
 )
 
 
@@ -145,7 +145,7 @@ def main() -> None:
                 seen.add(position)
         if not seen:
             raise RuntimeError(f"No chest loot rows were found in {function_file}")
-        function_file.write_text(chr(10).join(rewritten) + chr(10), encoding="utf-8")
+        function_file.write_text("\\n".join(rewritten) + "\\n", encoding="utf-8")
         total_chests += len(seen)
 
     loot_root = data_pack / "data" / "zombie" / "loot_table" / "chests"
@@ -154,20 +154,20 @@ def main() -> None:
         payload = {
             "type": "minecraft:chest",
             "pools": [{
-                "rolls": {"type": "minecraft:uniform", "min": 2.0, "max": 4.0},
+                "rolls": {"min": 2.0, "max": 4.0},
                 "entries": [{
                     "type": "minecraft:item",
                     "name": item,
                     "weight": weight,
                     "functions": [{
                         "function": "minecraft:set_count",
-                        "count": {"type": "minecraft:uniform", "min": minimum, "max": maximum},
+                        "count": {"min": minimum, "max": maximum},
                     }],
                 } for item, weight, minimum, maximum in entries],
             }],
         }
         (loot_root / f"{name}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8"
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
         )
 
     print(f"Generated {len(LOOT)} role-specific loot tables for {total_chests} building chests.")
