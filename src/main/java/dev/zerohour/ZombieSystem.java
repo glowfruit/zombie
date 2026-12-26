@@ -44,7 +44,7 @@ public final class ZombieSystem {
             for (ServerPlayer watcher : level.players()) {
                 for (Zombie zombie : level.getEntitiesOfClass(
                         Zombie.class, watcher.getBoundingBox().inflate(48.0D),
-                        entity -> entity.isAlive() && entity.entityTags().contains("zh_infected_mob"))) {
+                        entity -> entity.isAlive() && (entity.entityTags().contains("zh_infected_mob") || entity.entityTags().contains("zh_boss")))) {
                     if (!handled.add(zombie.getUUID())) continue;
                     ServerPlayer target = nearestPlayer(zombie, level.players());
                     if (target != null) tickVariant(zombie, target, level);
