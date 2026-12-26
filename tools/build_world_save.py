@@ -318,13 +318,23 @@ def main() -> None:
     for region_file in region_files:
         if region_file.stat().st_size < 8192:
             continue
+        has_chunk = False
         with region_file.open("rb") as region_stream:
             locations = region_stream.read(4096)
-        has_chunk = any(
-            int.from_bytes(locations[offset:offset + 4], "big") >> 8 >= 2
-            and (int.from_bytes(locations[offset:offset + 4], "big") & 0xFF) > 0
-            for offset in range(0, 4096, 4)
-        )
+            for offset in range(0, 4096, 4):
+                entry = int.from_bytes(locations[offset:offset + 4], "big")
+                sector_offset = entry >> 8
+                sector_count = entry & 0xFF
+                if sector_offset < 2 or sector_count == 0:
+                    continue
+                region_stream.seek(sector_offset * 4096)
+                chunk_header = region_stream.read(5)
+                if len(chunk_header) != 5:
+                    continue
+                chunk_length = int.from_bytes(chunk_header[:4], "big")
+                if 1 <= chunk_length <= sector_count * 4096 - 4 and chunk_header[4] in (1, 2, 3, 4):
+                    has_chunk = True
+                    break
         if has_chunk:
             valid_regions.append(region_file)
     if not valid_regions:
