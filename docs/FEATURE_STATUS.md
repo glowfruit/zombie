@@ -30,3 +30,8 @@
 - The motorcycle item and recipes exist, but the two-seat vehicle entity, fuel use, speed control and passenger interactions are not implemented.
 - There is no full cure-tower beam/cinematic ending yet. The cure can be crafted and used directly.
 - Original ambient, weapon and zombie sound library is not complete; current weapon sound is a vanilla crossbow sound.
+
+
+## Current world and building pass
+- Fifteen connected settlement/metro hubs contain 396 shell buildings. Every shell receives an accessible two-block entrance, internal ladder shaft, ceiling lighting, furnishing clusters and role-based supply containers; fifteen key buildings also have specialized interiors.
+- The world-save build is split into four road commands and eighteen interior batches, each flushed to disk during generation, to avoid the previous long-running RCON road command timeout.

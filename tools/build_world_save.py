@@ -271,6 +271,15 @@ def main() -> None:
                         raise RuntimeError(f"World finalization failed ({label}): " + result)
                     rcon_command(sock, "save-all flush", request_id + 20)
                     time.sleep(2)
+                # Furnish the remaining shells in each settlement and metro hub.
+                for index in range(1, 16):
+                    label = f"building interiors {index}/15"
+                    request_id = 200 + index
+                    result = rcon_command(sock, f"function zombie:world/buildings_{index:02d}", request_id)
+                    if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
+                        raise RuntimeError(f"World building pass failed ({label}): " + result)
+                    rcon_command(sock, "save-all flush", request_id + 20)
+                    time.sleep(1)
                 rcon_command(sock, "scoreboard players set #mapbuilt zh_quest 1", 110)
                 rcon_command(sock, "save-all flush", 111)
                 time.sleep(5)

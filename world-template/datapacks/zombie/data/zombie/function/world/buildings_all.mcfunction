@@ -1,0 +1,15 @@
+function zombie:world/buildings_01
+function zombie:world/buildings_02
+function zombie:world/buildings_03
+function zombie:world/buildings_04
+function zombie:world/buildings_05
+function zombie:world/buildings_06
+function zombie:world/buildings_07
+function zombie:world/buildings_08
+function zombie:world/buildings_09
+function zombie:world/buildings_10
+function zombie:world/buildings_11
+function zombie:world/buildings_12
+function zombie:world/buildings_13
+function zombie:world/buildings_14
+function zombie:world/buildings_15
