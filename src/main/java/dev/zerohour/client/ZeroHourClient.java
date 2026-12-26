@@ -6,6 +6,7 @@ import dev.zerohour.GunItem;
 import dev.zerohour.GunReloadPayload;
 import dev.zerohour.GunStatePayload;
 import dev.zerohour.MotorcycleActionPayload;
+import dev.zerohour.MotorcycleStatePayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -40,6 +41,9 @@ public final class ZeroHourClient implements ClientModInitializer {
     private static int syncedMagazine;
     private static int syncedCapacity;
     private static int syncedReserve;
+    private static int motorcycleFuel;
+    private static int motorcycleMaxFuel = 12000;
+    private static boolean motorcycleLights;
 
     @Override
     public void onInitializeClient() {
@@ -50,6 +54,14 @@ public final class ZeroHourClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(
                 GunStatePayload.TYPE,
                 (payload, context) -> receiveGunState(payload)
+        );
+        ClientPlayNetworking.registerGlobalReceiver(
+                MotorcycleStatePayload.TYPE,
+                (payload, context) -> {
+                    motorcycleFuel = payload.fuel();
+                    motorcycleMaxFuel = Math.max(1, payload.maxFuel());
+                    motorcycleLights = payload.lights();
+                }
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -64,6 +76,9 @@ public final class ZeroHourClient implements ClientModInitializer {
                 syncedMagazine = 0;
                 syncedCapacity = 0;
                 syncedReserve = 0;
+                motorcycleFuel = 0;
+                motorcycleMaxFuel = 12000;
+                motorcycleLights = false;
                 return;
             }
 
@@ -79,8 +94,7 @@ public final class ZeroHourClient implements ClientModInitializer {
                 recoilYawRecovery -= recovery;
             }
 
-            if (client.player.getVehicle() instanceof Horse bike
-                    && bike.entityTags().contains("zh_motorcycle")) {
+            if (client.player.getVehicle() instanceof Horse bike && isMotorcycle(bike)) {
                 if (HORN_KEY.consumeClick()) {
                     ClientPlayNetworking.send(new MotorcycleActionPayload(1));
                 }
@@ -128,6 +142,20 @@ public final class ZeroHourClient implements ClientModInitializer {
             }
             attackWasDown = attackDown;
         });
+    }
+
+    public static boolean isMotorcycle(Horse horse) {
+        return horse.getCustomName() != null
+                && horse.getCustomName().getString().equals("ZERO HOUR Motorcycle");
+    }
+
+    public static int motorcycleFuelPercent() {
+        return Math.max(0, Math.min(100,
+                Math.round(100.0F * motorcycleFuel / Math.max(1, motorcycleMaxFuel))));
+    }
+
+    public static boolean motorcycleLightsOn() {
+        return motorcycleLights;
     }
 
     private static void receiveGunState(GunStatePayload payload) {

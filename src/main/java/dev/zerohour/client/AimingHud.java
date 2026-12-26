@@ -1,7 +1,7 @@
 package dev.zerohour.client;
 
 import dev.zerohour.GunItem;
-import dev.zerohour.MotorcycleItem;
+import dev.zerohour.client.ZeroHourClient;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -28,11 +28,8 @@ public final class AimingHud {
         int cx = width / 2;
         int cy = height / 2;
 
-        if (mc.player.getVehicle() instanceof Horse bike
-                && bike.entityTags().contains("zh_motorcycle")) {
-            int fuel = MotorcycleItem.fuelLevel(bike);
-            int percent = Math.max(0, Math.min(100,
-                    Math.round(100.0F * fuel / MotorcycleItem.maximumFuel())));
+        if (mc.player.getVehicle() instanceof Horse bike && ZeroHourClient.isMotorcycle(bike)) {
+            int percent = ZeroHourClient.motorcycleFuelPercent();
             String dashboard = "오토바이   연료 " + percent + "%   H 경적   L 전조등";
             graphics.text(mc.font, dashboard,
                     cx - mc.font.width(dashboard) / 2, height - 42, 0xFFFFD28A);

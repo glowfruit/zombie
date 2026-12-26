@@ -155,6 +155,10 @@ public final class MotorcycleItem extends Item {
         return MAX_FUEL;
     }
 
+    public static boolean lightsOn(Horse bike) {
+        return bike.entityTags().contains("zh_motorcycle_lights");
+    }
+
     public static void handleAction(ServerPlayer player, int action) {
         if (!(player.getVehicle() instanceof Horse bike)
                 || !bike.entityTags().contains("zh_motorcycle")) {

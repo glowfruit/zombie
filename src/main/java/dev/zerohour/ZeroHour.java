@@ -118,6 +118,7 @@ public final class ZeroHour implements ModInitializer {
         PayloadTypeRegistry.serverboundPlay().register(GunReloadPayload.TYPE, GunReloadPayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(MotorcycleActionPayload.TYPE, MotorcycleActionPayload.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(GunStatePayload.TYPE, GunStatePayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(MotorcycleStatePayload.TYPE, MotorcycleStatePayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(GunFirePayload.TYPE, (payload, context) -> fire(context.player()));
         ServerPlayNetworking.registerGlobalReceiver(GunReloadPayload.TYPE, (payload, context) -> reload(context.player()));
         ServerPlayNetworking.registerGlobalReceiver(MotorcycleActionPayload.TYPE,
@@ -163,6 +164,11 @@ public final class ZeroHour implements ModInitializer {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (player.getVehicle() instanceof Horse bike && bike.entityTags().contains("zh_motorcycle")) {
                 MotorcycleItem.tick(bike, player);
+                if (bike.level().getGameTime() % 10L == 0L) {
+                    ServerPlayNetworking.send(player, new MotorcycleStatePayload(
+                            MotorcycleItem.fuelLevel(bike), MotorcycleItem.maximumFuel(),
+                            MotorcycleItem.lightsOn(bike)));
+                }
             }
         }
     }
