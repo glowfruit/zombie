@@ -78,7 +78,7 @@ public final class ZombieSystem {
             spawnToxicCloud(zombie, level, 3.0F, 80, 0);
             if (zombie.getRandom().nextBoolean()) zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
         } else if (zombie.entityTags().contains("zh_brute")) {
-            zombie.spawnAtLocation(ZeroHour.MUTANT_FLESH);
+            zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
         } else if (zombie.entityTags().contains("zh_soldier")) {
             zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 2 + zombie.getRandom().nextInt(3)));
         }
