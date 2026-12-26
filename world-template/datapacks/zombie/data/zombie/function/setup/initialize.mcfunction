@@ -17,3 +17,4 @@ scoreboard players set #factory_hp zh_clock 0
 scoreboard players set #lab_hp zh_clock 0
 scoreboard players set #capitol_hp zh_clock 0
 scoreboard players set #hospital_hp zh_clock 0
+scoreboard players set #ending_notice zh_quest 0
