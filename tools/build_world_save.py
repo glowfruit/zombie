@@ -262,6 +262,9 @@ def main() -> None:
                     ("roads 4/4", "function zombie:world/roads_04", 103),
                     ("terrain", "function zombie:world/terrain", 104),
                     ("story facilities", "function zombie:world/build_story", 105),
+                    ("building interiors 1/3", "function zombie:world/interiors_01", 106),
+                    ("building interiors 2/3", "function zombie:world/interiors_02", 107),
+                    ("building interiors 3/3", "function zombie:world/interiors_03", 108),
                 ):
                     result = rcon_command(sock, command, request_id)
                     if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
