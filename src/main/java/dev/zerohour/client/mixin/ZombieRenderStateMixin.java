@@ -9,4 +9,10 @@ import org.spongepowered.asm.mixin.Unique;
 public abstract class ZombieRenderStateMixin {
     @Unique
     public int zeroHour$variant;
+
+    @Unique
+    public boolean zeroHour$bossPhaseTwo;
+
+    @Unique
+    public boolean zeroHour$bossHit;
 }

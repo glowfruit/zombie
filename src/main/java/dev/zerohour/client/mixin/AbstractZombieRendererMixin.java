@@ -23,7 +23,23 @@ public abstract class AbstractZombieRendererMixin {
         else if (entity.entityTags().contains("zh_crawler")) variant = 6;
         else if (entity.entityTags().contains("zh_howler")) variant = 7;
         else if (entity.entityTags().contains("zh_ambusher")) variant = 8;
+        else if (entity.entityTags().contains("zh_boss_army")) variant = 9;
+        else if (entity.entityTags().contains("zh_boss_factory")) variant = 10;
+        else if (entity.entityTags().contains("zh_boss_lab")) variant = 11;
+        else if (entity.entityTags().contains("zh_boss_capitol")) variant = 12;
+        else if (entity.entityTags().contains("zh_boss_hospital")) variant = 13;
 
-        ((ZombieRenderStateMixin) (Object) state).zeroHour$variant = variant;
+        ZombieRenderStateMixin bossState = (ZombieRenderStateMixin) (Object) state;
+        bossState.zeroHour$variant = variant;
+        bossState.zeroHour$bossPhaseTwo = entity.entityTags().contains("zh_phase_two");
+        long hitUntil = 0L;
+        for (String tag : entity.entityTags()) {
+            if (tag.startsWith("zh_boss_hit_until_")) {
+                try { hitUntil = Long.parseLong(tag.substring("zh_boss_hit_until_".length())); }
+                catch (NumberFormatException ignored) { hitUntil = 0L; }
+                break;
+            }
+        }
+        bossState.zeroHour$bossHit = hitUntil > entity.level().getGameTime();
     }
 }

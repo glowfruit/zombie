@@ -215,6 +215,15 @@ public final class ZombieSystem {
 
     private static void afterDamage(LivingEntity victim, DamageSource source,
                                     float baseDamageTaken, float damageTaken, boolean blocked) {
+        if (victim instanceof Zombie boss && damageTaken > 0.0F
+                && (boss.entityTags().contains("zh_boss_army")
+                || boss.entityTags().contains("zh_boss_factory")
+                || boss.entityTags().contains("zh_boss_lab")
+                || boss.entityTags().contains("zh_boss_capitol")
+                || boss.entityTags().contains("zh_boss_hospital"))) {
+            writeLongTag(boss, "zh_boss_hit_until_", boss.level().getGameTime() + 9L);
+        }
+
         if (!(victim instanceof ServerPlayer player) || blocked || damageTaken <= 0.0F) return;
         if (!(source.getEntity() instanceof Zombie zombie)) return;
         if (player.entityTags().contains("zh_infected")
