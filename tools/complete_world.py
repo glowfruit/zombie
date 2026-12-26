@@ -523,7 +523,7 @@ def build_landmarks():
     end(bounds)
 
     # West Metro: maintenance sidings and a derailed carriage.
-    bounds = (-7680, -4352, -7360, -4160)
+    bounds = (-7680, -4352, -7360, -4176)
     begin("WEST METRO — rail yard and derailed carriage", bounds)
     lines.extend([
         "fill -7660 63 -4300 -7380 63 -4300 minecraft:gravel",
