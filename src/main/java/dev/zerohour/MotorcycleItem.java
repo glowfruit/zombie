@@ -60,12 +60,14 @@ public final class MotorcycleItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        bike.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
+        bike.setPos(player.getX(), player.getY(), player.getZ());
+        bike.setYRot(player.getYRot());
+        bike.setXRot(0.0F);
         bike.setTamed(true);
         bike.setOwner(player);
         bike.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
         bike.setPersistenceRequired();
-        bike.setInvulnerable(true);
+        bike.setPermanentlyInvulnerable(true);
         bike.setInvisible(true);
         bike.setCustomName(Component.literal("ZERO HOUR Motorcycle"));
         bike.setCustomNameVisible(false);
@@ -77,11 +79,12 @@ public final class MotorcycleItem extends Item {
 
         ArmorStand visual = EntityTypes.ARMOR_STAND.create(serverLevel, EntitySpawnReason.COMMAND);
         if (visual != null) {
-            visual.moveTo(bike.getX(), bike.getY() - 0.65D, bike.getZ(), bike.getYRot(), 0.0F);
+            visual.setPos(bike.getX(), bike.getY() - 0.65D, bike.getZ());
+            visual.setYRot(bike.getYRot());
+            visual.setXRot(0.0F);
             visual.setInvisible(true);
             visual.setNoGravity(true);
-            visual.setInvulnerable(true);
-            visual.setSmall(true);
+            visual.setPermanentlyInvulnerable(true);
             visual.setNoBasePlate(true);
             visual.setShowArms(false);
             visual.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ZeroHour.MOTORCYCLE));
