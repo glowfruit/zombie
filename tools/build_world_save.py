@@ -101,7 +101,7 @@ def run_server_batch(launch_jar: Path, batch_name: str, commands: list[tuple[str
     log_path = SERVER_DIR / f"world-build-{batch_name}.log"
     with log_path.open("w", encoding="utf-8") as log:
         process = subprocess.Popen(
-            ["java", "-Xms1G", "-Xmx5G", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=150",
+            ["java", "-Xms1G", f"-Xmx{os.environ.get('ZERO_HOUR_SERVER_XMX', '6G')}", "-XX:+UseG1GC", "-XX:MaxGCPauseMillis=150",
              "-XX:+ParallelRefProcEnabled", "-jar", str(launch_jar), "nogui"],
             cwd=SERVER_DIR, stdout=log, stderr=subprocess.STDOUT
         )

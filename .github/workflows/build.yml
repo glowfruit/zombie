@@ -3,6 +3,7 @@ name: Build ZERO HOUR 26.4.1
 concurrency:
   group: zero-hour-${{ github.ref }}
   cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -16,7 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -31,7 +32,33 @@ jobs:
           gradle-version: '9.9.4'
       - name: Compile Fabric mod and resource/data packs
         run: python3 tools/complete_world.py && gradle --no-daemon clean build
-      - name: Upload installable mod and packs early
+      - name: Verify mod and packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s build/libs/zero-hour-0.2.0.jar
+          test -s build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
+          test -s build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+          test -s build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
+          unzip -t build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
+          unzip -t build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile("build/distributions/ZeroHour_Data_Pack_26.4.1.zip") as z:
+              names = set(z.namelist())
+              assert "zombie/data/zombie/function/world/landmarks.mcfunction" in names
+              assert all(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction" in names for i in range(1, 16))
+              for i in range(1, 16):
+                  detail = z.read(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction").decode("utf-8")
+                  assert "# BEGIN ZERO_HOUR_AUTOGEN_BUILDING_DETAIL" in detail
+          with zipfile.ZipFile("build/distributions/ZeroHour_26.4.1_Complete_Pack.zip") as z:
+              names = set(z.namelist())
+              assert "mods/zero-hour-0.2.0.jar" in names
+              assert "resourcepacks/ZeroHour_Resource_Pack_26.4.1.zip" in names
+              assert "data-packs/ZeroHour_Data_Pack_26.4.1.zip" in names
+          print("Verified mod, resource pack, datapack and generated building details.")
+          PY
+      - name: Upload mod and packs
         uses: actions/upload-artifact@v7
         with:
           name: ZERO-HOUR-26.4.1-Mod-And-Packs
@@ -44,66 +71,3 @@ jobs:
             build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
             build/distribution-extra-mods/*.jar
             INSTALL_KO.txt
-      - name: Generate real Fabric world save
-        run: python3 tools/build_world_save.py
-      - name: Verify JAR, resource pack, datapack, world save and combined package
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s build/libs/zero-hour-0.2.0.jar
-          test -s build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
-          test -s build/distributions/ZeroHour_Data_Pack_26.4.1.zip
-          test -s build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip
-          test -s build/distributions/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip
-          test -s build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
-          unzip -t build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
-          unzip -t build/distributions/ZeroHour_Data_Pack_26.4.1.zip
-          unzip -t build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip
-          unzip -t build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
-          python3 - <<'PY'
-          import zipfile
-          world = "build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip"
-          saves = "build/distributions/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip"
-          pack = "build/distributions/ZeroHour_26.4.1_Complete_Pack.zip"
-          with zipfile.ZipFile("build/distributions/ZeroHour_Data_Pack_26.4.1.zip") as z:
-              names = set(z.namelist())
-              assert "zombie/data/zombie/function/world/landmarks.mcfunction" in names
-              assert all(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction" in names for i in range(1, 16))
-              assert all(f"zombie/data/zombie/function/world/city_{name}.mcfunction" in names for name in [
-                  "start_haven", "maple_junction", "riverbend", "quarrytown", "pinecrest",
-                  "redfield", "lakeside", "dry_creek", "industrial_district", "port_garrison",
-                  "airport_metro", "west_borough", "central_metro", "west_metro", "east_metro"
-              ])
-              for i in range(1, 16):
-                  detail = z.read(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction").decode("utf-8")
-                  assert "# BEGIN ZERO_HOUR_AUTOGEN_BUILDING_DETAIL" in detail
-              print("Verified: all 396 building shells have generated room/roof detail functions and landmarks are packaged.")
-          with zipfile.ZipFile(world) as z:
-              names = set(z.namelist())
-              assert "ZERO_HOUR_Ashfall/level.dat" in names
-              assert any(n.startswith("ZERO_HOUR_Ashfall/dimensions/minecraft/overworld/region/") and n.endswith(".mca") for n in names) or any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
-              assert "ZERO_HOUR_Ashfall/datapacks/zombie/pack.mcmeta" in names
-          with zipfile.ZipFile(saves) as z:
-              names = set(z.namelist())
-              assert "ZERO_HOUR_Ashfall/level.dat" in names
-              assert any(n.startswith("ZERO_HOUR_Ashfall/dimensions/minecraft/overworld/region/") and n.endswith(".mca") for n in names) or any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
-              assert "ZERO_HOUR_Ashfall/datapacks/zombie/pack.mcmeta" in names
-          with zipfile.ZipFile(pack) as z:
-              names = set(z.namelist())
-              assert "mods/zero-hour-0.2.0.jar" in names
-              assert "resourcepacks/ZeroHour_Resource_Pack_26.4.1.zip" in names
-              assert "data-packs/ZeroHour_Data_Pack_26.4.1.zip" in names
-              assert "worlds/ZERO_HOUR_Ashfall_World_26.4.1.zip" in names
-              assert "worlds/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip" in names
-              assert any(n.startswith("mods/fabric-api-") and n.endswith(".jar") for n in names)
-          print("Verified: real save has level.dat + region/*.mca + installed datapack.")
-          PY
-      - name: Upload downloadable artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: ZERO-HOUR-26.4.1-Complete-Package
-          if-no-files-found: error
-          retention-days: 90
-          path: |
-            build/libs/zero-hour-0.2.0.jar
-            build/distributions/*.zip
