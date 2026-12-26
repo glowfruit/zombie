@@ -13,7 +13,7 @@
 - Special infected behavior: acid/bloater deaths create toxic clouds; brute/bloater drop mutant tissue, soldiers can drop ammunition, and howler deaths speed nearby infected. Ten named zombie-family variants are defined in the datapack.
 - Map item with route coordinates and a 3×3 map recipe.
 - Datapack-driven zombie encounter templates for ten named types, with distinct vanilla entity bases for some variants.
-- Five story facilities. Entering each arena starts its named boss; simple boss-specific debuffs/teleport patterns and periodic minion waves run. A bedrock-sealed side room opens after the boss entity is gone. Facility rooms contain loot/report chests.
+- Five story bosses: Iron Company Commander, Cultivation Mother, Specimen 00, Agitator and Surgery Supervisor. Each arena activates its boss on entry, shows an arena-local boss bar tied to current HP, and uses a distinct cooldown-based attack pattern. Low-health phases intensify attacks; periodic reinforcements are locally capped. Victory removes arena adds, opens the sealed reward room and grants boss-specific loot.
 - A real generated Minecraft world save is created in CI with a level.dat, region chunks and datapack already in the correct world/datapacks folder.
 - Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large), 435 generated building shells with floor slabs/windows/chests, asphalt links, rivers, a broken iron bridge, a rocky ridge and abandoned vehicle props.
 - Build-time 64×64 item icons and zombie/husk/drowned/villager-zombie family texture overrides.
@@ -24,7 +24,7 @@
 - Recoil is a client view kick with recovery; it is not a full animated weapon/arm rig. Brass casing ejection is currently a short-lived item particle, not a dedicated casing entity/model.
 - Weapon classes currently use different vanilla sound events/pitches. Custom-recorded firearm sound assets and layered indoor/outdoor sound attenuation are not complete.
 - Ten infected types remain based on vanilla zombie-family entities rather than original animated mesh rigs. Their distinct first-pass behaviors are now linked to bite effects, area hazards, drops and nearby-ally buffs. Common and elite infected share a population tag; nearby horde waves count the tagged entities before spawning and cap the local group at 18. Howlers call one local reinforcement at a time. Custom geometry, wall-climbing pathfinding and final balance tuning remain incomplete.
-- Boss health bars are simple named bars, not yet synchronized to actual remaining HP. Boss encounters use the vanilla zombie/husk/drowned entities with potion effects; attack patterns are intentionally lightweight prototypes.
+- Bosses remain based on vanilla zombie/husk/drowned entities with equipment profiles, potion attributes and command-driven attacks. They do not yet have custom animated 3D models, bespoke hit animations or fully scripted cinematic phases.
 - Generated buildings have exterior shells, repeated floor plates, glass windows and loot containers. They are not fully furnished interiors and every chest is not yet matched to a detailed shop/room-specific loot table.
 - The map is a 15-hub playable region, not a pre-generated 30,000,000 × 30,000,000 city map. The boundary is set to the requested size; unvisited terrain remains vanilla-generated.
 - The motorcycle item and recipes exist, but the two-seat vehicle entity, fuel use, speed control and passenger interactions are not implemented.
