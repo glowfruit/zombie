@@ -4,7 +4,10 @@
   "package": "dev.zerohour.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "CameraAimMixin"
+    "CameraAimMixin",
+    "ZombieRenderStateMixin",
+    "AbstractZombieRendererMixin",
+    "InfectedHumanoidModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
