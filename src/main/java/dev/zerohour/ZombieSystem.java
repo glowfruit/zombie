@@ -73,14 +73,14 @@ public final class ZombieSystem {
 
         if (zombie.entityTags().contains("zh_bloater")) {
             spawnToxicCloud(zombie, level, 4.0F, 120, 1);
-            zombie.spawnAtLocation(ZeroHour.MUTANT_FLESH);
+            zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
         } else if (zombie.entityTags().contains("zh_acid")) {
             spawnToxicCloud(zombie, level, 3.0F, 80, 0);
-            if (zombie.getRandom().nextBoolean()) zombie.spawnAtLocation(ZeroHour.MUTANT_FLESH);
+            if (zombie.getRandom().nextBoolean()) zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
         } else if (zombie.entityTags().contains("zh_brute")) {
             zombie.spawnAtLocation(ZeroHour.MUTANT_FLESH);
         } else if (zombie.entityTags().contains("zh_soldier")) {
-            zombie.spawnAtLocation(new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 2 + zombie.getRandom().nextInt(3)));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 2 + zombie.getRandom().nextInt(3)));
         }
 
         if (zombie.entityTags().contains("zh_howler")) {
