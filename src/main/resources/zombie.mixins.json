@@ -1,5 +1,5 @@
 {
-  "required": true,
+  "required": false,
   "minVersion": "0.8",
   "package": "dev.zerohour.client.mixin",
   "compatibilityLevel": "JAVA_25",
@@ -11,7 +11,7 @@
     "ModelPartChildrenAccessor"
   ],
   "injectors": {
-    "defaultRequire": 1
+    "defaultRequire": 0
   },
   "overwrites": {
     "requireAnnotations": true
