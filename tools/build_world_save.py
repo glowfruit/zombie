@@ -252,8 +252,16 @@ def main() -> None:
             road_batches.append(
                 (f"{road_name}_{part:02d}", f"function zombie:world/{road_name}_{part:02d}", 100 + len(road_batches))
             )
-    for label, command, request_id in road_batches:
-        run_server_batch(launch_jar, label, [(label, command, request_id)])
+    # Each road function adds and removes its own forceload area. Run three
+    # adjacent segments per server session to cut cold-start overhead while still
+    # flushing frequently enough to release cached chunks between groups.
+    for batch_index in range(0, len(road_batches), 3):
+        batch = road_batches[batch_index:batch_index + 3]
+        commands = [
+            (label, command, request_id)
+            for label, command, request_id in batch
+        ]
+        run_server_batch(launch_jar, f"roads_{batch_index // 3 + 1:02d}", commands)
 
     final_functions = [
         ("terrain", "function zombie:world/terrain"),
