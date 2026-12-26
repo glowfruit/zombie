@@ -28,8 +28,12 @@ Requires Java 25 and Gradle 9.9.4:
 
 The GitHub Actions pipeline starts a temporary Fabric 26.4.1 server, runs the world setup and city-generation functions, saves the world, and verifies the save archive structure before publishing the artifacts.
 
+## Story and ending
+- Five facility investigation records reveal the collapse and the final treatment formula. Defeat all five bosses to unlock the last objective.
+- Craft and use the final cure, then reach the Airport Metro beacon to trigger the one-time extraction ending, **THE LAST FLIGHT**. The ending is a text/title/sound sequence, not a full cinematic.
+
 ## World scope
-The world border is 30,000,000 × 30,000,000. Fifteen named city/village hubs (2 villages, 6 small, 4 medium, 3 large), 435 building shells, road connections, a river/bridge, an outer ridge, wreck props and five story facilities form the first playable region. This does not pre-generate the entire 30-million-block square.
+The world border is 30,000,000 × 30,000,000. Fifteen named city/village hubs (2 villages, 6 small, 4 medium, 3 large), 396 building shells, furnished interiors, road connections, rivers, a broken bridge, an outer ridge, wreck props and five boss facilities form the first playable region. Each building receives accessible doors, ladder access, lighting and salvage supplies; fifteen key locations have role-specific interiors. This does not pre-generate the entire 30-million-block square.
 
 ## In-game controls
 - Left click / hold: fire. The server checks magazine ammo, fire rate, range, walls, damage and durability.
@@ -37,5 +41,6 @@ The world border is 30,000,000 × 30,000,000. Fifteen named city/village hubs (2
 - Right click: aim (red-dot reticle on regular firearms, 4× scope on sniper rifles).
 - Firearms now use low-poly 3D item meshes, per-class muzzle sounds, view recoil/recovery, muzzle flash, casing particles and 8-pellet shotgun spread.
 - Right click city map: open the city-route screen. Press Esc to close.
+- Use the motorcycle item to spawn/board the rideable bike. Use a fuel can while near it to refill; the single-seat vehicle slows when empty.
 
-See `docs/FEATURE_STATUS.md` for the precise implemented/prototype status. Zombie-system changes are checked by the Java 25 / Fabric 26.4.1 CI build before a new install bundle is published.
+See `docs/FEATURE_STATUS.md` for the precise implemented/prototype status. The motorcycle is a horse-based rideable prototype with a custom visual, not a custom physics vehicle. Zombie-system changes are checked by the Java 25 / Fabric 26.4.1 CI build before a new install bundle is published.
