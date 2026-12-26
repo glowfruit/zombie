@@ -38,4 +38,4 @@ The world border is 30,000,000 × 30,000,000. Fifteen named city/village hubs (2
 - Firearms now use low-poly 3D item meshes, per-class muzzle sounds, view recoil/recovery, muzzle flash, casing particles and 8-pellet shotgun spread.
 - Right click city map: open the city-route screen. Press Esc to close.
 
-See `docs/FEATURE_STATUS.md` for the precise implemented/prototype status.
+See `docs/FEATURE_STATUS.md` for the precise implemented/prototype status. Zombie-system changes are checked by the Java 25 / Fabric 26.4.1 CI build before a new install bundle is published.
