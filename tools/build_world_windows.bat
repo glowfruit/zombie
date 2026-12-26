@@ -48,9 +48,9 @@ if not exist "%GRADLE_HOME%\bin\gradle.bat" (
 )
 set PATH=%GRADLE_HOME%\bin;%PATH%
 
-for /f %%M in ('powershell -NoProfile -Command "$r=(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB; if($r -ge 16){'8G'} elseif($r -ge 12){'7G'} elseif($r -ge 10){'6G'} else {'4G'}"') do set ZERO_HOUR_SERVER_XMX=%%M
+set ZERO_HOUR_SERVER_XMX=6G
 echo World server memory limit: %ZERO_HOUR_SERVER_XMX%
-if "%ZERO_HOUR_SERVER_XMX%"=="4G" echo [WARNING] Limited RAM detected. World generation may need more memory.
+echo Change ZERO_HOUR_SERVER_XMX in this file if your PC has less than 10 GB RAM or more than 16 GB RAM.
 echo.
 echo [1/3] Generating datapack details...
 py -3 tools\complete_world.py
