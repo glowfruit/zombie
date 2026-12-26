@@ -338,7 +338,7 @@ tasks.register("copyFabricApi", Copy) {
 
 tasks.register("completePackZip", Zip) {
     dependsOn("jar", "resourcePackZip", "worldPackZip", "copyFabricApi")
-    archiveFileName = "ZeroHour_26.4.1_Complete_Pack.zip"
+    archiveFileName = "ZeroHour_26.4.1_Base_Pack.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
     from(tasks.named("jar")) { into("mods") }
     from(layout.buildDirectory.dir("distribution-extra-mods")) { into("mods") }
