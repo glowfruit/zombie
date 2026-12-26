@@ -30,6 +30,14 @@ public abstract class InfectedHumanoidModelMixin {
     @Inject(method = "setupAnim", at = @At("TAIL"))
     private void zeroHour$infectedPose(HumanoidRenderState state, CallbackInfo ci) {
         if (!(state instanceof ZombieRenderState zombieState)) return;
+        // The same humanoid model instance is reused for many entities. Reset scales first,
+        // otherwise a boss's enlarged silhouette could leak onto the next infected render.
+        head.xScale = head.yScale = head.zScale = 1.0F;
+        body.xScale = body.yScale = body.zScale = 1.0F;
+        rightArm.xScale = rightArm.yScale = rightArm.zScale = 1.0F;
+        leftArm.xScale = leftArm.yScale = leftArm.zScale = 1.0F;
+        rightLeg.xScale = rightLeg.yScale = rightLeg.zScale = 1.0F;
+        leftLeg.xScale = leftLeg.yScale = leftLeg.zScale = 1.0F;
         int variant = ((ZombieRenderStateMixin) (Object) zombieState).zeroHour$variant;
 
         InfectedModelGeometry.setVisible(body, "brute_shoulder_left", variant == 2);
