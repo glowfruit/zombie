@@ -1,5 +1,5 @@
 scoreboard players set #lab zh_quest 1
-summon minecraft:husk -450 66 -7450 {CustomName:'{"text":"실험체 00","color":"dark_red","bold":true}',CustomNameVisible:1b,Tags:["zh_boss","zh_boss_lab"],PersistenceRequired:1b}
+summon minecraft:enderman -450 66 -7450 {CustomName:'{"text":"실험체 00","color":"dark_red","bold":true}',CustomNameVisible:1b,Tags:["zh_boss","zh_boss_lab"],PersistenceRequired:1b}
 effect give @e[tag=zh_boss_lab,limit=1] minecraft:health_boost 999999 7 true
 effect give @e[tag=zh_boss_lab,limit=1] minecraft:speed 999999 2 true
 effect give @e[tag=zh_boss_lab,limit=1] minecraft:jump_boost 999999 1 true
