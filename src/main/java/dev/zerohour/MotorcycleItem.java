@@ -62,7 +62,7 @@ public final class MotorcycleItem extends Item {
 
         bike.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
         bike.setTamed(true);
-        bike.setOwnerUUID(player.getUUID());
+        bike.setOwner(player);
         bike.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
         bike.setPersistenceRequired();
         bike.setInvulnerable(true);
