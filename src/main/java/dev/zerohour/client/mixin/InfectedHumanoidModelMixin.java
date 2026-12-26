@@ -1,5 +1,6 @@
 package dev.zerohour.client.mixin;
 
+import dev.zerohour.client.InfectedModelGeometry;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
