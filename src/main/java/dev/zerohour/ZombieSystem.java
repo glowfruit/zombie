@@ -83,6 +83,24 @@ public final class ZombieSystem {
             zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 2 + zombie.getRandom().nextInt(3)));
         }
 
+        if (zombie.entityTags().contains("zh_boss_army")) {
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.M60));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 24));
+        } else if (zombie.entityTags().contains("zh_boss_factory")) {
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.MUTANT_FLESH, 3));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 12));
+        } else if (zombie.entityTags().contains("zh_boss_lab")) {
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.STABILIZER, 2));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.BLOOD_SYRINGE));
+        } else if (zombie.entityTags().contains("zh_boss_capitol")) {
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.SUPPRESSANT, 2));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 16));
+        } else if (zombie.entityTags().contains("zh_boss_hospital")) {
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.H50));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 20));
+            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.BANDAGE, 4));
+        }
+
         if (zombie.entityTags().contains("zh_howler")) {
             level.playSound(null, zombie.blockPosition(), SoundEvents.RAVAGER_ROAR,
                     SoundSource.HOSTILE, 1.7F, 0.65F);
