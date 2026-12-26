@@ -27,7 +27,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-py -3 --version
+py -3 -V
 if errorlevel 1 (
   echo [ERROR] Python 3 was not found.
   pause
