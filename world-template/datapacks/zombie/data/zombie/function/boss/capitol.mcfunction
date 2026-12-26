@@ -7,6 +7,7 @@ effect give @e[tag=zh_boss_capitol,limit=1] minecraft:absorption 999999 4 true
 data merge entity @e[tag=zh_boss_capitol,limit=1] {Health:60f}
 item replace entity @e[tag=zh_boss_capitol,limit=1] armor.head with minecraft:golden_helmet
 item replace entity @e[tag=zh_boss_capitol,limit=1] armor.chest with minecraft:chainmail_chestplate
+item replace entity @e[tag=zh_boss_capitol,limit=1] weapon.mainhand with minecraft:golden_sword
 bossbar add zombie:capitol {"text":"선동자"}
 bossbar set zombie:capitol players @a
 bossbar set zombie:capitol max 60

@@ -7,6 +7,8 @@ effect give @e[tag=zh_boss_hospital,limit=1] minecraft:absorption 999999 4 true
 data merge entity @e[tag=zh_boss_hospital,limit=1] {Health:52f}
 item replace entity @e[tag=zh_boss_hospital,limit=1] armor.head with minecraft:iron_helmet
 item replace entity @e[tag=zh_boss_hospital,limit=1] armor.chest with minecraft:iron_chestplate
+item replace entity @e[tag=zh_boss_hospital,limit=1] weapon.mainhand with minecraft:trident
+effect give @e[tag=zh_boss_hospital,limit=1] minecraft:water_breathing 999999 0 true
 bossbar add zombie:hospital {"text":"수술 감독관"}
 bossbar set zombie:hospital players @a
 bossbar set zombie:hospital max 52

@@ -10,6 +10,8 @@ item replace entity @e[tag=zh_boss_army,limit=1] armor.head with minecraft:iron_
 item replace entity @e[tag=zh_boss_army,limit=1] armor.chest with minecraft:iron_chestplate
 item replace entity @e[tag=zh_boss_army,limit=1] armor.legs with minecraft:iron_leggings
 item replace entity @e[tag=zh_boss_army,limit=1] armor.feet with minecraft:iron_boots
+item replace entity @e[tag=zh_boss_army,limit=1] weapon.mainhand with minecraft:iron_axe
+item replace entity @e[tag=zh_boss_army,limit=1] weapon.offhand with minecraft:shield
 bossbar add zombie:army {"text":"철갑 중대장"}
 bossbar set zombie:army players @a
 bossbar set zombie:army max 60
