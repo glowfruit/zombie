@@ -68,12 +68,12 @@ jobs:
           with zipfile.ZipFile(world) as z:
               names = set(z.namelist())
               assert "ZERO_HOUR_Ashfall/level.dat" in names
-              assert any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
+              assert any(n.startswith("ZERO_HOUR_Ashfall/dimensions/minecraft/overworld/region/") and n.endswith(".mca") for n in names) or any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
               assert "ZERO_HOUR_Ashfall/datapacks/zombie/pack.mcmeta" in names
           with zipfile.ZipFile(saves) as z:
               names = set(z.namelist())
               assert "ZERO_HOUR_Ashfall/level.dat" in names
-              assert any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
+              assert any(n.startswith("ZERO_HOUR_Ashfall/dimensions/minecraft/overworld/region/") and n.endswith(".mca") for n in names) or any(n.startswith("ZERO_HOUR_Ashfall/region/") and n.endswith(".mca") for n in names)
               assert "ZERO_HOUR_Ashfall/datapacks/zombie/pack.mcmeta" in names
           with zipfile.ZipFile(pack) as z:
               names = set(z.namelist())
