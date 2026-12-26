@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create a real Minecraft 26.4.1 Fabric save, not a loose datapack ZIP."""
 
+import gzip
 import json
 import os
 import shutil
@@ -293,12 +294,41 @@ def main() -> None:
     # Minecraft 26.1+ stores Overworld chunks under dimensions/minecraft/overworld.
     region_dirs = [world_dir / "dimensions" / "minecraft" / "overworld" / "region", world_dir / "region"]
     region_files = [region_file for directory in region_dirs if directory.is_dir() for region_file in directory.glob("*.mca")]
-    if not level_dat.is_file():
-        raise FileNotFoundError("World save was not created: level.dat is missing")
+    if not level_dat.is_file() or level_dat.stat().st_size < 64:
+        raise FileNotFoundError("World save was not created correctly: level.dat is missing or truncated")
+    # A valid Minecraft level.dat is gzip-compressed NBT. Read it before archiving
+    # so a zero-byte or incomplete server save cannot be mistaken for a finished map.
+    try:
+        with gzip.open(level_dat, "rb") as level_stream:
+            if len(level_stream.read(32)) < 16:
+                raise ValueError("level.dat contains too little NBT data")
+    except (OSError, EOFError) as exc:
+        raise RuntimeError(f"World save level.dat failed gzip/NBT validation: {exc}") from exc
+
     if not region_files:
         raise FileNotFoundError("World save has no generated Overworld region files in either 26.1+ or legacy location")
-    if not (world_dir / "datapacks" / "zombie" / "pack.mcmeta").is_file():
-        raise FileNotFoundError("Companion datapack is missing from the save")
+    # An MCA region must contain both 4 KiB header tables and at least one
+    # allocated chunk sector. This catches empty placeholder files.
+    valid_regions = []
+    for region_file in region_files:
+        if region_file.stat().st_size < 8192:
+            continue
+        with region_file.open("rb") as region_stream:
+            locations = region_stream.read(4096)
+        has_chunk = any(
+            int.from_bytes(locations[offset:offset + 4], "big") >> 8 >= 2
+            and (int.from_bytes(locations[offset:offset + 4], "big") & 0xFF) > 0
+            for offset in range(0, 4096, 4)
+        )
+        if has_chunk:
+            valid_regions.append(region_file)
+    if not valid_regions:
+        raise RuntimeError("World save contains no non-empty MCA region with allocated chunks")
+    datapack_root = world_dir / "datapacks" / "zombie"
+    if not (datapack_root / "pack.mcmeta").is_file():
+        raise FileNotFoundError("Companion datapack pack.mcmeta is missing from the save")
+    if not (datapack_root / "data" / "zombie" / "function" / "setup" / "start.mcfunction").is_file():
+        raise FileNotFoundError("Companion datapack functions are missing from the save")
 
     world_zip = DIST / f"{WORLD_NAME}_World_26.4.1.zip"
     if world_zip.exists():
@@ -309,9 +339,8 @@ def main() -> None:
                 arcname = f"{WORLD_NAME}/{path.relative_to(world_dir).as_posix()}"
                 archive.write(path, arcname)
 
-    # A second archive is laid out exactly like .minecraft/saves.
-    # Extract it directly into the saves directory; the result is
-    # saves/ZERO_HOUR_Ashfall/level.dat, which appears in Singleplayer.
+    # This second archive extracts directly into .minecraft/saves and creates
+    # saves/ZERO_HOUR_Ashfall/level.dat (not a ZIP nested inside the saves folder).
     saves_zip = DIST / "ZERO_HOUR_26.4.1_SAVES_INSTALL.zip"
     if saves_zip.exists():
         saves_zip.unlink()
@@ -321,20 +350,58 @@ def main() -> None:
                 arcname = f"{WORLD_NAME}/{path.relative_to(world_dir).as_posix()}"
                 archive.write(path, arcname)
 
+    # CI publishes a base bundle only. The Windows world build combines that base
+    # with the verified world archives; it never appends duplicate entries to an
+    # old ZIP or labels a world-less artifact as the complete pack.
+    base_zip = DIST / "ZeroHour_26.4.1_Base_Pack.zip"
+    if not base_zip.is_file():
+        raise FileNotFoundError("Base install bundle is missing; run the Gradle build before world generation")
     complete_zip = DIST / "ZeroHour_26.4.1_Complete_Pack.zip"
-    with zipfile.ZipFile(complete_zip, "a", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as archive:
-        archive.write(world_zip, "worlds/" + world_zip.name)
-        archive.write(saves_zip, "worlds/" + saves_zip.name)
+    temporary_zip = DIST / "ZeroHour_26.4.1_Complete_Pack.tmp"
+    if temporary_zip.exists():
+        temporary_zip.unlink()
+    with zipfile.ZipFile(temporary_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=8) as output:
+        with zipfile.ZipFile(base_zip, "r") as base:
+            bad_entry = base.testzip()
+            if bad_entry:
+                raise RuntimeError(f"Base bundle is corrupt at {bad_entry}")
+            for info in base.infolist():
+                output.writestr(info, base.read(info.filename))
+        output.write(world_zip, "worlds/" + world_zip.name)
+        output.write(saves_zip, "worlds/" + saves_zip.name)
+    temporary_zip.replace(complete_zip)
 
     for candidate in (world_zip, saves_zip):
         with zipfile.ZipFile(candidate) as archive:
-            names = archive.namelist()
+            bad_entry = archive.testzip()
+            if bad_entry:
+                raise RuntimeError(f"World archive is corrupt at {bad_entry}")
+            names = set(archive.namelist())
             assert f"{WORLD_NAME}/level.dat" in names
             assert any(name.startswith(f"{WORLD_NAME}/dimensions/minecraft/overworld/region/") and name.endswith(".mca") for name in names) or any(name.startswith(f"{WORLD_NAME}/region/") and name.endswith(".mca") for name in names)
             assert f"{WORLD_NAME}/datapacks/zombie/pack.mcmeta" in names
+            assert f"{WORLD_NAME}/datapacks/zombie/data/zombie/function/setup/start.mcfunction" in names
+
+    with zipfile.ZipFile(complete_zip) as archive:
+        bad_entry = archive.testzip()
+        if bad_entry:
+            raise RuntimeError(f"Complete install bundle is corrupt at {bad_entry}")
+        names = set(archive.namelist())
+        required = {
+            "mods/zero-hour-0.2.1.jar",
+            "mods/fabric-api-0.170.1+26.4.1.jar",
+            "resourcepacks/ZeroHour_Resource_Pack_26.4.1.zip",
+            "data-packs/ZeroHour_Data_Pack_26.4.1.zip",
+            "worlds/" + world_zip.name,
+            "worlds/" + saves_zip.name,
+        }
+        missing = sorted(required - names)
+        if missing:
+            raise RuntimeError("Complete install bundle is missing: " + ", ".join(missing))
 
     print(f"Created real world save: {world_zip} ({world_zip.stat().st_size} bytes)", flush=True)
     print(f"Created direct saves install ZIP: {saves_zip} ({saves_zip.stat().st_size} bytes)", flush=True)
+    print(f"Created verified complete package: {complete_zip} ({complete_zip.stat().st_size} bytes)", flush=True)
     print(f"Mod used: {mod_jar.name}; Fabric API: {api_jar.name}", flush=True)
 
 
