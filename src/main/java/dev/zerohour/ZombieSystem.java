@@ -27,20 +27,21 @@ public final class ZombieSystem {
     private static void afterDamage(LivingEntity victim, DamageSource source,
                                     float baseDamageTaken, float damageTaken, boolean blocked) {
         if (!(victim instanceof ServerPlayer player) || blocked || damageTaken <= 0.0F) return;
-        if (!(source.getEntity() instanceof Zombie zombie)) return;
+        if (!(source.getEntity() instanceof LivingEntity attacker)) return;
+        if (!(attacker instanceof Zombie) && !attacker.entityTags().contains("zh_infected_mob")) return;
         if (player.entityTags().contains("zh_infected")
                 || player.entityTags().contains("zh_waiting_7d")) return;
 
         int exposure = readTag(player, "zh_exposure_", 0);
-        int chance = infectionChance(zombie, exposure);
+        int chance = infectionChance(attacker, exposure);
         setTag(player, "zh_exposure_", Math.min(20, exposure + 1));
 
-        if (zombie.entityTags().contains("zh_acid")) {
+        if (attacker.entityTags().contains("zh_acid")) {
             player.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
-        } else if (zombie.entityTags().contains("zh_bloater")) {
+        } else if (attacker.entityTags().contains("zh_bloater")) {
             player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
-        } else if (zombie.entityTags().contains("zh_brute")) {
+        } else if (attacker.entityTags().contains("zh_brute")) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 0));
         }
 
@@ -54,66 +55,74 @@ public final class ZombieSystem {
         }
     }
 
-    private static int infectionChance(Zombie zombie, int exposure) {
+    private static int infectionChance(LivingEntity infected, int exposure) {
         int base = 6;
-        if (zombie.entityTags().contains("zh_runner")) base = 9;
-        else if (zombie.entityTags().contains("zh_crawler")) base = 8;
-        else if (zombie.entityTags().contains("zh_brute")) base = 22;
-        else if (zombie.entityTags().contains("zh_soldier")) base = 8;
-        else if (zombie.entityTags().contains("zh_acid")) base = 18;
-        else if (zombie.entityTags().contains("zh_bloater")) base = 14;
-        else if (zombie.entityTags().contains("zh_howler")) base = 12;
-        else if (zombie.entityTags().contains("zh_ambusher")) base = 16;
-        else if (zombie.entityTags().contains("zh_climber")) base = 11;
+        if (infected.entityTags().contains("zh_runner")) base = 9;
+        else if (infected.entityTags().contains("zh_crawler")) base = 8;
+        else if (infected.entityTags().contains("zh_brute")) base = 22;
+        else if (infected.entityTags().contains("zh_soldier")) base = 8;
+        else if (infected.entityTags().contains("zh_acid")) base = 18;
+        else if (infected.entityTags().contains("zh_bloater")) base = 14;
+        else if (infected.entityTags().contains("zh_howler")) base = 12;
+        else if (infected.entityTags().contains("zh_ambusher")) base = 16;
+        else if (infected.entityTags().contains("zh_climber")) base = 11;
         return Math.min(85, base + exposure * 5);
     }
 
     private static void afterDeath(LivingEntity entity, DamageSource source) {
-        if (!(entity instanceof Zombie zombie) || !(entity.level() instanceof ServerLevel level)) return;
+        if (!(entity.level() instanceof ServerLevel level)) return;
+        LivingEntity infected = entity;
+        boolean infectedRole = infected.entityTags().contains("zh_infected_mob")
+                || infected.entityTags().contains("zh_boss_army")
+                || infected.entityTags().contains("zh_boss_factory")
+                || infected.entityTags().contains("zh_boss_lab")
+                || infected.entityTags().contains("zh_boss_capitol")
+                || infected.entityTags().contains("zh_boss_hospital");
+        if (!infectedRole) return;
 
-        if (zombie.entityTags().contains("zh_bloater")) {
-            spawnToxicCloud(zombie, level, 4.0F, 120, 1);
-            zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
-        } else if (zombie.entityTags().contains("zh_acid")) {
-            spawnToxicCloud(zombie, level, 3.0F, 80, 0);
-            if (zombie.getRandom().nextBoolean()) zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
-        } else if (zombie.entityTags().contains("zh_brute")) {
-            zombie.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
-        } else if (zombie.entityTags().contains("zh_soldier")) {
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 2 + zombie.getRandom().nextInt(3)));
+        if (infected.entityTags().contains("zh_bloater")) {
+            spawnToxicCloud(infected, level, 4.0F, 120, 1);
+            infected.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
+        } else if (infected.entityTags().contains("zh_acid")) {
+            spawnToxicCloud(infected, level, 3.0F, 80, 0);
+            if (infected.getRandom().nextBoolean()) infected.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
+        } else if (infected.entityTags().contains("zh_brute")) {
+            infected.spawnAtLocation(level, ZeroHour.MUTANT_FLESH);
+        } else if (infected.entityTags().contains("zh_soldier")) {
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 2 + infected.getRandom().nextInt(3)));
         }
 
-        if (zombie.entityTags().contains("zh_boss_army")) {
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.M60));
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 24));
-        } else if (zombie.entityTags().contains("zh_boss_factory")) {
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.MUTANT_FLESH, 3));
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 12));
-        } else if (zombie.entityTags().contains("zh_boss_lab")) {
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.STABILIZER, 2));
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.BLOOD_SYRINGE));
-        } else if (zombie.entityTags().contains("zh_boss_capitol")) {
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.SUPPRESSANT, 2));
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 16));
-        } else if (zombie.entityTags().contains("zh_boss_hospital")) {
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.H50));
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 20));
-            zombie.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.BANDAGE, 4));
+        if (infected.entityTags().contains("zh_boss_army")) {
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.M60));
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 24));
+        } else if (infected.entityTags().contains("zh_boss_factory")) {
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.MUTANT_FLESH, 3));
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 12));
+        } else if (infected.entityTags().contains("zh_boss_lab")) {
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.STABILIZER, 2));
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.BLOOD_SYRINGE));
+        } else if (infected.entityTags().contains("zh_boss_capitol")) {
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.SUPPRESSANT, 2));
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 16));
+        } else if (infected.entityTags().contains("zh_boss_hospital")) {
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.H50));
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.AMMO, 20));
+            infected.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(ZeroHour.BANDAGE, 4));
         }
 
-        if (zombie.entityTags().contains("zh_howler")) {
-            level.playSound(null, zombie.blockPosition(), SoundEvents.RAVAGER_ROAR,
+        if (infected.entityTags().contains("zh_howler")) {
+            level.playSound(null, infected.blockPosition(), SoundEvents.RAVAGER_ROAR,
                     SoundSource.HOSTILE, 1.7F, 0.65F);
-            for (Zombie ally : level.getEntitiesOfClass(Zombie.class, zombie.getBoundingBox().inflate(14.0D),
+            for (Zombie ally : level.getEntitiesOfClass(Zombie.class, infected.getBoundingBox().inflate(14.0D),
                     target -> target.isAlive() && target.entityTags().contains("zh_infected_mob"))) {
                 ally.addEffect(new MobEffectInstance(MobEffects.SPEED, 160, 1));
             }
         }
     }
 
-    private static void spawnToxicCloud(Zombie zombie, ServerLevel level, float radius,
+    private static void spawnToxicCloud(LivingEntity infected, ServerLevel level, float radius,
                                         int duration, int amplifier) {
-        AreaEffectCloud cloud = new AreaEffectCloud(level, zombie.getX(), zombie.getY(), zombie.getZ());
+        AreaEffectCloud cloud = new AreaEffectCloud(level, infected.getX(), infected.getY(), infected.getZ());
         cloud.setRadius(radius);
         cloud.setDuration(duration);
         cloud.setWaitTime(0);
@@ -122,7 +131,7 @@ public final class ZombieSystem {
         cloud.addEffect(new MobEffectInstance(MobEffects.POISON, 100, amplifier));
         cloud.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 0));
         level.addFreshEntity(cloud);
-        level.sendParticles(ParticleTypes.POOF, zombie.getX(), zombie.getY() + 0.5D, zombie.getZ(),
+        level.sendParticles(ParticleTypes.POOF, infected.getX(), infected.getY() + 0.5D, infected.getZ(),
                 18, radius * 0.35D, 0.35D, radius * 0.35D, 0.03D);
     }
 

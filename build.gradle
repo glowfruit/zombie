@@ -320,10 +320,21 @@ tasks.register("resourcePackZip", Zip) {
     from("resource-pack/pack.mcmeta")
     from(generatedAssets)
 }
+def generatedDatapacks = layout.buildDirectory.dir("generated/zero-hour-datapacks")
+tasks.register("generateZeroHourDataPack", Exec) {
+    inputs.dir("world-template/datapacks")
+    inputs.file("tools/generate_city_loot.py")
+    outputs.dir(generatedDatapacks)
+    commandLine "python3", "tools/generate_city_loot.py",
+            file("world-template/datapacks").absolutePath,
+            generatedDatapacks.get().asFile.absolutePath
+}
+
 tasks.register("worldPackZip", Zip) {
+    dependsOn("generateZeroHourDataPack")
     archiveFileName = "ZeroHour_Data_Pack_26.4.1.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
-    from("world-template/datapacks")
+    from(generatedDatapacks)
 }
 tasks.register("copyFabricApi", Copy) {
     from(configurations.runtimeClasspath.filter { it.name.startsWith("fabric-api-${project.fabric_api_version}") })
