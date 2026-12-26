@@ -67,8 +67,36 @@ public final class ZombieSystem {
         return nearest;
     }
 
+
+    private static void syncBossDisplayName(Zombie boss, long now) {
+        String baseName;
+        String phaseName;
+        if (boss.entityTags().contains("zh_boss_army")) {
+            baseName = "철갑 중대장"; phaseName = "최후의 저항";
+        } else if (boss.entityTags().contains("zh_boss_factory")) {
+            baseName = "배양 모체"; phaseName = "폭주";
+        } else if (boss.entityTags().contains("zh_boss_lab")) {
+            baseName = "실험체 00"; phaseName = "봉인 해제";
+        } else if (boss.entityTags().contains("zh_boss_capitol")) {
+            baseName = "선동자"; phaseName = "군중 폭동";
+        } else if (boss.entityTags().contains("zh_boss_hospital")) {
+            baseName = "수술 감독관"; phaseName = "응급 절개";
+        } else {
+            return;
+        }
+        StringBuilder label = new StringBuilder(baseName);
+        if (boss.entityTags().contains("zh_phase_two")) label.append(" — ").append(phaseName);
+        if (readLongTag(boss, "zh_boss_hit_until_", 0L) > now) label.append(" [피격]");
+        String display = label.toString();
+        if (!boss.getName().getString().equals(display)) {
+            boss.setCustomName(Component.literal(display));
+            boss.setCustomNameVisible(true);
+        }
+    }
+
     private static void tickVariant(Zombie zombie, ServerPlayer player, ServerLevel level) {
         long now = level.getGameTime();
+        syncBossDisplayName(zombie, now);
         double distance = zombie.distanceToSqr(player);
 
         // CRAWLER: keeps a low, prone swim pose on dry land and lunges faster near prey.

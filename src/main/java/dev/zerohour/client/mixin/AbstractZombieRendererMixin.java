@@ -14,32 +14,25 @@ public abstract class AbstractZombieRendererMixin {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void zeroHour$copyVariant(Zombie entity, ZombieRenderState state,
                                       float partialTick, CallbackInfo ci) {
+        String displayName = entity.getName().getString();
         int variant = 0;
-        if (entity.entityTags().contains("zh_runner")) variant = 1;
-        else if (entity.entityTags().contains("zh_brute")) variant = 2;
-        else if (entity.entityTags().contains("zh_acid")) variant = 3;
-        else if (entity.entityTags().contains("zh_bloater")) variant = 4;
-        else if (entity.entityTags().contains("zh_climber")) variant = 5;
-        else if (entity.entityTags().contains("zh_crawler")) variant = 6;
-        else if (entity.entityTags().contains("zh_howler")) variant = 7;
-        else if (entity.entityTags().contains("zh_ambusher")) variant = 8;
-        else if (entity.entityTags().contains("zh_boss_army")) variant = 9;
-        else if (entity.entityTags().contains("zh_boss_factory")) variant = 10;
-        else if (entity.entityTags().contains("zh_boss_lab")) variant = 11;
-        else if (entity.entityTags().contains("zh_boss_capitol")) variant = 12;
-        else if (entity.entityTags().contains("zh_boss_hospital")) variant = 13;
+        if (displayName.contains("철갑 중대장")) variant = 9;
+        else if (displayName.contains("배양 모체")) variant = 10;
+        else if (displayName.contains("실험체 00")) variant = 11;
+        else if (displayName.contains("선동자")) variant = 12;
+        else if (displayName.contains("수술 감독관")) variant = 13;
+        else if (displayName.contains("질주 감염자")) variant = 1;
+        else if (displayName.contains("거대 감염자")) variant = 2;
+        else if (displayName.contains("산성 감염자")) variant = 3;
+        else if (displayName.contains("팽창 감염자")) variant = 4;
+        else if (displayName.contains("벽타기 감염자")) variant = 5;
+        else if (displayName.contains("기어다니는 감염자")) variant = 6;
+        else if (displayName.contains("울부짖는 감염자")) variant = 7;
+        else if (displayName.contains("잠복 감염자")) variant = 8;
 
         ZombieRenderStateMixin bossState = (ZombieRenderStateMixin) (Object) state;
         bossState.zeroHour$variant = variant;
-        bossState.zeroHour$bossPhaseTwo = entity.entityTags().contains("zh_phase_two");
-        long hitUntil = 0L;
-        for (String tag : entity.entityTags()) {
-            if (tag.startsWith("zh_boss_hit_until_")) {
-                try { hitUntil = Long.parseLong(tag.substring("zh_boss_hit_until_".length())); }
-                catch (NumberFormatException ignored) { hitUntil = 0L; }
-                break;
-            }
-        }
-        bossState.zeroHour$bossHit = hitUntil > entity.level().getGameTime();
+        bossState.zeroHour$bossPhaseTwo = displayName.contains(" — ");
+        bossState.zeroHour$bossHit = displayName.contains("[피격]");
     }
 }
