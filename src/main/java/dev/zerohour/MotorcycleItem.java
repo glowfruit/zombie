@@ -105,7 +105,7 @@ public final class MotorcycleItem extends Item {
         int fuel = (int) readTag(bike, "zh_fuel_", START_FUEL);
         if (now - last >= 20L) {
             long elapsedSeconds = (now - last) / 20L;
-            fuel = Math.max(0, fuel - (int) elapsedSeconds);
+            fuel = Math.max(0, fuel - (int) Math.min(Integer.MAX_VALUE, elapsedSeconds * 20L));
             setTag(bike, "zh_fuel_", fuel);
             setTag(bike, "zh_fuel_tick_", last + elapsedSeconds * 20L);
         }
