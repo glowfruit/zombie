@@ -304,16 +304,14 @@ public final class ZeroHour implements ModInitializer {
                 boolean headshot = closestPoint.y >= closest.getBoundingBox().minY
                         + closest.getBbHeight() * 0.78D;
                 double headMultiplier = headshot ? gun.headshotMultiplier() : 1.0D;
-                boolean damaged = closest.hurt(level.damageSources().playerAttack(player),
+                closest.hurt(level.damageSources().playerAttack(player),
                         (float) (perPelletDamage * falloff * headMultiplier));
-                if (damaged) {
-                    confirmedHit = true;
+                confirmedHit = true;
+                level.sendParticles(ParticleTypes.CRIT, closestPoint.x, closestPoint.y,
+                        closestPoint.z, 1, 0.035D, 0.035D, 0.035D, 0.01D);
+                if (headshot) {
                     level.sendParticles(ParticleTypes.CRIT, closestPoint.x, closestPoint.y,
-                            closestPoint.z, 1, 0.035D, 0.035D, 0.035D, 0.01D);
-                    if (headshot) {
-                        level.sendParticles(ParticleTypes.CRIT, closestPoint.x, closestPoint.y,
-                                closestPoint.z, 3, 0.09D, 0.09D, 0.09D, 0.025D);
-                    }
+                            closestPoint.z, 3, 0.09D, 0.09D, 0.09D, 0.025D);
                 }
             } else if (wallHit.getType() == HitResult.Type.BLOCK) {
                 Vec3 impact = wallHit.getLocation();
@@ -419,76 +417,6 @@ public final class ZeroHour implements ModInitializer {
         for (String tag : new ArrayList<>(player.entityTags())) {
             if (tag.startsWith(prefix)) player.removeTag(tag);
         }
-    }
-
-    private static int countAmmo(ServerPlayer player) {
-        int total = 0;
-        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (stack.is(AMMO)) total += stack.getCount();
-        }
-        return total;
-    }
-
-    private static void consumeAmmo(ServerPlayer player, int amount) {
-        int remaining = amount;
-        for (int i = 0; i < player.getInventory().getContainerSize() && remaining > 0; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (!stack.is(AMMO)) continue;
-            int used = Math.min(remaining, stack.getCount());
-            stack.shrink(used);
-            remaining -= used;
-        }
-    }
-
-    private static void removeTagPrefix(Player player, String prefix) {
-        for (String tag : new ArrayList<>(player.entityTags())) {
-            if (tag.startsWith(prefix)) player.removeTag(tag);
-        }
-    }
-
-    private static boolean isSniper(ItemStack stack) {
-        return stack.getItem() instanceof GunItem gun && gun.isSniper();
-    }
-
-    private static boolean isShotgun(ItemStack stack) {
-        return stack.is(P12) || stack.is(D12) || stack.is(A12);
-    }
-
-    private static int fireDelay(ItemStack stack) {
-        if (stack.is(V9)) return 2;
-        if (stack.is(K47)) return 3;
-        if (stack.is(M60) || stack.is(A12)) return 1;
-        if (stack.is(S14)) return 4;
-        if (stack.is(P12)) return 9;
-        if (stack.is(D12)) return 16;
-        if (stack.is(M24)) return 18;
-        return 28;
-    }
-
-    private static double damage(ItemStack stack) {
-        if (stack.is(V9)) return 5;
-        if (stack.is(K47)) return 8;
-        if (stack.is(M60)) return 6;
-        if (stack.is(M24)) return 22;
-        if (stack.is(S14)) return 14;
-        if (stack.is(H50)) return 30;
-        if (stack.is(P12)) return 16;
-        if (stack.is(D12)) return 20;
-        if (stack.is(A12)) return 12;
-        return 4;
-    }
-
-    private static double range(ItemStack stack) {
-        if (stack.is(H50)) return 120;
-        if (stack.is(M24)) return 100;
-        if (stack.is(S14)) return 85;
-        if (stack.is(K47)) return 48;
-        if (stack.is(M60)) return 40;
-        if (stack.is(V9)) return 28;
-        if (stack.is(P12)) return 12;
-        if (stack.is(A12)) return 10;
-        return 8;
     }
 
     private static void tickInfection(MinecraftServer server) {
