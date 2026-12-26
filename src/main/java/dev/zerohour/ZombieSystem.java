@@ -1,8 +1,10 @@
 package dev.zerohour;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -13,8 +15,13 @@ import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 public final class ZombieSystem {
     private ZombieSystem() {}
@@ -22,6 +29,156 @@ public final class ZombieSystem {
     public static void register() {
         ServerLivingEntityEvents.AFTER_DAMAGE.register(ZombieSystem::afterDamage);
         ServerLivingEntityEvents.AFTER_DEATH.register(ZombieSystem::afterDeath);
+        ServerTickEvents.END_SERVER_TICK.register(ZombieSystem::tick);
+    }
+
+
+    /*
+     * Special-infected AI. This runs only on the logical server and only scans
+     * the active 48-block area around players, avoiding a world-wide entity scan.
+     */
+    private static void tick(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
+            Set<UUID> handled = new HashSet<>();
+            for (ServerPlayer watcher : level.players()) {
+                for (Zombie zombie : level.getEntitiesOfClass(
+                        Zombie.class, watcher.getBoundingBox().inflate(48.0D),
+                        entity -> entity.isAlive() && entity.entityTags().contains("zh_infected_mob"))) {
+                    if (!handled.add(zombie.getUUID())) continue;
+                    ServerPlayer target = nearestPlayer(zombie, level.players());
+                    if (target != null) tickVariant(zombie, target, level);
+                }
+            }
+        }
+    }
+
+    private static ServerPlayer nearestPlayer(Zombie zombie, List<ServerPlayer> players) {
+        ServerPlayer nearest = null;
+        double nearestDistance = Double.MAX_VALUE;
+        for (ServerPlayer player : players) {
+            if (player.isSpectator() || !player.isAlive()) continue;
+            double distance = zombie.distanceToSqr(player);
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                nearest = player;
+            }
+        }
+        return nearest;
+    }
+
+    private static void tickVariant(Zombie zombie, ServerPlayer player, ServerLevel level) {
+        long now = level.getGameTime();
+        double distance = zombie.distanceToSqr(player);
+
+        // CLIMBER: actively pushes upward while its path is blocked by a wall.
+        if (zombie.entityTags().contains("zh_climber")
+                && zombie.horizontalCollision && distance < 32.0D * 32.0D && now % 4L == 0L) {
+            Vec3 toward = new Vec3(player.getX() - zombie.getX(), 0.0D,
+                    player.getZ() - zombie.getZ());
+            if (toward.lengthSqr() > 1.0E-5D) {
+                toward = toward.normalize();
+                Vec3 old = zombie.getDeltaMovement();
+                zombie.setDeltaMovement(
+                        old.x * 0.55D + toward.x * 0.20D,
+                        Math.max(old.y, 0.34D),
+                        old.z * 0.55D + toward.z * 0.20D
+                );
+                level.sendParticles(ParticleTypes.CRIT, zombie.getX(),
+                        zombie.getY() + 0.15D, zombie.getZ(), 3, 0.2D, 0.1D, 0.2D, 0.02D);
+            }
+        }
+
+        // ACID: spits a short-lived toxic splash at visible targets at medium range.
+        if (zombie.entityTags().contains("zh_acid")
+                && distance >= 25.0D && distance <= 196.0D
+                && zombie.hasLineOfSight(player)
+                && now >= readLongTag(zombie, "zh_acid_next_", 0L)) {
+            double sx = zombie.getX();
+            double sy = zombie.getEyeY() - 0.15D;
+            double sz = zombie.getZ();
+            double dx = player.getX() - sx;
+            double dy = player.getY() + 0.6D - sy;
+            double dz = player.getZ() - sz;
+            for (int i = 1; i <= 6; i++) {
+                double t = i / 7.0D;
+                level.sendParticles(ParticleTypes.DRAGON_BREATH,
+                        sx + dx * t, sy + dy * t, sz + dz * t,
+                        3, 0.12D, 0.12D, 0.12D, 0.01D);
+            }
+            AreaEffectCloud spit = new AreaEffectCloud(level,
+                    player.getX(), player.getY() + 0.1D, player.getZ());
+            spit.setRadius(1.65F);
+            spit.setDuration(42);
+            spit.setWaitTime(0);
+            spit.setRadiusOnUse(-0.18F);
+            spit.setRadiusPerTick(-0.025F);
+            spit.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
+            spit.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 45, 0));
+            level.addFreshEntity(spit);
+            level.playSound(null, zombie.blockPosition(), SoundEvents.LLAMA_SPIT,
+                    SoundSource.HOSTILE, 1.1F, 0.65F);
+            writeLongTag(zombie, "zh_acid_next_", now + 100L);
+        }
+
+        // BRUTE: a heavy close-range ground slam with knockback and a brief slow.
+        if (zombie.entityTags().contains("zh_brute")
+                && distance <= 10.0D
+                && now >= readLongTag(zombie, "zh_brute_slam_next_", 0L)) {
+            player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 45, 1));
+            player.knockback(0.72D, player.getX() - zombie.getX(),
+                    player.getZ() - zombie.getZ());
+            level.sendParticles(ParticleTypes.CLOUD, player.getX(),
+                    player.getY() + 0.15D, player.getZ(), 16, 0.9D, 0.15D, 0.9D, 0.05D);
+            level.playSound(null, zombie.blockPosition(), SoundEvents.RAVAGER_ATTACK,
+                    SoundSource.HOSTILE, 1.25F, 0.72F);
+            writeLongTag(zombie, "zh_brute_slam_next_", now + 75L);
+        }
+
+        // BLOATER: visible leaking spores warn players before its toxic death burst.
+        if (zombie.entityTags().contains("zh_bloater") && now % 12L == 0L) {
+            level.sendParticles(ParticleTypes.POOF, zombie.getX(),
+                    zombie.getY() + 0.85D, zombie.getZ(), 4, 0.32D, 0.42D, 0.32D, 0.01D);
+        }
+
+        // HOWLER: a periodic warning call; the datapack handles nearby reinforcements.
+        if (zombie.entityTags().contains("zh_howler")
+                && distance <= 24.0D * 24.0D
+                && now >= readLongTag(zombie, "zh_howler_next_call_", 0L)) {
+            level.playSound(null, zombie.blockPosition(), SoundEvents.RAVAGER_ROAR,
+                    SoundSource.HOSTILE, 1.35F, 0.62F);
+            level.sendParticles(ParticleTypes.ANGRY_VILLAGER,
+                    zombie.getX(), zombie.getEyeY(), zombie.getZ(),
+                    8, 0.45D, 0.35D, 0.45D, 0.02D);
+            writeLongTag(zombie, "zh_howler_next_call_", now + 160L);
+        }
+
+        // AMBUSHER: stays hidden at range, but becomes visible before a close attack.
+        if (zombie.entityTags().contains("zh_ambusher")) {
+            if (distance <= 13.0D * 13.0D) {
+                zombie.removeEffect(MobEffects.INVISIBILITY);
+            } else if ((zombie.getTarget() == null || !zombie.getTarget().isAlive())
+                    && !zombie.hasEffect(MobEffects.INVISIBILITY)) {
+                zombie.addEffect(new MobEffectInstance(
+                        MobEffects.INVISIBILITY, 40, 0, true, false));
+            }
+        }
+    }
+
+    private static long readLongTag(net.minecraft.world.entity.Entity entity,
+                                    String prefix, long fallback) {
+        for (String tag : entity.entityTags()) {
+            if (tag.startsWith(prefix)) {
+                try { return Long.parseLong(tag.substring(prefix.length())); }
+                catch (NumberFormatException ignored) { return fallback; }
+            }
+        }
+        return fallback;
+    }
+
+    private static void writeLongTag(net.minecraft.world.entity.Entity entity,
+                                     String prefix, long value) {
+        removePrefix(entity, prefix);
+        entity.addTag(prefix + value);
     }
 
     private static void afterDamage(LivingEntity victim, DamageSource source,

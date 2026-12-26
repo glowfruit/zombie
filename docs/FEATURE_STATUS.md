@@ -10,13 +10,19 @@
 - Food values: canned tomatoes 5 hunger/3 saturation, canned meat 8/6, hardtack 2/1 with fast eating, stew 9/10. Bandage heals 2 hearts.
 - Empty syringe can be used on a zombie to obtain an infected blood sample. Suppressant pauses contamination but leaves symptoms. Cure item removes infection status/effects.
 - Zombie infection: only confirmed damage from a zombie bite adds exposure; each infected subtype has its own infection chance and special bite effect. Infection progresses through four escalating symptom stages and reaches transformation at 200 Minecraft minutes unless suppressed. Suppressant pauses progression for 30 Minecraft minutes but does not remove symptoms; the final cure removes infection.
-- Special infected behavior: acid/bloater deaths create toxic clouds; brute/bloater drop mutant tissue, soldiers can drop ammunition, and howler deaths speed nearby infected. Ten named zombie-family variants are defined in the datapack.
+- Special infected behavior: acid infected use medium-range toxic spit; climbers push up walls when blocked; brutes use a close-range slam; bloaters emit warning spores and burst into toxic clouds on death; howlers call reinforcements; ambushers conceal themselves until players approach. Soldiers and brutes retain armor-based roles.
 - Map item with route coordinates and a 3×3 map recipe.
 - Datapack-driven zombie encounter templates for ten named types, with distinct vanilla entity bases for some variants.
 - Five story bosses: Iron Company Commander, Cultivation Mother, Specimen 00, Agitator and Surgery Supervisor. Each arena activates its boss on entry, shows an arena-local boss bar tied to current HP, and uses a distinct cooldown-based attack pattern. Low-health phases intensify attacks; periodic reinforcements are locally capped. Victory removes arena adds, opens the sealed reward room and grants boss-specific loot.
 - A real generated Minecraft world save is created in CI with a level.dat, region chunks and datapack already in the correct world/datapacks folder.
 - Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large), 396 generated building shells, 15 role-specific key interiors, and doors/ladders/lighting/furniture/supplies for the remaining buildings; asphalt links, rivers, a broken iron bridge, a rocky ridge and abandoned vehicle props.
 - Build-time 64×64 item icons and zombie/husk/drowned/villager-zombie family texture overrides.
+
+## Zombie combat and behaviour pass
+
+- Server-side special-infected AI now runs in loaded player areas: climbers gain upward movement when colliding with walls; acid infected perform a visible medium-range toxic spit with a cooldown; brutes use a close-range slam that slows and knocks back; bloaters emit warning spores before their existing toxic death cloud; howlers issue periodic calls while the datapack spawns reinforcements; ambushers reveal themselves near players and re-hide after disengaging.
+- Acid, bloater, climber and howler spawn templates now use distinct head/body equipment silhouettes. Existing runner, brute, soldier and crawler templates retain their class gear and baby/vanilla entity base.
+- This pass improves combat behaviours and silhouettes, but it does **not** add custom animated mesh rigs or original recorded sound files. Those remain separate visual/audio work.
 
 ## Prototype limitations / not complete
 - Bullets remain server-side hitscan traces, not physical moving projectiles. Magazine counts are stored per player and weapon type, not per individual copy of a weapon.
