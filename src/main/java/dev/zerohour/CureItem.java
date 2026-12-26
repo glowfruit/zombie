@@ -18,21 +18,31 @@ public final class CureItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide() && player.entityTags().contains("zh_infected")) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+
+        if (player.entityTags().contains("zh_infected")) {
             for (String tag : new ArrayList<>(player.entityTags())) {
                 if (tag.startsWith("zh_infected") || tag.startsWith("zh_suppressed")
-                        || tag.startsWith("zh_exposure_") || tag.startsWith("zh_contamination_")) {
+                        || tag.startsWith("zh_exposure_") || tag.startsWith("zh_contamination_")
+                        || tag.startsWith("zh_suppress_until_")) {
                     player.removeTag(tag);
                 }
             }
             player.removeEffect(MobEffects.DARKNESS);
             player.removeEffect(MobEffects.NAUSEA);
             player.removeEffect(MobEffects.POISON);
-            stack.shrink(1);
-            player.sendSystemMessage(Component.literal("치료제가 감염을 제거했다. 몸이 정상으로 돌아온다."));
-        } else if (!level.isClientSide()) {
-            player.sendSystemMessage(Component.literal("감염 상태가 아니다."));
+            player.removeEffect(MobEffects.HUNGER);
+            player.removeEffect(MobEffects.WEAKNESS);
+            player.removeEffect(MobEffects.SLOWNESS);
+            player.sendSystemMessage(Component.literal("최종 치료제가 감염을 제거했다. 혈액의 침식이 멈췄다."));
         }
+
+        // The antidote is also the survivor's proof-of-cure for the extraction ending.
+        player.addTag("zh_cure_used");
+        stack.shrink(1);
+        player.sendSystemMessage(Component.literal(
+                "치료 기록이 등록되었다. 다섯 시설의 보스를 모두 처치했다면 공항 메트로 활주로의 구조 신호로 이동하라."
+        ));
         return InteractionResult.SUCCESS;
     }
 }
