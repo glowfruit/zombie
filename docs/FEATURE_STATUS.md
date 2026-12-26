@@ -15,7 +15,7 @@
 - Datapack-driven zombie encounter templates for ten named types, with distinct vanilla entity bases for some variants.
 - Five story bosses: Iron Company Commander, Cultivation Mother, Specimen 00, Agitator and Surgery Supervisor. Each arena activates its boss on entry, shows an arena-local boss bar tied to current HP, and uses a distinct cooldown-based attack pattern. Low-health phases intensify attacks; periodic reinforcements are locally capped. Victory removes arena adds, opens the sealed reward room and grants boss-specific loot.
 - A real generated Minecraft world save is created in CI with a level.dat, region chunks and datapack already in the correct world/datapacks folder.
-- Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large), 435 generated building shells with floor slabs/windows/chests, asphalt links, rivers, a broken iron bridge, a rocky ridge and abandoned vehicle props.
+- Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large), 396 generated building shells, 15 role-specific key interiors, and doors/ladders/lighting/furniture/supplies for the remaining buildings; asphalt links, rivers, a broken iron bridge, a rocky ridge and abandoned vehicle props.
 - Build-time 64×64 item icons and zombie/husk/drowned/villager-zombie family texture overrides.
 
 ## Prototype limitations / not complete
@@ -27,11 +27,18 @@
 - Bosses remain based on vanilla zombie/husk/drowned entities with equipment profiles, potion attributes and command-driven attacks. They do not yet have custom animated 3D models, bespoke hit animations or fully scripted cinematic phases.
 - Generated buildings have exterior shells, repeated floor plates, glass windows and loot containers. They are not fully furnished interiors and every chest is not yet matched to a detailed shop/room-specific loot table.
 - The map is a 15-hub playable region, not a pre-generated 30,000,000 × 30,000,000 city map. The boundary is set to the requested size; unvisited terrain remains vanilla-generated.
-- The motorcycle item and recipes exist, but the two-seat vehicle entity, fuel use, speed control and passenger interactions are not implemented.
-- There is no full cure-tower beam/cinematic ending yet. The cure can be crafted and used directly.
+- Motorcycle: the motorcycle item spawns a rideable horse-based mount hidden under a custom item-display stand-in, with fuel consumption, refuelling canisters, speed reduction when empty, parking/reboarding and a generated low-poly motorcycle model. It is a single-seat prototype, not a bespoke vehicle physics entity.
+- Story progression: five one-time facility investigation records, boss-clear flags and boss-specific treatment ingredients lead to crafting and using the final cure. Once all five bosses are defeated and the cure is used, reaching the Airport Metro beacon triggers the one-time 'THE LAST FLIGHT' extraction ending.
+- Ending presentation is a text/title/sound sequence, not a pre-rendered or animated cinematic.
 - Original ambient, weapon and zombie sound library is not complete; current weapon sound is a vanilla crossbow sound.
 
 
 ## Current world and building pass
 - Fifteen connected settlement/metro hubs contain 396 shell buildings. Every shell receives an accessible two-block entrance, internal ladder shaft, ceiling lighting, furnishing clusters and role-based supply containers; fifteen key buildings also have specialized interiors.
 - The world-save build is split into four road commands and eighteen interior batches, each flushed to disk during generation, to avoid the previous long-running RCON road command timeout.
+
+
+## CI verification notes
+- Java/Gradle compilation must succeed before a fresh install bundle is published.
+- The world-save pipeline is a separate step after compilation. It builds the level.dat/region save and validates the ZIP layout; an early mod-and-packs artifact may exist before the world-save step completes.
+- In-game behavior has not been play-tested by the project owner yet. The build checks are compile/archive/structure checks, not a substitute for the final in-game test.
