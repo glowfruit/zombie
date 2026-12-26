@@ -131,7 +131,6 @@ fill 4462 65 -5068 4478 69 -5052 minecraft:air
 setblock 4470 65 -5060 minecraft:beacon
 setblock 4467 65 -5060 minecraft:soul_campfire[lit=true]
 setblock 4473 65 -5060 minecraft:soul_campfire[lit=true]
-setblock 4470 66 -5060 minecraft:sea_lantern
 setblock 4464 65 -5064 minecraft:lodestone
 setblock 4476 65 -5056 minecraft:lodestone
 forceload remove 4456 -5076 4484 -5044
