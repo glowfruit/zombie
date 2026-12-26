@@ -7,7 +7,8 @@
     "CameraAimMixin",
     "ZombieRenderStateMixin",
     "AbstractZombieRendererMixin",
-    "InfectedHumanoidModelMixin"
+    "InfectedHumanoidModelMixin",
+    "ModelPartChildrenAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
