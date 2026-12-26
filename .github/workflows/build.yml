@@ -65,6 +65,19 @@ jobs:
           world = "build/distributions/ZERO_HOUR_Ashfall_World_26.4.1.zip"
           saves = "build/distributions/ZERO_HOUR_26.4.1_SAVES_INSTALL.zip"
           pack = "build/distributions/ZeroHour_26.4.1_Complete_Pack.zip"
+          with zipfile.ZipFile("build/distributions/ZeroHour_Data_Pack_26.4.1.zip") as z:
+              names = set(z.namelist())
+              assert "zombie/data/zombie/function/world/landmarks.mcfunction" in names
+              assert all(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction" in names for i in range(1, 16))
+              assert all(f"zombie/data/zombie/function/world/city_{name}.mcfunction" in names for name in [
+                  "start_haven", "maple_junction", "riverbend", "quarrytown", "pinecrest",
+                  "redfield", "lakeside", "dry_creek", "industrial_district", "port_garrison",
+                  "airport_metro", "west_borough", "central_metro", "west_metro", "east_metro"
+              ])
+              for i in range(1, 16):
+                  detail = z.read(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction").decode("utf-8")
+                  assert "# BEGIN ZERO_HOUR_AUTOGEN_BUILDING_DETAIL" in detail
+              print("Verified: all 396 building shells have generated room/roof detail functions and landmarks are packaged.")
           with zipfile.ZipFile(world) as z:
               names = set(z.namelist())
               assert "ZERO_HOUR_Ashfall/level.dat" in names

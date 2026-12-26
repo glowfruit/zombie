@@ -374,7 +374,7 @@ def build_landmarks():
     end(bounds)
 
     # Port Garrison: the dock basin, container stacks and loading crane.
-    bounds = (-384, -7616, -64, -7384)
+    bounds = (-352, -7616, -96, -7384)
     begin("PORT GARRISON — harbor and container yard", bounds)
     lines.extend([
         "fill -280 59 -7600 -120 59 -7400 minecraft:gravel",
@@ -523,7 +523,7 @@ def build_landmarks():
     end(bounds)
 
     # West Metro: maintenance sidings and a derailed carriage.
-    bounds = (-7728, -4352, -7312, -4160)
+    bounds = (-7680, -4352, -7360, -4160)
     begin("WEST METRO — rail yard and derailed carriage", bounds)
     lines.extend([
         "fill -7660 63 -4300 -7380 63 -4300 minecraft:gravel",
@@ -572,7 +572,7 @@ def build_landmarks():
     end(bounds)
 
     # West Borough: a bus depot and a damaged public transport shelter.
-    bounds = (6112, -160, 6368, 160)
+    bounds = (6144, -128, 6336, 128)
     begin("WEST BOROUGH — bus depot", bounds)
     lines.extend([
         "fill 6128 63 -56 6320 63 56 minecraft:gray_concrete",
@@ -683,7 +683,7 @@ def main():
     print(
         f"Completed world detail generation: {len(all_shells)} buildings, "
         f"{street_count} streetscape commands, 15 role-based building sets, "
-        f"and 11 regional landmarks.",
+        f"and 13 regional landmarks.",
         flush=True
     )
 
