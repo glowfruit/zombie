@@ -280,11 +280,13 @@ def main() -> None:
 
     world_dir = SERVER_DIR / WORLD_NAME
     level_dat = world_dir / "level.dat"
-    region_dir = world_dir / "region"
+    # Minecraft 26.1+ stores Overworld chunks under dimensions/minecraft/overworld.
+    region_dirs = [world_dir / "dimensions" / "minecraft" / "overworld" / "region", world_dir / "region"]
+    region_files = [region_file for directory in region_dirs if directory.is_dir() for region_file in directory.glob("*.mca")]
     if not level_dat.is_file():
         raise FileNotFoundError("World save was not created: level.dat is missing")
-    if not region_dir.is_dir() or not list(region_dir.glob("*.mca")):
-        raise FileNotFoundError("World save has no generated region files")
+    if not region_files:
+        raise FileNotFoundError("World save has no generated Overworld region files in either 26.1+ or legacy location")
     if not (world_dir / "datapacks" / "zombie" / "pack.mcmeta").is_file():
         raise FileNotFoundError("Companion datapack is missing from the save")
 
@@ -318,7 +320,7 @@ def main() -> None:
         with zipfile.ZipFile(candidate) as archive:
             names = archive.namelist()
             assert f"{WORLD_NAME}/level.dat" in names
-            assert any(name.startswith(f"{WORLD_NAME}/region/") and name.endswith(".mca") for name in names)
+            assert any(name.startswith(f"{WORLD_NAME}/dimensions/minecraft/overworld/region/") and name.endswith(".mca") for name in names) or any(name.startswith(f"{WORLD_NAME}/region/") and name.endswith(".mca") for name in names)
             assert f"{WORLD_NAME}/datapacks/zombie/pack.mcmeta" in names
 
     print(f"Created real world save: {world_zip} ({world_zip.stat().st_size} bytes)", flush=True)
