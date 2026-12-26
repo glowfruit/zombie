@@ -24,13 +24,19 @@
 - Acid, bloater, climber and howler spawn templates now use distinct head/body equipment silhouettes. Existing runner, brute, soldier and crawler templates retain their class gear and baby/vanilla entity base.
 - This pass improves combat behaviours and silhouettes, but it does **not** add custom animated mesh rigs or original recorded sound files. Those remain separate visual/audio work.
 
+## Boss combat and visual pass
+
+- Five bosses now have separate 3D add-on geometry and class-specific poses: the Iron Company Commander (armour plates and medals), Cultivation Mother (swollen body and tendrils), Specimen 00 (growth crest and elongated claws), the Agitator (crown and heraldic collar), and the Surgery Supervisor (surgical mask, chest strap and blade).
+- Boss render state carries a second-phase flag and a brief damage-reaction flag. The model adds an enrage stance and a short hit flinch.
+- Each boss transitions once at half health into a named second phase with an arena announcement, effects and stronger attack cadence. Phase-two attacks have boss-specific patterns and reinforcements.
+
 ## Prototype limitations / not complete
 - Bullets remain server-side hitscan traces, not physical moving projectiles. Magazine counts are stored per player and weapon type, not per individual copy of a weapon.
 - Firearms use low-poly cuboid 3D item meshes, not detailed skinned weapon rigs. Reload timing is visible in the HUD, but there is no articulated hand/weapon reload or inspect animation.
 - Recoil is a client view kick with recovery; it is not a full animated weapon/arm rig. Brass casing ejection is currently a short-lived item particle, not a dedicated casing entity/model.
 - Weapon classes currently use different vanilla sound events/pitches. Custom-recorded firearm sound assets and layered indoor/outdoor sound attenuation are not complete.
 - Ten infected types remain based on vanilla zombie-family entities. Named variants now have client-side pose and body-part scale offsets plus lazily attached 3D details (spiked shoulders, acid tendrils, a bloater belly, climbing/crawling claws, a howler throat sac and an ambusher dorsal ridge) (runner lean, brute shoulders, acid aiming, bloater slump, climber reach, crawler prone, howler call, ambusher hunch) in addition to their server-side special behaviours. Common and elite infected share a population tag; nearby horde waves count tagged entities before spawning and cap the local group at 18. Howlers call one local reinforcement at a time. Original per-variant mesh geometry and final balance tuning remain incomplete.
-- Bosses remain based on vanilla zombie/husk/drowned entities with equipment profiles, potion attributes and command-driven attacks. They do not yet have custom animated 3D models, bespoke hit animations or fully scripted cinematic phases.
+- Boss bodies still use the vanilla zombie/husk/drowned humanoid rig, but now receive boss-specific 3D geometry, custom poses, second-phase stance and brief hit reactions. Fully independent skeletal rigs and cinematic cutscenes are not included.
 - Generated buildings have exterior shells, repeated floor plates, glass windows and loot containers. They are not fully furnished interiors and every chest is not yet matched to a detailed shop/room-specific loot table.
 - The map is a 15-hub playable region, not a pre-generated 30,000,000 × 30,000,000 city map. The boundary is set to the requested size; unvisited terrain remains vanilla-generated.
 - Motorcycle: the motorcycle item spawns a rideable horse-based mount hidden under a custom item-display stand-in, with fuel consumption, refuelling canisters, speed reduction when empty, parking/reboarding and a generated low-poly motorcycle model. It is a single-seat prototype, not a bespoke vehicle physics entity.

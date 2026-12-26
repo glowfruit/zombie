@@ -36,6 +36,11 @@ execute as @e[tag=zh_boss_factory,limit=1] store result score #factory_hp zh_clo
 execute as @e[tag=zh_boss_lab,limit=1] store result score #lab_hp zh_clock run data get entity @s Health 1
 execute as @e[tag=zh_boss_capitol,limit=1] store result score #capitol_hp zh_clock run data get entity @s Health 1
 execute as @e[tag=zh_boss_hospital,limit=1] store result score #hospital_hp zh_clock run data get entity @s Health 1
+execute as @e[tag=zh_boss_army,tag=!zh_phase_two,limit=1] if score #army_hp zh_clock matches ..30 run function zombie:boss/phase_army
+execute as @e[tag=zh_boss_factory,tag=!zh_phase_two,limit=1] if score #factory_hp zh_clock matches ..40 run function zombie:boss/phase_factory
+execute as @e[tag=zh_boss_lab,tag=!zh_phase_two,limit=1] if score #lab_hp zh_clock matches ..26 run function zombie:boss/phase_lab
+execute as @e[tag=zh_boss_capitol,tag=!zh_phase_two,limit=1] if score #capitol_hp zh_clock matches ..30 run function zombie:boss/phase_capitol
+execute as @e[tag=zh_boss_hospital,tag=!zh_phase_two,limit=1] if score #hospital_hp zh_clock matches ..26 run function zombie:boss/phase_hospital
 
 execute if score #army zh_quest matches 1 unless entity @e[tag=zh_boss_army] run function zombie:boss/unlock_army
 execute if score #factory zh_quest matches 1 unless entity @e[tag=zh_boss_factory] run function zombie:boss/unlock_factory
