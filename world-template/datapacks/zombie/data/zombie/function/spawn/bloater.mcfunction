@@ -1,4 +1,4 @@
-summon minecraft:zombie ~ ~ ~ {CustomName:'{"text":"팽창 감염자","color":"dark_purple"}',Tags:["zh_bloater"],PersistenceRequired:1b}
+summon minecraft:zombie ~ ~ ~ {CustomName:'{"text":"팽창 감염자","color":"dark_purple"}',Tags:["zh_bloater","zh_infected_mob"],PersistenceRequired:1b}
 effect give @e[tag=zh_bloater,limit=1,sort=nearest] minecraft:health_boost 999999 4 true
 effect give @e[tag=zh_bloater,limit=1,sort=nearest] minecraft:strength 999999 1 true
 effect give @e[tag=zh_bloater,limit=1,sort=nearest] minecraft:slowness 999999 0 true
