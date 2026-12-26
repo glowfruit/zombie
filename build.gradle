@@ -431,7 +431,7 @@ tasks.register("copyFabricApi", Copy) {
     into(layout.buildDirectory.dir("distribution-extra-mods"))
 }
 
-tasks.register("completePackZip", Zip) {
+tasks.register("basePackZip", Zip) {
     dependsOn("jar", "resourcePackZip", "worldPackZip", "copyFabricApi")
     archiveFileName = "ZeroHour_26.4.1_Base_Pack.zip"
     destinationDirectory = layout.buildDirectory.dir("distributions")
@@ -441,4 +441,4 @@ tasks.register("completePackZip", Zip) {
     from(layout.buildDirectory.file("distributions/ZeroHour_Data_Pack_26.4.1.zip")) { into("data-packs") }
     from("INSTALL_KO.txt")
 }
-tasks.named("build") { finalizedBy("completePackZip") }
+tasks.named("build") { finalizedBy("basePackZip") }
