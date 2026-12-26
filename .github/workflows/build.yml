@@ -36,38 +36,63 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -s build/libs/zero-hour-0.2.0.jar
+          test -s build/libs/zero-hour-0.2.1.jar
           test -s build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
           test -s build/distributions/ZeroHour_Data_Pack_26.4.1.zip
-          test -s build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
+          test -s build/distributions/ZeroHour_26.4.1_Base_Pack.zip
+          unzip -t build/libs/zero-hour-0.2.1.jar
           unzip -t build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
           unzip -t build/distributions/ZeroHour_Data_Pack_26.4.1.zip
+          unzip -t build/distributions/ZeroHour_26.4.1_Base_Pack.zip
           python3 - <<'PY'
-          import zipfile
+          import json, struct, zipfile
+          mod_path = "build/libs/zero-hour-0.2.1.jar"
+          with zipfile.ZipFile(mod_path) as jar:
+              meta = json.loads(jar.read("fabric.mod.json"))
+              mixins = json.loads(jar.read("zombie.mixins.json"))
+              assert meta["id"] == "zombie"
+              assert meta["version"] == "0.2.1"
+              assert meta["depends"]["minecraft"] == "~26.4.1"
+              assert meta["depends"]["fabric-api"] == ">=0.170.1"
+              assert mixins["required"] is False
+              assert mixins["injectors"]["defaultRequire"] == 0
+          with zipfile.ZipFile("build/distributions/ZeroHour_Resource_Pack_26.4.1.zip") as z:
+              pngs = [n for n in z.namelist() if n.lower().endswith(".png")]
+              assert len(pngs) >= 33, f"Expected all custom texture PNGs, found {len(pngs)}"
+              for name in pngs:
+                  raw = z.read(name)
+                  assert raw[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"Invalid PNG: {name}"
+                  width, height = struct.unpack(">II", raw[16:24])
+                  assert (width, height) == (64, 64), f"Texture is not 64x64: {name} ({width}x{height})"
           with zipfile.ZipFile("build/distributions/ZeroHour_Data_Pack_26.4.1.zip") as z:
               names = set(z.namelist())
               assert "zombie/data/zombie/function/world/landmarks.mcfunction" in names
               assert all(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction" in names for i in range(1, 16))
+              pack_meta = json.loads(z.read("zombie/pack.mcmeta"))
+              assert pack_meta["pack"]["min_format"] == [129, 0]
+              assert pack_meta["pack"]["max_format"] == [129, 0]
               for i in range(1, 16):
                   detail = z.read(f"zombie/data/zombie/function/world/buildings_{i:02d}.mcfunction").decode("utf-8")
                   assert "# BEGIN ZERO_HOUR_AUTOGEN_BUILDING_DETAIL" in detail
-          with zipfile.ZipFile("build/distributions/ZeroHour_26.4.1_Complete_Pack.zip") as z:
+          with zipfile.ZipFile("build/distributions/ZeroHour_26.4.1_Base_Pack.zip") as z:
               names = set(z.namelist())
-              assert "mods/zero-hour-0.2.0.jar" in names
+              assert "mods/zero-hour-0.2.1.jar" in names
+              assert "mods/fabric-api-0.170.1+26.4.1.jar" in names
               assert "resourcepacks/ZeroHour_Resource_Pack_26.4.1.zip" in names
               assert "data-packs/ZeroHour_Data_Pack_26.4.1.zip" in names
-          print("Verified mod, resource pack, datapack and generated building details.")
+              assert not any(name.startswith("worlds/") for name in names), "Base pack must not masquerade as the finished world bundle"
+          print("Verified mod metadata, optional client mixins, 64x64 custom textures, datapack and base install bundle.")
           PY
-      - name: Upload mod and packs
+      - name: Upload mod and packs (world save is built by the Windows world builder)
         uses: actions/upload-artifact@v7
         with:
-          name: ZERO-HOUR-26.4.1-Mod-And-Packs
+          name: ZERO-HOUR-26.4.1-BASE-PACK-NO-WORLD
           if-no-files-found: error
           retention-days: 90
           path: |
-            build/libs/zero-hour-0.2.0.jar
+            build/libs/zero-hour-0.2.1.jar
             build/distributions/ZeroHour_Resource_Pack_26.4.1.zip
             build/distributions/ZeroHour_Data_Pack_26.4.1.zip
-            build/distributions/ZeroHour_26.4.1_Complete_Pack.zip
+            build/distributions/ZeroHour_26.4.1_Base_Pack.zip
             build/distribution-extra-mods/*.jar
             INSTALL_KO.txt
