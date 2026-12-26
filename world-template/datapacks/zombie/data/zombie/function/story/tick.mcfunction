@@ -5,4 +5,4 @@ execute as @a[x=130,y=63,z=130,dx=40,dy=24,dz=40,tag=!zh_record_capitol] run fun
 execute as @a[x=6030,y=63,z=130,dx=40,dy=24,dz=40,tag=!zh_record_hospital] run function zombie:story/record_hospital
 execute if score #ending_notice zh_quest matches 0 if score #army zh_quest matches 2 if score #factory zh_quest matches 2 if score #lab zh_quest matches 2 if score #capitol zh_quest matches 2 if score #hospital zh_quest matches 2 run function zombie:story/final_objective
 execute as @a[tag=zh_cure_used] if score #army zh_quest matches 2 if score #factory zh_quest matches 2 if score #lab zh_quest matches 2 if score #capitol zh_quest matches 2 if score #hospital zh_quest matches 2 run tag @s add zh_ending_ready
-execute as @a[tag=zh_ending_ready,tag=!zh_ending_complete,x=4410,y=60,z=-5090,dx=100,dy=50,dz=80] run function zombie:story/final_escape
+execute as @a[tag=zh_ending_ready,tag=!zh_ending_complete,x=4410,y=60,z=-5090,dx=100,dy=50,dz=80] at @s run function zombie:story/final_escape
