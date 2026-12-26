@@ -191,7 +191,9 @@ def main() -> None:
     shutil.copy2(mod_jar, mods_dir / mod_jar.name)
     shutil.copy2(api_jar, mods_dir / api_jar.name)
 
-    world_datapack = ROOT / "world-template" / "datapacks" / "zombie"
+    generated_datapack = BUILD / "generated" / "zero-hour-datapacks" / "zombie"
+    source_datapack = ROOT / "world-template" / "datapacks" / "zombie"
+    world_datapack = generated_datapack if generated_datapack.is_dir() else source_datapack
     datapack_target = SERVER_DIR / WORLD_NAME / "datapacks" / "zombie"
     datapack_target.parent.mkdir(parents=True, exist_ok=True)
     if datapack_target.exists():
