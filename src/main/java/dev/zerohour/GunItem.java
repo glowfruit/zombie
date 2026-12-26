@@ -25,6 +25,12 @@ public final class GunItem extends SpyglassItem {
         return gunId.equals("p12") || gunId.equals("d12") || gunId.equals("a12");
     }
 
+    /** Only the SMG, assault rifle, LMG and automatic shotgun fire while held. */
+    public boolean isAutomatic() {
+        return gunId.equals("v9") || gunId.equals("k47")
+                || gunId.equals("m60") || gunId.equals("a12");
+    }
+
     public int magazineSize() {
         return switch (gunId) {
             case "v9" -> 24;
@@ -61,6 +67,7 @@ public final class GunItem extends SpyglassItem {
             case "p12" -> 12;
             case "d12" -> 18;
             case "m24" -> 20;
+            case "h50" -> 24;
             default -> 30;
         };
     }
@@ -92,9 +99,50 @@ public final class GunItem extends SpyglassItem {
         return isShotgun() ? 8 : 1;
     }
 
-    public float spread() {
-        if (isSniper()) return gunId.equals("h50") ? 0.0015F : 0.0025F;
-        if (isShotgun()) return gunId.equals("d12") ? 0.105F : 0.085F;
-        return gunId.equals("m60") || gunId.equals("a12") ? 0.018F : 0.010F;
+    /** Hip-fire is less accurate; aiming through the optic tightens the shot cone. */
+    public float spread(boolean aiming) {
+        float base = isSniper()
+                ? (gunId.equals("h50") ? 0.0015F : 0.0025F)
+                : (isShotgun()
+                    ? (gunId.equals("d12") ? 0.105F : 0.085F)
+                    : (gunId.equals("m60") || gunId.equals("a12") ? 0.018F : 0.010F));
+        if (isSniper()) return aiming ? base : base * 4.0F;
+        if (isShotgun()) return aiming ? base * 0.88F : base;
+        return aiming ? base * 0.52F : base;
+    }
+
+    public double damage() {
+        return switch (gunId) {
+            case "v9" -> 5.0D;
+            case "k47" -> 8.0D;
+            case "m60" -> 6.0D;
+            case "m24" -> 22.0D;
+            case "s14" -> 14.0D;
+            case "h50" -> 30.0D;
+            case "p12" -> 16.0D;
+            case "d12" -> 20.0D;
+            case "a12" -> 12.0D;
+            default -> 4.0D;
+        };
+    }
+
+    public double maxRange() {
+        return switch (gunId) {
+            case "h50" -> 120.0D;
+            case "m24" -> 100.0D;
+            case "s14" -> 85.0D;
+            case "k47" -> 48.0D;
+            case "m60" -> 40.0D;
+            case "v9" -> 28.0D;
+            case "p12" -> 12.0D;
+            case "a12" -> 10.0D;
+            default -> 8.0D;
+        };
+    }
+
+    public double headshotMultiplier() {
+        if (isSniper()) return 2.0D;
+        if (isShotgun()) return 1.35D;
+        return 1.65D;
     }
 }

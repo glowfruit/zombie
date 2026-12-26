@@ -83,6 +83,7 @@ public final class ZeroHour implements ModInitializer {
     public static final Item CITY_MAP = register("city_map", new RouteMapItem(properties("city_map").stacksTo(1)));
 
     private static final Map<UUID, Long> LAST_SHOT = new HashMap<>();
+    private static final Map<UUID, Long> LAST_GUN_SYNC = new HashMap<>();
 
     private static Item.Properties properties(String path) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM,
@@ -115,6 +116,7 @@ public final class ZeroHour implements ModInitializer {
         ZombieSystem.register();
         PayloadTypeRegistry.serverboundPlay().register(GunFirePayload.TYPE, GunFirePayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(GunReloadPayload.TYPE, GunReloadPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(GunStatePayload.TYPE, GunStatePayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(GunFirePayload.TYPE, (payload, context) -> fire(context.player()));
         ServerPlayNetworking.registerGlobalReceiver(GunReloadPayload.TYPE, (payload, context) -> reload(context.player()));
 
@@ -147,6 +149,7 @@ public final class ZeroHour implements ModInitializer {
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             tickWeaponReloads(server);
+            tickGunStateSync(server);
             tickInfection(server);
             tickMotorcycles(server);
         });
@@ -192,6 +195,7 @@ public final class ZeroHour implements ModInitializer {
         setLongTag(player, "zh_reload_rounds_" + gun.gunId() + "_", rounds);
         setLongTag(player, finishPrefix, now + gun.reloadTicks());
         player.sendSystemMessage(Component.literal("재장전 중..."), true);
+        sendGunState(player, false);
     }
 
     private static void tickWeaponReloads(MinecraftServer server) {
@@ -214,6 +218,7 @@ public final class ZeroHour implements ModInitializer {
                 player.sendSystemMessage(Component.literal(
                         gun.gunId().toUpperCase() + " 재장전 완료  [" + total + "/" + gun.magazineSize() + "]"
                 ), true);
+                if (player.getMainHandItem().getItem() == item) sendGunState(player, false);
             }
         }
     }
@@ -224,66 +229,96 @@ public final class ZeroHour implements ModInitializer {
 
         long now = player.level().getGameTime();
         String reloadPrefix = "zh_reload_finish_" + gun.gunId() + "_";
-        if (longTag(player, reloadPrefix, -1L) >= now) return;
-
-        long previous = LAST_SHOT.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2);
-        if (now - previous < gun.fireDelayTicks()) return;
-        LAST_SHOT.put(player.getUUID(), now);
+        if (longTag(player, reloadPrefix, -1L) >= now) {
+            sendGunState(player, false);
+            return;
+        }
 
         int magazine = intTag(player, "zh_mag_" + gun.gunId() + "_", 0);
         if (magazine <= 0) {
             player.sendSystemMessage(Component.literal("탄창이 비었다. R 키를 눌러 재장전하라."), true);
+            sendGunState(player, false);
             return;
         }
+
+        long previous = LAST_SHOT.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2);
+        if (now - previous < gun.fireDelayTicks()) return;
+        LAST_SHOT.put(player.getUUID(), now);
         setLongTag(player, "zh_mag_" + gun.gunId() + "_", magazine - 1);
 
         ServerLevel level = player.level();
         Vec3 start = player.getEyePosition();
         Vec3 baseDirection = player.getLookAngle().normalize();
-        double maxRange = range(weapon);
+        double maxRange = gun.maxRange();
         int pellets = gun.pelletsPerShot();
-        double perPelletDamage = damage(weapon) / (double) pellets;
+        double perPelletDamage = gun.damage() / (double) pellets;
+        boolean aiming = player.isUsingItem()
+                && player.getUseItem().getItem() instanceof GunItem used
+                && used.gunId().equals(gun.gunId());
+        float shotSpread = gun.spread(aiming);
+        boolean confirmedHit = false;
 
         for (int pellet = 0; pellet < pellets; pellet++) {
-            float spread = gun.spread();
             Vec3 direction = baseDirection.add(
-                    (player.getRandom().nextFloat() - 0.5F) * spread * 2.0F,
-                    (player.getRandom().nextFloat() - 0.5F) * spread * 2.0F,
-                    (player.getRandom().nextFloat() - 0.5F) * spread * 2.0F
+                    (player.getRandom().nextFloat() - 0.5F) * shotSpread * 2.0F,
+                    (player.getRandom().nextFloat() - 0.5F) * shotSpread * 2.0F,
+                    (player.getRandom().nextFloat() - 0.5F) * shotSpread * 2.0F
             ).normalize();
 
             Vec3 end = start.add(direction.scale(maxRange));
             BlockHitResult wallHit = level.clip(new ClipContext(
                     start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player
             ));
-            double clearRange = wallHit.getType() == HitResult.Type.BLOCK
-                    ? start.distanceTo(wallHit.getLocation()) : maxRange;
+            Vec3 rayEnd = wallHit.getType() == HitResult.Type.BLOCK
+                    ? wallHit.getLocation() : end;
+            double clearRange = start.distanceTo(rayEnd);
+
             AABB search = player.getBoundingBox()
                     .expandTowards(direction.scale(clearRange))
-                    .inflate(2.0D + clearRange * spread);
+                    .inflate(1.5D + clearRange * shotSpread);
             var targets = level.getEntitiesOfClass(LivingEntity.class, search,
                     target -> target.isAlive() && target != player && !(target instanceof Player));
             LivingEntity closest = null;
+            Vec3 closestPoint = null;
             double closestDistance = Double.MAX_VALUE;
-            double cone = gun.isSniper() ? 0.9997D : (gun.isShotgun() ? 0.994D : 0.999D);
 
+            // Intersect the shot with each target's real hitbox, not just its eye-position cone.
             for (LivingEntity target : targets) {
-                Vec3 delta = target.getEyePosition().subtract(start);
-                double distance = delta.length();
-                if (distance < 0.1D || distance > clearRange) continue;
-                if (direction.dot(delta.scale(1.0D / distance)) >= cone && distance < closestDistance) {
+                var intersection = target.getBoundingBox().inflate(0.04D).clip(start, rayEnd);
+                if (intersection.isEmpty()) continue;
+                double distance = start.distanceTo(intersection.get());
+                if (distance < closestDistance) {
                     closest = target;
+                    closestPoint = intersection.get();
                     closestDistance = distance;
                 }
             }
 
-            if (closest != null) {
+            Vec3 tracerEnd = closestPoint != null ? closestPoint : rayEnd;
+            spawnTracer(level, start, tracerEnd, gun.isSniper());
+
+            if (closest != null && closestPoint != null) {
                 double falloff = gun.isShotgun()
                         ? Math.max(0.25D, 1.0D - closestDistance / maxRange * 0.65D)
                         : 1.0D;
-                closest.hurt(level.damageSources().playerAttack(player), (float) (perPelletDamage * falloff));
-                level.sendParticles(ParticleTypes.CRIT, closest.getX(), closest.getEyeY(), closest.getZ(),
-                        1, 0.08D, 0.08D, 0.08D, 0.01D);
+                boolean headshot = closestPoint.y >= closest.getBoundingBox().minY
+                        + closest.getBbHeight() * 0.78D;
+                double headMultiplier = headshot ? gun.headshotMultiplier() : 1.0D;
+                boolean damaged = closest.hurt(level.damageSources().playerAttack(player),
+                        (float) (perPelletDamage * falloff * headMultiplier));
+                if (damaged) {
+                    confirmedHit = true;
+                    level.sendParticles(ParticleTypes.CRIT, closestPoint.x, closestPoint.y,
+                            closestPoint.z, 1, 0.035D, 0.035D, 0.035D, 0.01D);
+                    if (headshot) {
+                        level.sendParticles(ParticleTypes.CRIT, closestPoint.x, closestPoint.y,
+                                closestPoint.z, 3, 0.09D, 0.09D, 0.09D, 0.025D);
+                    }
+                }
+            } else if (wallHit.getType() == HitResult.Type.BLOCK) {
+                Vec3 impact = wallHit.getLocation();
+                level.sendParticles(ParticleTypes.SMOKE, impact.x, impact.y, impact.z,
+                        2, 0.035D, 0.035D, 0.035D, 0.01D);
             }
         }
 
@@ -308,7 +343,7 @@ public final class ZeroHour implements ModInitializer {
                 start.y + baseDirection.y * 0.75D, start.z + baseDirection.z * 0.75D,
                 gun.isShotgun() ? 3 : 1, 0.015D, 0.015D, 0.015D, 0.005D);
 
-        // A short-lived brass-coloured item particle gives non-shotgun weapons a visible ejected casing.
+        // A short-lived brass-coloured item particle gives non-shotgun weapons a visible casing.
         if (!gun.isShotgun()) {
             Vec3 right = new Vec3(-baseDirection.z, 0.0D, baseDirection.x).normalize();
             Vec3 casing = start.add(right.scale(0.28D)).add(0.0D, -0.08D, 0.0D);
@@ -320,6 +355,69 @@ public final class ZeroHour implements ModInitializer {
         if (weapon.getDamageValue() >= weapon.getMaxDamage()) {
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             player.sendSystemMessage(Component.literal("총기가 파손되었다."), true);
+        }
+        sendGunState(player, confirmedHit);
+    }
+
+    private static void spawnTracer(ServerLevel level, Vec3 start, Vec3 end, boolean sniper) {
+        double distance = start.distanceTo(end);
+        int steps = Math.min(30, Math.max(0, (int) (distance / (sniper ? 5.0D : 3.5D))));
+        for (int i = 1; i <= steps; i++) {
+            double t = i / (double) (steps + 1);
+            Vec3 point = start.add(end.subtract(start).scale(t));
+            level.sendParticles(ParticleTypes.CRIT, point.x, point.y, point.z,
+                    1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+    }
+
+    private static void tickGunStateSync(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            long now = player.level().getGameTime();
+            long last = LAST_GUN_SYNC.getOrDefault(player.getUUID(), Long.MIN_VALUE / 2);
+            if (now - last < 5L) continue;
+            if (player.getMainHandItem().getItem() instanceof GunItem) {
+                sendGunState(player, false);
+            }
+        }
+    }
+
+    private static void sendGunState(ServerPlayer player, boolean hit) {
+        ItemStack held = player.getMainHandItem();
+        if (!(held.getItem() instanceof GunItem gun)) return;
+        long now = player.level().getGameTime();
+        long finishAt = longTag(player, "zh_reload_finish_" + gun.gunId() + "_", -1L);
+        int reloadRemaining = finishAt > now
+                ? (int) Math.min(Integer.MAX_VALUE, finishAt - now) : 0;
+        int magazine = intTag(player, "zh_mag_" + gun.gunId() + "_", 0);
+        ServerPlayNetworking.send(player, new GunStatePayload(
+                gun.gunId(), magazine, gun.magazineSize(), countAmmo(player), reloadRemaining, hit
+        ));
+        LAST_GUN_SYNC.put(player.getUUID(), now);
+    }
+
+    private static int countAmmo(ServerPlayer player) {
+        int total = 0;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack.is(AMMO)) total += stack.getCount();
+        }
+        return total;
+    }
+
+    private static void consumeAmmo(ServerPlayer player, int amount) {
+        int remaining = amount;
+        for (int i = 0; i < player.getInventory().getContainerSize() && remaining > 0; i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (!stack.is(AMMO)) continue;
+            int used = Math.min(remaining, stack.getCount());
+            stack.shrink(used);
+            remaining -= used;
+        }
+    }
+
+    private static void removeTagPrefix(Player player, String prefix) {
+        for (String tag : new ArrayList<>(player.entityTags())) {
+            if (tag.startsWith(prefix)) player.removeTag(tag);
         }
     }
 

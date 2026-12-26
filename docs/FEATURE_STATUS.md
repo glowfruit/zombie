@@ -3,9 +3,11 @@
 ## Implemented in this build
 - Java 25 / Minecraft 26.4.1 / Fabric Loader 0.20.1 / Fabric API 0.170.1+26.4.1 build.
 - Nine registered firearm item IDs with generated low-poly 3D meshes and first-/third-person display transforms.
-- Left-click/hold firing is server-rate-limited. Each weapon has a magazine capacity; pressing R reserves universal ammo from the inventory and completes a timed reload. Empty magazines cannot fire.
-- Shotguns fire eight separately scattered hitscan pellets per shell. All weapon rays stop at solid block collision, so bullets do not pass through walls.
-- Client view recoil is weapon-specific and settles back after each shot. Muzzle smoke/flash and brass-coloured casing particles are emitted on firing.
+- Server-authoritative firing supports four automatic weapons and five semi-automatic / manual-action weapons; magazines, reload timers and universal reserve ammunition are validated on the server.
+- The weapon HUD displays the current magazine, reserve count, fire mode and reload progress. Server updates also drive a brief hit marker.
+- Shotguns fire eight separately scattered hitscan pellets per shell. Ray-vs-hitbox intersection selects the nearest target, applies weapon-specific upper-body/headshot multipliers, and stops at solid block collision.
+- A short visible tracer line, impact particles, muzzle smoke/flash and brass-coloured casing particles are emitted when firing.
+- Client view recoil is weapon-specific, reduced while aiming, and settles back after each shot. Hip-fire spread is wider than optic-aimed fire.
 - Right-click aiming uses the SpyglassItem use state. Regular firearms show a red-dot reticle; sniper rifles use a 4× FOV and graduated scope reticle.
 - Food values: canned tomatoes 5 hunger/3 saturation, canned meat 8/6, hardtack 2/1 with fast eating, stew 9/10. Bandage heals 2 hearts.
 - Empty syringe can be used on a zombie to obtain an infected blood sample. Suppressant pauses contamination but leaves symptoms. Cure item removes infection status/effects.
@@ -31,8 +33,8 @@
 - Each boss transitions once at half health into a named second phase with an arena announcement, effects and stronger attack cadence. Phase-two attacks have boss-specific patterns and reinforcements.
 
 ## Prototype limitations / not complete
-- Bullets remain server-side hitscan traces, not physical moving projectiles. Magazine counts are stored per player and weapon type, not per individual copy of a weapon.
-- Firearms use low-poly cuboid 3D item meshes, not detailed skinned weapon rigs. Reload timing is visible in the HUD, but there is no articulated hand/weapon reload or inspect animation.
+- Bullets remain server-side hitscan traces with visible particle tracers, not physical moving projectile entities. Magazine counts are stored per player and weapon type, not per individual copy of a weapon.
+- Firearms use low-poly cuboid 3D item meshes, not detailed skinned weapon rigs. Reload timing and ammunition are visible in the HUD, but there is no articulated hand/weapon reload or inspect animation.
 - Recoil is a client view kick with recovery; it is not a full animated weapon/arm rig. Brass casing ejection is currently a short-lived item particle, not a dedicated casing entity/model.
 - Weapon classes currently use different vanilla sound events/pitches. Custom-recorded firearm sound assets and layered indoor/outdoor sound attenuation are not complete.
 - Ten infected types remain based on vanilla zombie-family entities. Named variants now have client-side pose and body-part scale offsets plus lazily attached 3D details (spiked shoulders, acid tendrils, a bloater belly, climbing/crawling claws, a howler throat sac and an ambusher dorsal ridge) (runner lean, brute shoulders, acid aiming, bloater slump, climber reach, crawler prone, howler call, ambusher hunch) in addition to their server-side special behaviours. Common and elite infected share a population tag; nearby horde waves count tagged entities before spawning and cap the local group at 18. Howlers call one local reinforcement at a time. Original per-variant mesh geometry and final balance tuning remain incomplete.

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.zerohour.GunFirePayload;
 import dev.zerohour.GunItem;
 import dev.zerohour.GunReloadPayload;
+import dev.zerohour.GunStatePayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -21,20 +22,37 @@ public final class ZeroHourClient implements ClientModInitializer {
 
     private static long nextShotTick;
     private static long localReloadFinishTick = -1L;
+    private static long hitMarkerUntil = -1L;
     private static float recoilPitchRecovery;
     private static float recoilYawRecovery;
+    private static boolean attackWasDown;
+
+    private static String syncedGunId = "";
+    private static int syncedMagazine;
+    private static int syncedCapacity;
+    private static int syncedReserve;
 
     @Override
     public void onInitializeClient() {
         AimingHud.register();
         KeyMappingHelper.registerKeyMapping(RELOAD_KEY);
+        ClientPlayNetworking.registerGlobalReceiver(
+                GunStatePayload.TYPE,
+                (payload, context) -> receiveGunState(payload)
+        );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null || client.level == null) {
                 nextShotTick = 0L;
                 localReloadFinishTick = -1L;
+                hitMarkerUntil = -1L;
                 recoilPitchRecovery = 0.0F;
                 recoilYawRecovery = 0.0F;
+                attackWasDown = false;
+                syncedGunId = "";
+                syncedMagazine = 0;
+                syncedCapacity = 0;
+                syncedReserve = 0;
                 return;
             }
 
@@ -59,25 +77,68 @@ public final class ZeroHourClient implements ClientModInitializer {
                 }
             }
 
-            if (client.options.keyAttack.isDown()
-                    && client.player.getMainHandItem().getItem() instanceof GunItem gun) {
+            boolean attackDown = client.options.keyAttack.isDown();
+            if (client.player.getMainHandItem().getItem() instanceof GunItem gun) {
                 long now = client.level.getGameTime();
-                if (now >= nextShotTick) {
+                boolean trigger = gun.isAutomatic() ? attackDown : attackDown && !attackWasDown;
+                if (trigger && now >= nextShotTick) {
                     ClientPlayNetworking.send(new GunFirePayload(0));
                     nextShotTick = now + gun.fireDelayTicks();
 
-                    // Local view kick; server still validates ammunition, cadence and hit results.
-                    float pitch = gun.recoilPitch();
-                    float yaw = (client.player.getRandom().nextFloat() - 0.5F) * gun.recoilYaw() * 2.0F;
-                    client.player.setXRot(Math.max(-89.5F, Math.min(89.5F, client.player.getXRot() - pitch)));
+                    // Aiming steadies the sight picture; the server still decides damage and hits.
+                    boolean aiming = client.player.isUsingItem()
+                            && client.player.getUseItem().getItem() instanceof GunItem used
+                            && used.gunId().equals(gun.gunId());
+                    float aimControl = aiming ? 0.72F : 1.0F;
+                    float pitch = gun.recoilPitch() * aimControl;
+                    float yaw = (client.player.getRandom().nextFloat() - 0.5F)
+                            * gun.recoilYaw() * 2.0F * aimControl;
+                    client.player.setXRot(Math.max(-89.5F,
+                            Math.min(89.5F, client.player.getXRot() - pitch)));
                     client.player.setYRot(client.player.getYRot() + yaw);
                     recoilPitchRecovery += pitch;
                     recoilYawRecovery -= yaw;
                 }
-            } else if (!client.options.keyAttack.isDown()) {
+            } else if (!attackDown) {
                 nextShotTick = Math.min(nextShotTick, client.level.getGameTime());
             }
+            attackWasDown = attackDown;
         });
+    }
+
+    private static void receiveGunState(GunStatePayload payload) {
+        syncedGunId = payload.gunId();
+        syncedMagazine = payload.magazine();
+        syncedCapacity = payload.capacity();
+        syncedReserve = payload.reserve();
+
+        Minecraft client = Minecraft.getInstance();
+        if (client.level != null) {
+            localReloadFinishTick = payload.reloadTicks() > 0
+                    ? client.level.getGameTime() + payload.reloadTicks()
+                    : -1L;
+            if (payload.hit()) hitMarkerUntil = client.level.getGameTime() + 6L;
+        }
+    }
+
+    public static boolean hasGunState(GunItem gun) {
+        return gun.gunId().equals(syncedGunId);
+    }
+
+    public static int syncedMagazine(GunItem gun) {
+        return hasGunState(gun) ? syncedMagazine : 0;
+    }
+
+    public static int syncedCapacity(GunItem gun) {
+        return hasGunState(gun) ? syncedCapacity : gun.magazineSize();
+    }
+
+    public static int syncedReserve(GunItem gun) {
+        return hasGunState(gun) ? syncedReserve : 0;
+    }
+
+    public static boolean hitMarkerActive(Minecraft client) {
+        return client.level != null && client.level.getGameTime() < hitMarkerUntil;
     }
 
     public static int reloadTicksRemaining(Minecraft client) {
