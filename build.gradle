@@ -232,9 +232,10 @@ tasks.register("generateZeroHourAssets") {
             def glass = new java.awt.Color(44,82,83)
             def brass = new java.awt.Color(170,129,54)
             g.setColor(new java.awt.Color(0,0,0,0)); g.fillRect(0,0,64,64)
+            int barrel = 30
+            int y = 30
             if (weapons.contains(id)) {
-                int barrel = id=="h50" ? 43 : (id=="m60" ? 38 : (id=="m24" || id=="s14" ? 40 : 30))
-                int y=30
+                barrel = id=="h50" ? 43 : (id=="m60" ? 38 : (id=="m24" || id=="s14" ? 40 : 30))
                 g.setColor(dark); g.fillRect(4,y+7,barrel+20,7)
                 g.setColor(steel); g.fillRect(15,y,barrel,9)
                 g.setColor(edge); g.fillRect(17,y+1,barrel-5,2)
