@@ -154,14 +154,14 @@ def main() -> None:
         payload = {
             "type": "minecraft:chest",
             "pools": [{
-                "rolls": {"min": 2.0, "max": 4.0},
+                "rolls": {"type": "minecraft:uniform", "min": 2.0, "max": 4.0},
                 "entries": [{
                     "type": "minecraft:item",
                     "name": item,
                     "weight": weight,
                     "functions": [{
                         "function": "minecraft:set_count",
-                        "count": {"min": minimum, "max": maximum},
+                        "count": {"type": "minecraft:uniform", "min": minimum, "max": maximum},
                     }],
                 } for item, weight, minimum, maximum in entries],
             }],
