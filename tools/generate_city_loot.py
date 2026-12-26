@@ -113,7 +113,7 @@ LOOT = {
 }
 
 ITEM_ROW = re.compile(
-    r"^item replace block (-?\\d+) (-?\\d+) (-?\\d+) container\\.\\d+ with [a-z0-9_:]+ \\d+$"
+    r"^item replace block (-?[0-9]+) (-?[0-9]+) (-?[0-9]+) container[.][0-9]+ with [a-z0-9_:]+ [0-9]+$"
 )
 
 
@@ -145,7 +145,7 @@ def main() -> None:
                 seen.add(position)
         if not seen:
             raise RuntimeError(f"No chest loot rows were found in {function_file}")
-        function_file.write_text("\\n".join(rewritten) + "\\n", encoding="utf-8")
+        function_file.write_text(chr(10).join(rewritten) + chr(10), encoding="utf-8")
         total_chests += len(seen)
 
     loot_root = data_pack / "data" / "zombie" / "loot_table" / "chests"
@@ -167,7 +167,7 @@ def main() -> None:
             }],
         }
         (loot_root / f"{name}.json").write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(payload, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8"
         )
 
     print(f"Generated {len(LOOT)} role-specific loot tables for {total_chests} building chests.")
