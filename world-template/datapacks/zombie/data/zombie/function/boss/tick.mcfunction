@@ -1,4 +1,9 @@
 scoreboard players add #bossclock zh_clock 1
+scoreboard players add #army_cd zh_clock 0
+scoreboard players add #factory_cd zh_clock 0
+scoreboard players add #lab_cd zh_clock 0
+scoreboard players add #capitol_cd zh_clock 0
+scoreboard players add #hospital_cd zh_clock 0
 execute if score #bossclock zh_clock matches 600.. if entity @e[tag=zh_boss] run function zombie:boss/add_wave
 execute if score #bossclock zh_clock matches 600.. run scoreboard players set #bossclock zh_clock 0
 
@@ -14,11 +19,11 @@ execute if score #lab zh_quest matches 0 as @a[x=-470,y=63,z=-7470,dx=40,dy=24,d
 execute if score #capitol zh_quest matches 0 as @a[x=130,y=63,z=130,dx=40,dy=24,dz=40,limit=1] run function zombie:boss/capitol
 execute if score #hospital zh_quest matches 0 as @a[x=6030,y=63,z=130,dx=40,dy=24,dz=40,limit=1] run function zombie:boss/hospital
 
-bossbar set zombie:army players @a[x=-4470,y=63,z=-2470,dx=40,dy=24,dz=40]
-bossbar set zombie:factory players @a[x=2530,y=63,z=6030,dx=40,dy=24,dz=40]
-bossbar set zombie:lab players @a[x=-470,y=63,z=-7470,dx=40,dy=24,dz=40]
-bossbar set zombie:capitol players @a[x=130,y=63,z=130,dx=40,dy=24,dz=40]
-bossbar set zombie:hospital players @a[x=6030,y=63,z=130,dx=40,dy=24,dz=40]
+execute if score #army zh_quest matches 1 run bossbar set zombie:army players @a[x=-4470,y=63,z=-2470,dx=40,dy=24,dz=40]
+execute if score #factory zh_quest matches 1 run bossbar set zombie:factory players @a[x=2530,y=63,z=6030,dx=40,dy=24,dz=40]
+execute if score #lab zh_quest matches 1 run bossbar set zombie:lab players @a[x=-470,y=63,z=-7470,dx=40,dy=24,dz=40]
+execute if score #capitol zh_quest matches 1 run bossbar set zombie:capitol players @a[x=130,y=63,z=130,dx=40,dy=24,dz=40]
+execute if score #hospital zh_quest matches 1 run bossbar set zombie:hospital players @a[x=6030,y=63,z=130,dx=40,dy=24,dz=40]
 
 execute as @e[tag=zh_boss_army,limit=1] store result bossbar zombie:army value run data get entity @s Health 1
 execute as @e[tag=zh_boss_factory,limit=1] store result bossbar zombie:factory value run data get entity @s Health 1
