@@ -7,17 +7,16 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Display.ItemDisplay;
-import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.animal.equine.Horse;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 
@@ -55,7 +54,7 @@ public final class MotorcycleItem extends Item {
             return InteractionResult.SUCCESS;
         }
 
-        Horse bike = EntityType.HORSE.create(serverLevel, EntitySpawnReason.COMMAND);
+        Horse bike = EntityTypes.HORSE.create(serverLevel, EntitySpawnReason.COMMAND);
         if (bike == null) {
             player.sendSystemMessage(Component.literal("오토바이를 소환하지 못했다."));
             return InteractionResult.FAIL;
@@ -64,6 +63,7 @@ public final class MotorcycleItem extends Item {
         bike.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
         bike.setTamed(true);
         bike.setOwnerUUID(player.getUUID());
+        bike.setItemSlot(EquipmentSlot.SADDLE, new ItemStack(Items.SADDLE));
         bike.setPersistenceRequired();
         bike.setInvulnerable(true);
         bike.setInvisible(true);
@@ -75,15 +75,16 @@ public final class MotorcycleItem extends Item {
         setSpeed(bike, RIDE_SPEED);
         serverLevel.addFreshEntity(bike);
 
-        ItemDisplay visual = EntityType.ITEM_DISPLAY.create(serverLevel, EntitySpawnReason.COMMAND);
+        ArmorStand visual = EntityTypes.ARMOR_STAND.create(serverLevel, EntitySpawnReason.COMMAND);
         if (visual != null) {
-            visual.setItemStack(new ItemStack(ZeroHour.MOTORCYCLE));
-            visual.setItemDisplayContext(ItemDisplayContext.FIXED);
+            visual.moveTo(bike.getX(), bike.getY() - 0.65D, bike.getZ(), bike.getYRot(), 0.0F);
+            visual.setInvisible(true);
             visual.setNoGravity(true);
             visual.setInvulnerable(true);
-            visual.setPos(bike.getX(), bike.getY() + 0.28D, bike.getZ());
-            visual.setYRot(bike.getYRot());
-            visual.setXRot(0.0F);
+            visual.setSmall(true);
+            visual.setNoBasePlate(true);
+            visual.setShowArms(false);
+            visual.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ZeroHour.MOTORCYCLE));
             visual.addTag(visualTag(bike));
             serverLevel.addFreshEntity(visual);
         }
@@ -115,13 +116,13 @@ public final class MotorcycleItem extends Item {
         }
 
         if (bike.level() instanceof ServerLevel level) {
-            String visualTag = visualTag(bike);
-            ItemDisplay visual = level.getEntitiesOfClass(ItemDisplay.class, bike.getBoundingBox().inflate(4.0D),
-                    entity -> entity.entityTags().contains(visualTag)).stream().findFirst().orElse(null);
+            String tag = visualTag(bike);
+            ArmorStand visual = level.getEntitiesOfClass(ArmorStand.class, bike.getBoundingBox().inflate(4.0D),
+                    entity -> entity.entityTags().contains(tag)).stream().findFirst().orElse(null);
             if (visual != null) {
-                visual.setPos(bike.getX(), bike.getY() + 0.28D, bike.getZ());
+                visual.setPos(bike.getX(), bike.getY() - 0.65D, bike.getZ());
                 visual.setYRot(bike.getYRot());
-                visual.setXRot(0.0F);
+                visual.setYHeadRot(bike.getYRot());
             }
         }
     }
