@@ -157,7 +157,7 @@ public final class ZeroHour implements ModInitializer {
             tickInfection(server);
             tickMotorcycles(server);
         });
-        LOGGER.info("ZERO HOUR 0.2.0 for Minecraft 26.4.1 loaded.");
+        LOGGER.info("ZERO HOUR 0.2.1 for Minecraft 26.4.1 loaded.");
     }
 
     private static void tickMotorcycles(MinecraftServer server) {
