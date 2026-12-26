@@ -20,6 +20,7 @@ item replace block -7997 69 1979 container.1 with zombie:bandage 1
 item replace block -7997 69 1979 container.2 with minecraft:bread 3
 setblock -8003 65 1973 minecraft:crafting_table
 setblock -7997 65 1973 minecraft:barrel
+setblock -7996 65 1980 minecraft:chest
 item replace block -7996 65 1980 container.1 with zombie:tomato_can 2
 item replace block -7996 65 1980 container.2 with zombie:bandage 1
 item replace block -7996 65 1980 container.3 with minecraft:bread 3
@@ -58,6 +59,7 @@ item replace block -7973 81 1979 container.1 with zombie:bandage 1
 item replace block -7973 81 1979 container.2 with minecraft:bread 3
 setblock -7979 65 1973 minecraft:crafting_table
 setblock -7973 65 1973 minecraft:barrel
+setblock -7972 65 1980 minecraft:chest
 item replace block -7972 65 1980 container.1 with zombie:tomato_can 2
 item replace block -7972 65 1980 container.2 with zombie:bandage 1
 item replace block -7972 65 1980 container.3 with minecraft:bread 3
@@ -81,6 +83,7 @@ item replace block -8021 69 2003 container.1 with zombie:bandage 1
 item replace block -8021 69 2003 container.2 with minecraft:bread 3
 setblock -8027 65 1997 minecraft:crafting_table
 setblock -8021 65 1997 minecraft:barrel
+setblock -8020 65 2004 minecraft:chest
 item replace block -8020 65 2004 container.1 with zombie:tomato_can 2
 item replace block -8020 65 2004 container.2 with zombie:bandage 1
 item replace block -8020 65 2004 container.3 with minecraft:bread 3
@@ -114,6 +117,7 @@ item replace block -7973 77 2003 container.1 with zombie:bandage 1
 item replace block -7973 77 2003 container.2 with minecraft:bread 3
 setblock -7979 65 1997 minecraft:crafting_table
 setblock -7973 65 1997 minecraft:barrel
+setblock -7972 65 2004 minecraft:chest
 item replace block -7972 65 2004 container.1 with zombie:tomato_can 2
 item replace block -7972 65 2004 container.2 with zombie:bandage 1
 item replace block -7972 65 2004 container.3 with minecraft:bread 3
@@ -152,6 +156,7 @@ item replace block -8021 81 2027 container.1 with zombie:bandage 1
 item replace block -8021 81 2027 container.2 with minecraft:bread 3
 setblock -8027 65 2021 minecraft:crafting_table
 setblock -8021 65 2021 minecraft:barrel
+setblock -8020 65 2028 minecraft:chest
 item replace block -8020 65 2028 container.1 with zombie:tomato_can 2
 item replace block -8020 65 2028 container.2 with zombie:bandage 1
 item replace block -8020 65 2028 container.3 with minecraft:bread 3
@@ -185,6 +190,7 @@ item replace block -7997 77 2027 container.1 with zombie:bandage 1
 item replace block -7997 77 2027 container.2 with minecraft:bread 3
 setblock -8003 65 2021 minecraft:crafting_table
 setblock -7997 65 2021 minecraft:barrel
+setblock -7996 65 2028 minecraft:chest
 item replace block -7996 65 2028 container.1 with zombie:tomato_can 2
 item replace block -7996 65 2028 container.2 with zombie:bandage 1
 item replace block -7996 65 2028 container.3 with minecraft:bread 3
@@ -213,6 +219,7 @@ item replace block -7973 73 2027 container.1 with zombie:bandage 1
 item replace block -7973 73 2027 container.2 with minecraft:bread 3
 setblock -7979 65 2021 minecraft:crafting_table
 setblock -7973 65 2021 minecraft:barrel
+setblock -7972 65 2028 minecraft:chest
 item replace block -7972 65 2028 container.1 with zombie:tomato_can 2
 item replace block -7972 65 2028 container.2 with zombie:bandage 1
 item replace block -7972 65 2028 container.3 with minecraft:bread 3

@@ -40,6 +40,7 @@ item replace block 2491 85 5967 container.1 with minecraft:iron_ingot 3
 item replace block 2491 85 5967 container.2 with zombie:bandage 1
 setblock 2485 65 5961 minecraft:crafting_table
 setblock 2491 65 5961 minecraft:barrel
+setblock 2492 65 5968 minecraft:chest
 item replace block 2492 65 5968 container.1 with zombie:ammo 16
 item replace block 2492 65 5968 container.2 with minecraft:iron_ingot 3
 item replace block 2492 65 5968 container.3 with zombie:bandage 1
@@ -78,6 +79,7 @@ item replace block 2515 81 5967 container.1 with minecraft:iron_ingot 3
 item replace block 2515 81 5967 container.2 with zombie:bandage 1
 setblock 2509 65 5961 minecraft:crafting_table
 setblock 2515 65 5961 minecraft:barrel
+setblock 2516 65 5968 minecraft:chest
 item replace block 2516 65 5968 container.1 with zombie:ammo 16
 item replace block 2516 65 5968 container.2 with minecraft:iron_ingot 3
 item replace block 2516 65 5968 container.3 with zombie:bandage 1
@@ -111,6 +113,7 @@ item replace block 2539 77 5967 container.1 with minecraft:iron_ingot 3
 item replace block 2539 77 5967 container.2 with zombie:bandage 1
 setblock 2533 65 5961 minecraft:crafting_table
 setblock 2539 65 5961 minecraft:barrel
+setblock 2540 65 5968 minecraft:chest
 item replace block 2540 65 5968 container.1 with zombie:ammo 16
 item replace block 2540 65 5968 container.2 with minecraft:iron_ingot 3
 item replace block 2540 65 5968 container.3 with zombie:bandage 1
@@ -154,6 +157,7 @@ item replace block 2467 85 5991 container.1 with minecraft:iron_ingot 3
 item replace block 2467 85 5991 container.2 with zombie:bandage 1
 setblock 2461 65 5985 minecraft:crafting_table
 setblock 2467 65 5985 minecraft:barrel
+setblock 2468 65 5992 minecraft:chest
 item replace block 2468 65 5992 container.1 with zombie:ammo 16
 item replace block 2468 65 5992 container.2 with minecraft:iron_ingot 3
 item replace block 2468 65 5992 container.3 with zombie:bandage 1
@@ -202,6 +206,7 @@ item replace block 2539 89 5991 container.1 with minecraft:iron_ingot 3
 item replace block 2539 89 5991 container.2 with zombie:bandage 1
 setblock 2533 65 5985 minecraft:crafting_table
 setblock 2539 65 5985 minecraft:barrel
+setblock 2540 65 5992 minecraft:chest
 item replace block 2540 65 5992 container.1 with zombie:ammo 16
 item replace block 2540 65 5992 container.2 with minecraft:iron_ingot 3
 item replace block 2540 65 5992 container.3 with zombie:bandage 1
@@ -240,6 +245,7 @@ item replace block 2467 81 6015 container.1 with minecraft:iron_ingot 3
 item replace block 2467 81 6015 container.2 with zombie:bandage 1
 setblock 2461 65 6009 minecraft:crafting_table
 setblock 2467 65 6009 minecraft:barrel
+setblock 2468 65 6016 minecraft:chest
 item replace block 2468 65 6016 container.1 with zombie:ammo 16
 item replace block 2468 65 6016 container.2 with minecraft:iron_ingot 3
 item replace block 2468 65 6016 container.3 with zombie:bandage 1
@@ -283,6 +289,7 @@ item replace block 2539 85 6015 container.1 with minecraft:iron_ingot 3
 item replace block 2539 85 6015 container.2 with zombie:bandage 1
 setblock 2533 65 6009 minecraft:crafting_table
 setblock 2539 65 6009 minecraft:barrel
+setblock 2540 65 6016 minecraft:chest
 item replace block 2540 65 6016 container.1 with zombie:ammo 16
 item replace block 2540 65 6016 container.2 with minecraft:iron_ingot 3
 item replace block 2540 65 6016 container.3 with zombie:bandage 1
@@ -316,6 +323,7 @@ item replace block 2467 77 6039 container.1 with minecraft:iron_ingot 3
 item replace block 2467 77 6039 container.2 with zombie:bandage 1
 setblock 2461 65 6033 minecraft:crafting_table
 setblock 2467 65 6033 minecraft:barrel
+setblock 2468 65 6040 minecraft:chest
 item replace block 2468 65 6040 container.1 with zombie:ammo 16
 item replace block 2468 65 6040 container.2 with minecraft:iron_ingot 3
 item replace block 2468 65 6040 container.3 with zombie:bandage 1
@@ -364,6 +372,7 @@ item replace block 2491 89 6039 container.1 with minecraft:iron_ingot 3
 item replace block 2491 89 6039 container.2 with zombie:bandage 1
 setblock 2485 65 6033 minecraft:crafting_table
 setblock 2491 65 6033 minecraft:barrel
+setblock 2492 65 6040 minecraft:chest
 item replace block 2492 65 6040 container.1 with zombie:ammo 16
 item replace block 2492 65 6040 container.2 with minecraft:iron_ingot 3
 item replace block 2492 65 6040 container.3 with zombie:bandage 1
@@ -407,6 +416,7 @@ item replace block 2515 85 6039 container.1 with minecraft:iron_ingot 3
 item replace block 2515 85 6039 container.2 with zombie:bandage 1
 setblock 2509 65 6033 minecraft:crafting_table
 setblock 2515 65 6033 minecraft:barrel
+setblock 2516 65 6040 minecraft:chest
 item replace block 2516 65 6040 container.1 with zombie:ammo 16
 item replace block 2516 65 6040 container.2 with minecraft:iron_ingot 3
 item replace block 2516 65 6040 container.3 with zombie:bandage 1
@@ -445,6 +455,7 @@ item replace block 2539 81 6039 container.1 with minecraft:iron_ingot 3
 item replace block 2539 81 6039 container.2 with zombie:bandage 1
 setblock 2533 65 6033 minecraft:crafting_table
 setblock 2539 65 6033 minecraft:barrel
+setblock 2540 65 6040 minecraft:chest
 item replace block 2540 65 6040 container.1 with zombie:ammo 16
 item replace block 2540 65 6040 container.2 with minecraft:iron_ingot 3
 item replace block 2540 65 6040 container.3 with zombie:bandage 1

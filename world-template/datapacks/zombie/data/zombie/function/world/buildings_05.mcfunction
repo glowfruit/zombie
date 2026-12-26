@@ -30,6 +30,7 @@ item replace block -2509 77 -4533 container.1 with zombie:meat_can 2
 item replace block -2509 77 -4533 container.2 with zombie:bandage 1
 setblock -2515 65 -4539 minecraft:crafting_table
 setblock -2509 65 -4539 minecraft:barrel
+setblock -2508 65 -4532 minecraft:chest
 item replace block -2508 65 -4532 container.1 with minecraft:bread 3
 item replace block -2508 65 -4532 container.2 with zombie:meat_can 2
 item replace block -2508 65 -4532 container.3 with zombie:bandage 1
@@ -58,6 +59,7 @@ item replace block -2485 73 -4533 container.1 with zombie:meat_can 2
 item replace block -2485 73 -4533 container.2 with zombie:bandage 1
 setblock -2491 65 -4539 minecraft:crafting_table
 setblock -2485 65 -4539 minecraft:barrel
+setblock -2484 65 -4532 minecraft:chest
 item replace block -2484 65 -4532 container.1 with minecraft:bread 3
 item replace block -2484 65 -4532 container.2 with zombie:meat_can 2
 item replace block -2484 65 -4532 container.3 with zombie:bandage 1
@@ -101,6 +103,7 @@ item replace block -2461 85 -4533 container.1 with zombie:meat_can 2
 item replace block -2461 85 -4533 container.2 with zombie:bandage 1
 setblock -2467 65 -4539 minecraft:crafting_table
 setblock -2461 65 -4539 minecraft:barrel
+setblock -2460 65 -4532 minecraft:chest
 item replace block -2460 65 -4532 container.1 with minecraft:bread 3
 item replace block -2460 65 -4532 container.2 with zombie:meat_can 2
 item replace block -2460 65 -4532 container.3 with zombie:bandage 1
@@ -134,6 +137,7 @@ item replace block -2533 77 -4509 container.1 with zombie:meat_can 2
 item replace block -2533 77 -4509 container.2 with zombie:bandage 1
 setblock -2539 65 -4515 minecraft:crafting_table
 setblock -2533 65 -4515 minecraft:barrel
+setblock -2532 65 -4508 minecraft:chest
 item replace block -2532 65 -4508 container.1 with minecraft:bread 3
 item replace block -2532 65 -4508 container.2 with zombie:meat_can 2
 item replace block -2532 65 -4508 container.3 with zombie:bandage 1
@@ -172,6 +176,7 @@ item replace block -2461 81 -4509 container.1 with zombie:meat_can 2
 item replace block -2461 81 -4509 container.2 with zombie:bandage 1
 setblock -2467 65 -4515 minecraft:crafting_table
 setblock -2461 65 -4515 minecraft:barrel
+setblock -2460 65 -4508 minecraft:chest
 item replace block -2460 65 -4508 container.1 with minecraft:bread 3
 item replace block -2460 65 -4508 container.2 with zombie:meat_can 2
 item replace block -2460 65 -4508 container.3 with zombie:bandage 1
@@ -200,6 +205,7 @@ item replace block -2533 73 -4485 container.1 with zombie:meat_can 2
 item replace block -2533 73 -4485 container.2 with zombie:bandage 1
 setblock -2539 65 -4491 minecraft:crafting_table
 setblock -2533 65 -4491 minecraft:barrel
+setblock -2532 65 -4484 minecraft:chest
 item replace block -2532 65 -4484 container.1 with minecraft:bread 3
 item replace block -2532 65 -4484 container.2 with zombie:meat_can 2
 item replace block -2532 65 -4484 container.3 with zombie:bandage 1
@@ -233,6 +239,7 @@ item replace block -2461 77 -4485 container.1 with zombie:meat_can 2
 item replace block -2461 77 -4485 container.2 with zombie:bandage 1
 setblock -2467 65 -4491 minecraft:crafting_table
 setblock -2461 65 -4491 minecraft:barrel
+setblock -2460 65 -4484 minecraft:chest
 item replace block -2460 65 -4484 container.1 with minecraft:bread 3
 item replace block -2460 65 -4484 container.2 with zombie:meat_can 2
 item replace block -2460 65 -4484 container.3 with zombie:bandage 1
@@ -276,6 +283,7 @@ item replace block -2533 85 -4461 container.1 with zombie:meat_can 2
 item replace block -2533 85 -4461 container.2 with zombie:bandage 1
 setblock -2539 65 -4467 minecraft:crafting_table
 setblock -2533 65 -4467 minecraft:barrel
+setblock -2532 65 -4460 minecraft:chest
 item replace block -2532 65 -4460 container.1 with minecraft:bread 3
 item replace block -2532 65 -4460 container.2 with zombie:meat_can 2
 item replace block -2532 65 -4460 container.3 with zombie:bandage 1
@@ -314,6 +322,7 @@ item replace block -2509 81 -4461 container.1 with zombie:meat_can 2
 item replace block -2509 81 -4461 container.2 with zombie:bandage 1
 setblock -2515 65 -4467 minecraft:crafting_table
 setblock -2509 65 -4467 minecraft:barrel
+setblock -2508 65 -4460 minecraft:chest
 item replace block -2508 65 -4460 container.1 with minecraft:bread 3
 item replace block -2508 65 -4460 container.2 with zombie:meat_can 2
 item replace block -2508 65 -4460 container.3 with zombie:bandage 1
@@ -347,6 +356,7 @@ item replace block -2485 77 -4461 container.1 with zombie:meat_can 2
 item replace block -2485 77 -4461 container.2 with zombie:bandage 1
 setblock -2491 65 -4467 minecraft:crafting_table
 setblock -2485 65 -4467 minecraft:barrel
+setblock -2484 65 -4460 minecraft:chest
 item replace block -2484 65 -4460 container.1 with minecraft:bread 3
 item replace block -2484 65 -4460 container.2 with zombie:meat_can 2
 item replace block -2484 65 -4460 container.3 with zombie:bandage 1
@@ -375,6 +385,7 @@ item replace block -2461 73 -4461 container.1 with zombie:meat_can 2
 item replace block -2461 73 -4461 container.2 with zombie:bandage 1
 setblock -2467 65 -4467 minecraft:crafting_table
 setblock -2461 65 -4467 minecraft:barrel
+setblock -2460 65 -4460 minecraft:chest
 item replace block -2460 65 -4460 container.1 with minecraft:bread 3
 item replace block -2460 65 -4460 container.2 with zombie:meat_can 2
 item replace block -2460 65 -4460 container.3 with zombie:bandage 1

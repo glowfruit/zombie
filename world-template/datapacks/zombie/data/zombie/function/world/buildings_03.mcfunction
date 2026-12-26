@@ -30,6 +30,7 @@ item replace block -6009 77 -33 container.1 with zombie:hardtack 4
 item replace block -6009 77 -33 container.2 with zombie:tomato_can 2
 setblock -6015 65 -39 minecraft:crafting_table
 setblock -6009 65 -39 minecraft:barrel
+setblock -6008 65 -32 minecraft:chest
 item replace block -6008 65 -32 container.1 with zombie:meat_can 2
 item replace block -6008 65 -32 container.2 with zombie:hardtack 4
 item replace block -6008 65 -32 container.3 with zombie:tomato_can 2
@@ -58,6 +59,7 @@ item replace block -5985 73 -33 container.1 with zombie:hardtack 4
 item replace block -5985 73 -33 container.2 with zombie:tomato_can 2
 setblock -5991 65 -39 minecraft:crafting_table
 setblock -5985 65 -39 minecraft:barrel
+setblock -5984 65 -32 minecraft:chest
 item replace block -5984 65 -32 container.1 with zombie:meat_can 2
 item replace block -5984 65 -32 container.2 with zombie:hardtack 4
 item replace block -5984 65 -32 container.3 with zombie:tomato_can 2
@@ -101,6 +103,7 @@ item replace block -5961 85 -33 container.1 with zombie:hardtack 4
 item replace block -5961 85 -33 container.2 with zombie:tomato_can 2
 setblock -5967 65 -39 minecraft:crafting_table
 setblock -5961 65 -39 minecraft:barrel
+setblock -5960 65 -32 minecraft:chest
 item replace block -5960 65 -32 container.1 with zombie:meat_can 2
 item replace block -5960 65 -32 container.2 with zombie:hardtack 4
 item replace block -5960 65 -32 container.3 with zombie:tomato_can 2
@@ -134,6 +137,7 @@ item replace block -6033 77 -9 container.1 with zombie:hardtack 4
 item replace block -6033 77 -9 container.2 with zombie:tomato_can 2
 setblock -6039 65 -15 minecraft:crafting_table
 setblock -6033 65 -15 minecraft:barrel
+setblock -6032 65 -8 minecraft:chest
 item replace block -6032 65 -8 container.1 with zombie:meat_can 2
 item replace block -6032 65 -8 container.2 with zombie:hardtack 4
 item replace block -6032 65 -8 container.3 with zombie:tomato_can 2
@@ -172,6 +176,7 @@ item replace block -5961 81 -9 container.1 with zombie:hardtack 4
 item replace block -5961 81 -9 container.2 with zombie:tomato_can 2
 setblock -5967 65 -15 minecraft:crafting_table
 setblock -5961 65 -15 minecraft:barrel
+setblock -5960 65 -8 minecraft:chest
 item replace block -5960 65 -8 container.1 with zombie:meat_can 2
 item replace block -5960 65 -8 container.2 with zombie:hardtack 4
 item replace block -5960 65 -8 container.3 with zombie:tomato_can 2
@@ -200,6 +205,7 @@ item replace block -6033 73 15 container.1 with zombie:hardtack 4
 item replace block -6033 73 15 container.2 with zombie:tomato_can 2
 setblock -6039 65 9 minecraft:crafting_table
 setblock -6033 65 9 minecraft:barrel
+setblock -6032 65 16 minecraft:chest
 item replace block -6032 65 16 container.1 with zombie:meat_can 2
 item replace block -6032 65 16 container.2 with zombie:hardtack 4
 item replace block -6032 65 16 container.3 with zombie:tomato_can 2
@@ -233,6 +239,7 @@ item replace block -5961 77 15 container.1 with zombie:hardtack 4
 item replace block -5961 77 15 container.2 with zombie:tomato_can 2
 setblock -5967 65 9 minecraft:crafting_table
 setblock -5961 65 9 minecraft:barrel
+setblock -5960 65 16 minecraft:chest
 item replace block -5960 65 16 container.1 with zombie:meat_can 2
 item replace block -5960 65 16 container.2 with zombie:hardtack 4
 item replace block -5960 65 16 container.3 with zombie:tomato_can 2
@@ -276,6 +283,7 @@ item replace block -6033 85 39 container.1 with zombie:hardtack 4
 item replace block -6033 85 39 container.2 with zombie:tomato_can 2
 setblock -6039 65 33 minecraft:crafting_table
 setblock -6033 65 33 minecraft:barrel
+setblock -6032 65 40 minecraft:chest
 item replace block -6032 65 40 container.1 with zombie:meat_can 2
 item replace block -6032 65 40 container.2 with zombie:hardtack 4
 item replace block -6032 65 40 container.3 with zombie:tomato_can 2
@@ -314,6 +322,7 @@ item replace block -6009 81 39 container.1 with zombie:hardtack 4
 item replace block -6009 81 39 container.2 with zombie:tomato_can 2
 setblock -6015 65 33 minecraft:crafting_table
 setblock -6009 65 33 minecraft:barrel
+setblock -6008 65 40 minecraft:chest
 item replace block -6008 65 40 container.1 with zombie:meat_can 2
 item replace block -6008 65 40 container.2 with zombie:hardtack 4
 item replace block -6008 65 40 container.3 with zombie:tomato_can 2
@@ -347,6 +356,7 @@ item replace block -5985 77 39 container.1 with zombie:hardtack 4
 item replace block -5985 77 39 container.2 with zombie:tomato_can 2
 setblock -5991 65 33 minecraft:crafting_table
 setblock -5985 65 33 minecraft:barrel
+setblock -5984 65 40 minecraft:chest
 item replace block -5984 65 40 container.1 with zombie:meat_can 2
 item replace block -5984 65 40 container.2 with zombie:hardtack 4
 item replace block -5984 65 40 container.3 with zombie:tomato_can 2
@@ -375,6 +385,7 @@ item replace block -5961 73 39 container.1 with zombie:hardtack 4
 item replace block -5961 73 39 container.2 with zombie:tomato_can 2
 setblock -5967 65 33 minecraft:crafting_table
 setblock -5961 65 33 minecraft:barrel
+setblock -5960 65 40 minecraft:chest
 item replace block -5960 65 40 container.1 with zombie:meat_can 2
 item replace block -5960 65 40 container.2 with zombie:hardtack 4
 item replace block -5960 65 40 container.3 with zombie:tomato_can 2

@@ -40,6 +40,7 @@ item replace block 5967 85 -57 container.1 with zombie:meat_can 2
 item replace block 5967 85 -57 container.2 with zombie:bandage 1
 setblock 5961 65 -63 minecraft:crafting_table
 setblock 5967 65 -63 minecraft:barrel
+setblock 5968 65 -56 minecraft:chest
 item replace block 5968 65 -56 container.1 with zombie:hardtack 4
 item replace block 5968 65 -56 container.2 with zombie:meat_can 2
 item replace block 5968 65 -56 container.3 with zombie:bandage 1
@@ -98,6 +99,7 @@ item replace block 5991 97 -57 container.1 with zombie:meat_can 2
 item replace block 5991 97 -57 container.2 with zombie:bandage 1
 setblock 5985 65 -63 minecraft:crafting_table
 setblock 5991 65 -63 minecraft:barrel
+setblock 5992 65 -56 minecraft:chest
 item replace block 5992 65 -56 container.1 with zombie:hardtack 4
 item replace block 5992 65 -56 container.2 with zombie:meat_can 2
 item replace block 5992 65 -56 container.3 with zombie:bandage 1
@@ -151,6 +153,7 @@ item replace block 6015 93 -57 container.1 with zombie:meat_can 2
 item replace block 6015 93 -57 container.2 with zombie:bandage 1
 setblock 6009 65 -63 minecraft:crafting_table
 setblock 6015 65 -63 minecraft:barrel
+setblock 6016 65 -56 minecraft:chest
 item replace block 6016 65 -56 container.1 with zombie:hardtack 4
 item replace block 6016 65 -56 container.2 with zombie:meat_can 2
 item replace block 6016 65 -56 container.3 with zombie:bandage 1
@@ -199,6 +202,7 @@ item replace block 6039 89 -57 container.1 with zombie:meat_can 2
 item replace block 6039 89 -57 container.2 with zombie:bandage 1
 setblock 6033 65 -63 minecraft:crafting_table
 setblock 6039 65 -63 minecraft:barrel
+setblock 6040 65 -56 minecraft:chest
 item replace block 6040 65 -56 container.1 with zombie:hardtack 4
 item replace block 6040 65 -56 container.2 with zombie:meat_can 2
 item replace block 6040 65 -56 container.3 with zombie:bandage 1
@@ -242,6 +246,7 @@ item replace block 6063 85 -57 container.1 with zombie:meat_can 2
 item replace block 6063 85 -57 container.2 with zombie:bandage 1
 setblock 6057 65 -63 minecraft:crafting_table
 setblock 6063 65 -63 minecraft:barrel
+setblock 6064 65 -56 minecraft:chest
 item replace block 6064 65 -56 container.1 with zombie:hardtack 4
 item replace block 6064 65 -56 container.2 with zombie:meat_can 2
 item replace block 6064 65 -56 container.3 with zombie:bandage 1
@@ -285,6 +290,7 @@ item replace block 5943 85 -33 container.1 with zombie:meat_can 2
 item replace block 5943 85 -33 container.2 with zombie:bandage 1
 setblock 5937 65 -39 minecraft:crafting_table
 setblock 5943 65 -39 minecraft:barrel
+setblock 5944 65 -32 minecraft:chest
 item replace block 5944 65 -32 container.1 with zombie:hardtack 4
 item replace block 5944 65 -32 container.2 with zombie:meat_can 2
 item replace block 5944 65 -32 container.3 with zombie:bandage 1
@@ -343,6 +349,7 @@ item replace block 5967 97 -33 container.1 with zombie:meat_can 2
 item replace block 5967 97 -33 container.2 with zombie:bandage 1
 setblock 5961 65 -39 minecraft:crafting_table
 setblock 5967 65 -39 minecraft:barrel
+setblock 5968 65 -32 minecraft:chest
 item replace block 5968 65 -32 container.1 with zombie:hardtack 4
 item replace block 5968 65 -32 container.2 with zombie:meat_can 2
 item replace block 5968 65 -32 container.3 with zombie:bandage 1
@@ -396,6 +403,7 @@ item replace block 5991 93 -33 container.1 with zombie:meat_can 2
 item replace block 5991 93 -33 container.2 with zombie:bandage 1
 setblock 5985 65 -39 minecraft:crafting_table
 setblock 5991 65 -39 minecraft:barrel
+setblock 5992 65 -32 minecraft:chest
 item replace block 5992 65 -32 container.1 with zombie:hardtack 4
 item replace block 5992 65 -32 container.2 with zombie:meat_can 2
 item replace block 5992 65 -32 container.3 with zombie:bandage 1
@@ -444,6 +452,7 @@ item replace block 6015 89 -33 container.1 with zombie:meat_can 2
 item replace block 6015 89 -33 container.2 with zombie:bandage 1
 setblock 6009 65 -39 minecraft:crafting_table
 setblock 6015 65 -39 minecraft:barrel
+setblock 6016 65 -32 minecraft:chest
 item replace block 6016 65 -32 container.1 with zombie:hardtack 4
 item replace block 6016 65 -32 container.2 with zombie:meat_can 2
 item replace block 6016 65 -32 container.3 with zombie:bandage 1
@@ -487,6 +496,7 @@ item replace block 6039 85 -33 container.1 with zombie:meat_can 2
 item replace block 6039 85 -33 container.2 with zombie:bandage 1
 setblock 6033 65 -39 minecraft:crafting_table
 setblock 6039 65 -39 minecraft:barrel
+setblock 6040 65 -32 minecraft:chest
 item replace block 6040 65 -32 container.1 with zombie:hardtack 4
 item replace block 6040 65 -32 container.2 with zombie:meat_can 2
 item replace block 6040 65 -32 container.3 with zombie:bandage 1
@@ -545,6 +555,7 @@ item replace block 6063 97 -33 container.1 with zombie:meat_can 2
 item replace block 6063 97 -33 container.2 with zombie:bandage 1
 setblock 6057 65 -39 minecraft:crafting_table
 setblock 6063 65 -39 minecraft:barrel
+setblock 6064 65 -32 minecraft:chest
 item replace block 6064 65 -32 container.1 with zombie:hardtack 4
 item replace block 6064 65 -32 container.2 with zombie:meat_can 2
 item replace block 6064 65 -32 container.3 with zombie:bandage 1
@@ -603,6 +614,7 @@ item replace block 5943 97 -9 container.1 with zombie:meat_can 2
 item replace block 5943 97 -9 container.2 with zombie:bandage 1
 setblock 5937 65 -15 minecraft:crafting_table
 setblock 5943 65 -15 minecraft:barrel
+setblock 5944 65 -8 minecraft:chest
 item replace block 5944 65 -8 container.1 with zombie:hardtack 4
 item replace block 5944 65 -8 container.2 with zombie:meat_can 2
 item replace block 5944 65 -8 container.3 with zombie:bandage 1
@@ -656,6 +668,7 @@ item replace block 5967 93 -9 container.1 with zombie:meat_can 2
 item replace block 5967 93 -9 container.2 with zombie:bandage 1
 setblock 5961 65 -15 minecraft:crafting_table
 setblock 5967 65 -15 minecraft:barrel
+setblock 5968 65 -8 minecraft:chest
 item replace block 5968 65 -8 container.1 with zombie:hardtack 4
 item replace block 5968 65 -8 container.2 with zombie:meat_can 2
 item replace block 5968 65 -8 container.3 with zombie:bandage 1
@@ -714,6 +727,7 @@ item replace block 6039 97 -9 container.1 with zombie:meat_can 2
 item replace block 6039 97 -9 container.2 with zombie:bandage 1
 setblock 6033 65 -15 minecraft:crafting_table
 setblock 6039 65 -15 minecraft:barrel
+setblock 6040 65 -8 minecraft:chest
 item replace block 6040 65 -8 container.1 with zombie:hardtack 4
 item replace block 6040 65 -8 container.2 with zombie:meat_can 2
 item replace block 6040 65 -8 container.3 with zombie:bandage 1
@@ -767,6 +781,7 @@ item replace block 6063 93 -9 container.1 with zombie:meat_can 2
 item replace block 6063 93 -9 container.2 with zombie:bandage 1
 setblock 6057 65 -15 minecraft:crafting_table
 setblock 6063 65 -15 minecraft:barrel
+setblock 6064 65 -8 minecraft:chest
 item replace block 6064 65 -8 container.1 with zombie:hardtack 4
 item replace block 6064 65 -8 container.2 with zombie:meat_can 2
 item replace block 6064 65 -8 container.3 with zombie:bandage 1
@@ -820,6 +835,7 @@ item replace block 5943 93 15 container.1 with zombie:meat_can 2
 item replace block 5943 93 15 container.2 with zombie:bandage 1
 setblock 5937 65 9 minecraft:crafting_table
 setblock 5943 65 9 minecraft:barrel
+setblock 5944 65 16 minecraft:chest
 item replace block 5944 65 16 container.1 with zombie:hardtack 4
 item replace block 5944 65 16 container.2 with zombie:meat_can 2
 item replace block 5944 65 16 container.3 with zombie:bandage 1
@@ -868,6 +884,7 @@ item replace block 5967 89 15 container.1 with zombie:meat_can 2
 item replace block 5967 89 15 container.2 with zombie:bandage 1
 setblock 5961 65 9 minecraft:crafting_table
 setblock 5967 65 9 minecraft:barrel
+setblock 5968 65 16 minecraft:chest
 item replace block 5968 65 16 container.1 with zombie:hardtack 4
 item replace block 5968 65 16 container.2 with zombie:meat_can 2
 item replace block 5968 65 16 container.3 with zombie:bandage 1
@@ -921,6 +938,7 @@ item replace block 6039 93 15 container.1 with zombie:meat_can 2
 item replace block 6039 93 15 container.2 with zombie:bandage 1
 setblock 6033 65 9 minecraft:crafting_table
 setblock 6039 65 9 minecraft:barrel
+setblock 6040 65 16 minecraft:chest
 item replace block 6040 65 16 container.1 with zombie:hardtack 4
 item replace block 6040 65 16 container.2 with zombie:meat_can 2
 item replace block 6040 65 16 container.3 with zombie:bandage 1
@@ -969,6 +987,7 @@ item replace block 6063 89 15 container.1 with zombie:meat_can 2
 item replace block 6063 89 15 container.2 with zombie:bandage 1
 setblock 6057 65 9 minecraft:crafting_table
 setblock 6063 65 9 minecraft:barrel
+setblock 6064 65 16 minecraft:chest
 item replace block 6064 65 16 container.1 with zombie:hardtack 4
 item replace block 6064 65 16 container.2 with zombie:meat_can 2
 item replace block 6064 65 16 container.3 with zombie:bandage 1
@@ -1017,6 +1036,7 @@ item replace block 5943 89 39 container.1 with zombie:meat_can 2
 item replace block 5943 89 39 container.2 with zombie:bandage 1
 setblock 5937 65 33 minecraft:crafting_table
 setblock 5943 65 33 minecraft:barrel
+setblock 5944 65 40 minecraft:chest
 item replace block 5944 65 40 container.1 with zombie:hardtack 4
 item replace block 5944 65 40 container.2 with zombie:meat_can 2
 item replace block 5944 65 40 container.3 with zombie:bandage 1
@@ -1060,6 +1080,7 @@ item replace block 5967 85 39 container.1 with zombie:meat_can 2
 item replace block 5967 85 39 container.2 with zombie:bandage 1
 setblock 5961 65 33 minecraft:crafting_table
 setblock 5967 65 33 minecraft:barrel
+setblock 5968 65 40 minecraft:chest
 item replace block 5968 65 40 container.1 with zombie:hardtack 4
 item replace block 5968 65 40 container.2 with zombie:meat_can 2
 item replace block 5968 65 40 container.3 with zombie:bandage 1
@@ -1118,6 +1139,7 @@ item replace block 5991 97 39 container.1 with zombie:meat_can 2
 item replace block 5991 97 39 container.2 with zombie:bandage 1
 setblock 5985 65 33 minecraft:crafting_table
 setblock 5991 65 33 minecraft:barrel
+setblock 5992 65 40 minecraft:chest
 item replace block 5992 65 40 container.1 with zombie:hardtack 4
 item replace block 5992 65 40 container.2 with zombie:meat_can 2
 item replace block 5992 65 40 container.3 with zombie:bandage 1
@@ -1171,6 +1193,7 @@ item replace block 6015 93 39 container.1 with zombie:meat_can 2
 item replace block 6015 93 39 container.2 with zombie:bandage 1
 setblock 6009 65 33 minecraft:crafting_table
 setblock 6015 65 33 minecraft:barrel
+setblock 6016 65 40 minecraft:chest
 item replace block 6016 65 40 container.1 with zombie:hardtack 4
 item replace block 6016 65 40 container.2 with zombie:meat_can 2
 item replace block 6016 65 40 container.3 with zombie:bandage 1
@@ -1219,6 +1242,7 @@ item replace block 6039 89 39 container.1 with zombie:meat_can 2
 item replace block 6039 89 39 container.2 with zombie:bandage 1
 setblock 6033 65 33 minecraft:crafting_table
 setblock 6039 65 33 minecraft:barrel
+setblock 6040 65 40 minecraft:chest
 item replace block 6040 65 40 container.1 with zombie:hardtack 4
 item replace block 6040 65 40 container.2 with zombie:meat_can 2
 item replace block 6040 65 40 container.3 with zombie:bandage 1
@@ -1262,6 +1286,7 @@ item replace block 6063 85 39 container.1 with zombie:meat_can 2
 item replace block 6063 85 39 container.2 with zombie:bandage 1
 setblock 6057 65 33 minecraft:crafting_table
 setblock 6063 65 33 minecraft:barrel
+setblock 6064 65 40 minecraft:chest
 item replace block 6064 65 40 container.1 with zombie:hardtack 4
 item replace block 6064 65 40 container.2 with zombie:meat_can 2
 item replace block 6064 65 40 container.3 with zombie:bandage 1
@@ -1305,6 +1330,7 @@ item replace block 5943 85 63 container.1 with zombie:meat_can 2
 item replace block 5943 85 63 container.2 with zombie:bandage 1
 setblock 5937 65 57 minecraft:crafting_table
 setblock 5943 65 57 minecraft:barrel
+setblock 5944 65 64 minecraft:chest
 item replace block 5944 65 64 container.1 with zombie:hardtack 4
 item replace block 5944 65 64 container.2 with zombie:meat_can 2
 item replace block 5944 65 64 container.3 with zombie:bandage 1
@@ -1363,6 +1389,7 @@ item replace block 5967 97 63 container.1 with zombie:meat_can 2
 item replace block 5967 97 63 container.2 with zombie:bandage 1
 setblock 5961 65 57 minecraft:crafting_table
 setblock 5967 65 57 minecraft:barrel
+setblock 5968 65 64 minecraft:chest
 item replace block 5968 65 64 container.1 with zombie:hardtack 4
 item replace block 5968 65 64 container.2 with zombie:meat_can 2
 item replace block 5968 65 64 container.3 with zombie:bandage 1
@@ -1416,6 +1443,7 @@ item replace block 5991 93 63 container.1 with zombie:meat_can 2
 item replace block 5991 93 63 container.2 with zombie:bandage 1
 setblock 5985 65 57 minecraft:crafting_table
 setblock 5991 65 57 minecraft:barrel
+setblock 5992 65 64 minecraft:chest
 item replace block 5992 65 64 container.1 with zombie:hardtack 4
 item replace block 5992 65 64 container.2 with zombie:meat_can 2
 item replace block 5992 65 64 container.3 with zombie:bandage 1
@@ -1464,6 +1492,7 @@ item replace block 6015 89 63 container.1 with zombie:meat_can 2
 item replace block 6015 89 63 container.2 with zombie:bandage 1
 setblock 6009 65 57 minecraft:crafting_table
 setblock 6015 65 57 minecraft:barrel
+setblock 6016 65 64 minecraft:chest
 item replace block 6016 65 64 container.1 with zombie:hardtack 4
 item replace block 6016 65 64 container.2 with zombie:meat_can 2
 item replace block 6016 65 64 container.3 with zombie:bandage 1
@@ -1507,6 +1536,7 @@ item replace block 6039 85 63 container.1 with zombie:meat_can 2
 item replace block 6039 85 63 container.2 with zombie:bandage 1
 setblock 6033 65 57 minecraft:crafting_table
 setblock 6039 65 57 minecraft:barrel
+setblock 6040 65 64 minecraft:chest
 item replace block 6040 65 64 container.1 with zombie:hardtack 4
 item replace block 6040 65 64 container.2 with zombie:meat_can 2
 item replace block 6040 65 64 container.3 with zombie:bandage 1
@@ -1565,6 +1595,7 @@ item replace block 6063 97 63 container.1 with zombie:meat_can 2
 item replace block 6063 97 63 container.2 with zombie:bandage 1
 setblock 6057 65 57 minecraft:crafting_table
 setblock 6063 65 57 minecraft:barrel
+setblock 6064 65 64 minecraft:chest
 item replace block 6064 65 64 container.1 with zombie:hardtack 4
 item replace block 6064 65 64 container.2 with zombie:meat_can 2
 item replace block 6064 65 64 container.3 with zombie:bandage 1

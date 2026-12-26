@@ -40,6 +40,7 @@ item replace block 5491 85 3467 container.1 with minecraft:cooked_salmon 2
 item replace block 5491 85 3467 container.2 with zombie:tomato_can 1
 setblock 5485 65 3461 minecraft:crafting_table
 setblock 5491 65 3461 minecraft:barrel
+setblock 5492 65 3468 minecraft:chest
 item replace block 5492 65 3468 container.1 with minecraft:cooked_cod 3
 item replace block 5492 65 3468 container.2 with minecraft:cooked_salmon 2
 item replace block 5492 65 3468 container.3 with zombie:tomato_can 1
@@ -78,6 +79,7 @@ item replace block 5515 81 3467 container.1 with minecraft:cooked_salmon 2
 item replace block 5515 81 3467 container.2 with zombie:tomato_can 1
 setblock 5509 65 3461 minecraft:crafting_table
 setblock 5515 65 3461 minecraft:barrel
+setblock 5516 65 3468 minecraft:chest
 item replace block 5516 65 3468 container.1 with minecraft:cooked_cod 3
 item replace block 5516 65 3468 container.2 with minecraft:cooked_salmon 2
 item replace block 5516 65 3468 container.3 with zombie:tomato_can 1
@@ -111,6 +113,7 @@ item replace block 5539 77 3467 container.1 with minecraft:cooked_salmon 2
 item replace block 5539 77 3467 container.2 with zombie:tomato_can 1
 setblock 5533 65 3461 minecraft:crafting_table
 setblock 5539 65 3461 minecraft:barrel
+setblock 5540 65 3468 minecraft:chest
 item replace block 5540 65 3468 container.1 with minecraft:cooked_cod 3
 item replace block 5540 65 3468 container.2 with minecraft:cooked_salmon 2
 item replace block 5540 65 3468 container.3 with zombie:tomato_can 1
@@ -154,6 +157,7 @@ item replace block 5467 85 3491 container.1 with minecraft:cooked_salmon 2
 item replace block 5467 85 3491 container.2 with zombie:tomato_can 1
 setblock 5461 65 3485 minecraft:crafting_table
 setblock 5467 65 3485 minecraft:barrel
+setblock 5468 65 3492 minecraft:chest
 item replace block 5468 65 3492 container.1 with minecraft:cooked_cod 3
 item replace block 5468 65 3492 container.2 with minecraft:cooked_salmon 2
 item replace block 5468 65 3492 container.3 with zombie:tomato_can 1
@@ -202,6 +206,7 @@ item replace block 5539 89 3491 container.1 with minecraft:cooked_salmon 2
 item replace block 5539 89 3491 container.2 with zombie:tomato_can 1
 setblock 5533 65 3485 minecraft:crafting_table
 setblock 5539 65 3485 minecraft:barrel
+setblock 5540 65 3492 minecraft:chest
 item replace block 5540 65 3492 container.1 with minecraft:cooked_cod 3
 item replace block 5540 65 3492 container.2 with minecraft:cooked_salmon 2
 item replace block 5540 65 3492 container.3 with zombie:tomato_can 1
@@ -240,6 +245,7 @@ item replace block 5467 81 3515 container.1 with minecraft:cooked_salmon 2
 item replace block 5467 81 3515 container.2 with zombie:tomato_can 1
 setblock 5461 65 3509 minecraft:crafting_table
 setblock 5467 65 3509 minecraft:barrel
+setblock 5468 65 3516 minecraft:chest
 item replace block 5468 65 3516 container.1 with minecraft:cooked_cod 3
 item replace block 5468 65 3516 container.2 with minecraft:cooked_salmon 2
 item replace block 5468 65 3516 container.3 with zombie:tomato_can 1
@@ -283,6 +289,7 @@ item replace block 5539 85 3515 container.1 with minecraft:cooked_salmon 2
 item replace block 5539 85 3515 container.2 with zombie:tomato_can 1
 setblock 5533 65 3509 minecraft:crafting_table
 setblock 5539 65 3509 minecraft:barrel
+setblock 5540 65 3516 minecraft:chest
 item replace block 5540 65 3516 container.1 with minecraft:cooked_cod 3
 item replace block 5540 65 3516 container.2 with minecraft:cooked_salmon 2
 item replace block 5540 65 3516 container.3 with zombie:tomato_can 1
@@ -316,6 +323,7 @@ item replace block 5467 77 3539 container.1 with minecraft:cooked_salmon 2
 item replace block 5467 77 3539 container.2 with zombie:tomato_can 1
 setblock 5461 65 3533 minecraft:crafting_table
 setblock 5467 65 3533 minecraft:barrel
+setblock 5468 65 3540 minecraft:chest
 item replace block 5468 65 3540 container.1 with minecraft:cooked_cod 3
 item replace block 5468 65 3540 container.2 with minecraft:cooked_salmon 2
 item replace block 5468 65 3540 container.3 with zombie:tomato_can 1
@@ -364,6 +372,7 @@ item replace block 5491 89 3539 container.1 with minecraft:cooked_salmon 2
 item replace block 5491 89 3539 container.2 with zombie:tomato_can 1
 setblock 5485 65 3533 minecraft:crafting_table
 setblock 5491 65 3533 minecraft:barrel
+setblock 5492 65 3540 minecraft:chest
 item replace block 5492 65 3540 container.1 with minecraft:cooked_cod 3
 item replace block 5492 65 3540 container.2 with minecraft:cooked_salmon 2
 item replace block 5492 65 3540 container.3 with zombie:tomato_can 1
@@ -407,6 +416,7 @@ item replace block 5515 85 3539 container.1 with minecraft:cooked_salmon 2
 item replace block 5515 85 3539 container.2 with zombie:tomato_can 1
 setblock 5509 65 3533 minecraft:crafting_table
 setblock 5515 65 3533 minecraft:barrel
+setblock 5516 65 3540 minecraft:chest
 item replace block 5516 65 3540 container.1 with minecraft:cooked_cod 3
 item replace block 5516 65 3540 container.2 with minecraft:cooked_salmon 2
 item replace block 5516 65 3540 container.3 with zombie:tomato_can 1
@@ -445,6 +455,7 @@ item replace block 5539 81 3539 container.1 with minecraft:cooked_salmon 2
 item replace block 5539 81 3539 container.2 with zombie:tomato_can 1
 setblock 5533 65 3533 minecraft:crafting_table
 setblock 5539 65 3533 minecraft:barrel
+setblock 5540 65 3540 minecraft:chest
 item replace block 5540 65 3540 container.1 with minecraft:cooked_cod 3
 item replace block 5540 65 3540 container.2 with minecraft:cooked_salmon 2
 item replace block 5540 65 3540 container.3 with zombie:tomato_can 1

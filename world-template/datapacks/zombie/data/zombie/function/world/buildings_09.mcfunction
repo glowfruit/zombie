@@ -50,6 +50,7 @@ item replace block -4533 93 -2557 container.1 with zombie:iron_shard 5
 item replace block -4533 93 -2557 container.2 with zombie:ammo 12
 setblock -4539 65 -2563 minecraft:crafting_table
 setblock -4533 65 -2563 minecraft:barrel
+setblock -4532 65 -2556 minecraft:chest
 item replace block -4532 65 -2556 container.1 with zombie:mutant_flesh 1
 item replace block -4532 65 -2556 container.2 with zombie:iron_shard 5
 item replace block -4532 65 -2556 container.3 with zombie:ammo 12
@@ -98,6 +99,7 @@ item replace block -4509 89 -2557 container.1 with zombie:iron_shard 5
 item replace block -4509 89 -2557 container.2 with zombie:ammo 12
 setblock -4515 65 -2563 minecraft:crafting_table
 setblock -4509 65 -2563 minecraft:barrel
+setblock -4508 65 -2556 minecraft:chest
 item replace block -4508 65 -2556 container.1 with zombie:mutant_flesh 1
 item replace block -4508 65 -2556 container.2 with zombie:iron_shard 5
 item replace block -4508 65 -2556 container.3 with zombie:ammo 12
@@ -141,6 +143,7 @@ item replace block -4485 85 -2557 container.1 with zombie:iron_shard 5
 item replace block -4485 85 -2557 container.2 with zombie:ammo 12
 setblock -4491 65 -2563 minecraft:crafting_table
 setblock -4485 65 -2563 minecraft:barrel
+setblock -4484 65 -2556 minecraft:chest
 item replace block -4484 65 -2556 container.1 with zombie:mutant_flesh 1
 item replace block -4484 65 -2556 container.2 with zombie:iron_shard 5
 item replace block -4484 65 -2556 container.3 with zombie:ammo 12
@@ -179,6 +182,7 @@ item replace block -4461 81 -2557 container.1 with zombie:iron_shard 5
 item replace block -4461 81 -2557 container.2 with zombie:ammo 12
 setblock -4467 65 -2563 minecraft:crafting_table
 setblock -4461 65 -2563 minecraft:barrel
+setblock -4460 65 -2556 minecraft:chest
 item replace block -4460 65 -2556 container.1 with zombie:mutant_flesh 1
 item replace block -4460 65 -2556 container.2 with zombie:iron_shard 5
 item replace block -4460 65 -2556 container.3 with zombie:ammo 12
@@ -232,6 +236,7 @@ item replace block -4437 93 -2557 container.1 with zombie:iron_shard 5
 item replace block -4437 93 -2557 container.2 with zombie:ammo 12
 setblock -4443 65 -2563 minecraft:crafting_table
 setblock -4437 65 -2563 minecraft:barrel
+setblock -4436 65 -2556 minecraft:chest
 item replace block -4436 65 -2556 container.1 with zombie:mutant_flesh 1
 item replace block -4436 65 -2556 container.2 with zombie:iron_shard 5
 item replace block -4436 65 -2556 container.3 with zombie:ammo 12
@@ -285,6 +290,7 @@ item replace block -4557 93 -2533 container.1 with zombie:iron_shard 5
 item replace block -4557 93 -2533 container.2 with zombie:ammo 12
 setblock -4563 65 -2539 minecraft:crafting_table
 setblock -4557 65 -2539 minecraft:barrel
+setblock -4556 65 -2532 minecraft:chest
 item replace block -4556 65 -2532 container.1 with zombie:mutant_flesh 1
 item replace block -4556 65 -2532 container.2 with zombie:iron_shard 5
 item replace block -4556 65 -2532 container.3 with zombie:ammo 12
@@ -333,6 +339,7 @@ item replace block -4533 89 -2533 container.1 with zombie:iron_shard 5
 item replace block -4533 89 -2533 container.2 with zombie:ammo 12
 setblock -4539 65 -2539 minecraft:crafting_table
 setblock -4533 65 -2539 minecraft:barrel
+setblock -4532 65 -2532 minecraft:chest
 item replace block -4532 65 -2532 container.1 with zombie:mutant_flesh 1
 item replace block -4532 65 -2532 container.2 with zombie:iron_shard 5
 item replace block -4532 65 -2532 container.3 with zombie:ammo 12
@@ -376,6 +383,7 @@ item replace block -4509 85 -2533 container.1 with zombie:iron_shard 5
 item replace block -4509 85 -2533 container.2 with zombie:ammo 12
 setblock -4515 65 -2539 minecraft:crafting_table
 setblock -4509 65 -2539 minecraft:barrel
+setblock -4508 65 -2532 minecraft:chest
 item replace block -4508 65 -2532 container.1 with zombie:mutant_flesh 1
 item replace block -4508 65 -2532 container.2 with zombie:iron_shard 5
 item replace block -4508 65 -2532 container.3 with zombie:ammo 12
@@ -414,6 +422,7 @@ item replace block -4485 81 -2533 container.1 with zombie:iron_shard 5
 item replace block -4485 81 -2533 container.2 with zombie:ammo 12
 setblock -4491 65 -2539 minecraft:crafting_table
 setblock -4485 65 -2539 minecraft:barrel
+setblock -4484 65 -2532 minecraft:chest
 item replace block -4484 65 -2532 container.1 with zombie:mutant_flesh 1
 item replace block -4484 65 -2532 container.2 with zombie:iron_shard 5
 item replace block -4484 65 -2532 container.3 with zombie:ammo 12
@@ -467,6 +476,7 @@ item replace block -4461 93 -2533 container.1 with zombie:iron_shard 5
 item replace block -4461 93 -2533 container.2 with zombie:ammo 12
 setblock -4467 65 -2539 minecraft:crafting_table
 setblock -4461 65 -2539 minecraft:barrel
+setblock -4460 65 -2532 minecraft:chest
 item replace block -4460 65 -2532 container.1 with zombie:mutant_flesh 1
 item replace block -4460 65 -2532 container.2 with zombie:iron_shard 5
 item replace block -4460 65 -2532 container.3 with zombie:ammo 12
@@ -515,6 +525,7 @@ item replace block -4437 89 -2533 container.1 with zombie:iron_shard 5
 item replace block -4437 89 -2533 container.2 with zombie:ammo 12
 setblock -4443 65 -2539 minecraft:crafting_table
 setblock -4437 65 -2539 minecraft:barrel
+setblock -4436 65 -2532 minecraft:chest
 item replace block -4436 65 -2532 container.1 with zombie:mutant_flesh 1
 item replace block -4436 65 -2532 container.2 with zombie:iron_shard 5
 item replace block -4436 65 -2532 container.3 with zombie:ammo 12
@@ -563,6 +574,7 @@ item replace block -4557 89 -2509 container.1 with zombie:iron_shard 5
 item replace block -4557 89 -2509 container.2 with zombie:ammo 12
 setblock -4563 65 -2515 minecraft:crafting_table
 setblock -4557 65 -2515 minecraft:barrel
+setblock -4556 65 -2508 minecraft:chest
 item replace block -4556 65 -2508 container.1 with zombie:mutant_flesh 1
 item replace block -4556 65 -2508 container.2 with zombie:iron_shard 5
 item replace block -4556 65 -2508 container.3 with zombie:ammo 12
@@ -606,6 +618,7 @@ item replace block -4533 85 -2509 container.1 with zombie:iron_shard 5
 item replace block -4533 85 -2509 container.2 with zombie:ammo 12
 setblock -4539 65 -2515 minecraft:crafting_table
 setblock -4533 65 -2515 minecraft:barrel
+setblock -4532 65 -2508 minecraft:chest
 item replace block -4532 65 -2508 container.1 with zombie:mutant_flesh 1
 item replace block -4532 65 -2508 container.2 with zombie:iron_shard 5
 item replace block -4532 65 -2508 container.3 with zombie:ammo 12
@@ -654,6 +667,7 @@ item replace block -4461 89 -2509 container.1 with zombie:iron_shard 5
 item replace block -4461 89 -2509 container.2 with zombie:ammo 12
 setblock -4467 65 -2515 minecraft:crafting_table
 setblock -4461 65 -2515 minecraft:barrel
+setblock -4460 65 -2508 minecraft:chest
 item replace block -4460 65 -2508 container.1 with zombie:mutant_flesh 1
 item replace block -4460 65 -2508 container.2 with zombie:iron_shard 5
 item replace block -4460 65 -2508 container.3 with zombie:ammo 12
@@ -697,6 +711,7 @@ item replace block -4437 85 -2509 container.1 with zombie:iron_shard 5
 item replace block -4437 85 -2509 container.2 with zombie:ammo 12
 setblock -4443 65 -2515 minecraft:crafting_table
 setblock -4437 65 -2515 minecraft:barrel
+setblock -4436 65 -2508 minecraft:chest
 item replace block -4436 65 -2508 container.1 with zombie:mutant_flesh 1
 item replace block -4436 65 -2508 container.2 with zombie:iron_shard 5
 item replace block -4436 65 -2508 container.3 with zombie:ammo 12
@@ -740,6 +755,7 @@ item replace block -4557 85 -2485 container.1 with zombie:iron_shard 5
 item replace block -4557 85 -2485 container.2 with zombie:ammo 12
 setblock -4563 65 -2491 minecraft:crafting_table
 setblock -4557 65 -2491 minecraft:barrel
+setblock -4556 65 -2484 minecraft:chest
 item replace block -4556 65 -2484 container.1 with zombie:mutant_flesh 1
 item replace block -4556 65 -2484 container.2 with zombie:iron_shard 5
 item replace block -4556 65 -2484 container.3 with zombie:ammo 12
@@ -778,6 +794,7 @@ item replace block -4533 81 -2485 container.1 with zombie:iron_shard 5
 item replace block -4533 81 -2485 container.2 with zombie:ammo 12
 setblock -4539 65 -2491 minecraft:crafting_table
 setblock -4533 65 -2491 minecraft:barrel
+setblock -4532 65 -2484 minecraft:chest
 item replace block -4532 65 -2484 container.1 with zombie:mutant_flesh 1
 item replace block -4532 65 -2484 container.2 with zombie:iron_shard 5
 item replace block -4532 65 -2484 container.3 with zombie:ammo 12
@@ -821,6 +838,7 @@ item replace block -4461 85 -2485 container.1 with zombie:iron_shard 5
 item replace block -4461 85 -2485 container.2 with zombie:ammo 12
 setblock -4467 65 -2491 minecraft:crafting_table
 setblock -4461 65 -2491 minecraft:barrel
+setblock -4460 65 -2484 minecraft:chest
 item replace block -4460 65 -2484 container.1 with zombie:mutant_flesh 1
 item replace block -4460 65 -2484 container.2 with zombie:iron_shard 5
 item replace block -4460 65 -2484 container.3 with zombie:ammo 12
@@ -859,6 +877,7 @@ item replace block -4437 81 -2485 container.1 with zombie:iron_shard 5
 item replace block -4437 81 -2485 container.2 with zombie:ammo 12
 setblock -4443 65 -2491 minecraft:crafting_table
 setblock -4437 65 -2491 minecraft:barrel
+setblock -4436 65 -2484 minecraft:chest
 item replace block -4436 65 -2484 container.1 with zombie:mutant_flesh 1
 item replace block -4436 65 -2484 container.2 with zombie:iron_shard 5
 item replace block -4436 65 -2484 container.3 with zombie:ammo 12
@@ -897,6 +916,7 @@ item replace block -4557 81 -2461 container.1 with zombie:iron_shard 5
 item replace block -4557 81 -2461 container.2 with zombie:ammo 12
 setblock -4563 65 -2467 minecraft:crafting_table
 setblock -4557 65 -2467 minecraft:barrel
+setblock -4556 65 -2460 minecraft:chest
 item replace block -4556 65 -2460 container.1 with zombie:mutant_flesh 1
 item replace block -4556 65 -2460 container.2 with zombie:iron_shard 5
 item replace block -4556 65 -2460 container.3 with zombie:ammo 12
@@ -950,6 +970,7 @@ item replace block -4533 93 -2461 container.1 with zombie:iron_shard 5
 item replace block -4533 93 -2461 container.2 with zombie:ammo 12
 setblock -4539 65 -2467 minecraft:crafting_table
 setblock -4533 65 -2467 minecraft:barrel
+setblock -4532 65 -2460 minecraft:chest
 item replace block -4532 65 -2460 container.1 with zombie:mutant_flesh 1
 item replace block -4532 65 -2460 container.2 with zombie:iron_shard 5
 item replace block -4532 65 -2460 container.3 with zombie:ammo 12
@@ -998,6 +1019,7 @@ item replace block -4509 89 -2461 container.1 with zombie:iron_shard 5
 item replace block -4509 89 -2461 container.2 with zombie:ammo 12
 setblock -4515 65 -2467 minecraft:crafting_table
 setblock -4509 65 -2467 minecraft:barrel
+setblock -4508 65 -2460 minecraft:chest
 item replace block -4508 65 -2460 container.1 with zombie:mutant_flesh 1
 item replace block -4508 65 -2460 container.2 with zombie:iron_shard 5
 item replace block -4508 65 -2460 container.3 with zombie:ammo 12
@@ -1041,6 +1063,7 @@ item replace block -4485 85 -2461 container.1 with zombie:iron_shard 5
 item replace block -4485 85 -2461 container.2 with zombie:ammo 12
 setblock -4491 65 -2467 minecraft:crafting_table
 setblock -4485 65 -2467 minecraft:barrel
+setblock -4484 65 -2460 minecraft:chest
 item replace block -4484 65 -2460 container.1 with zombie:mutant_flesh 1
 item replace block -4484 65 -2460 container.2 with zombie:iron_shard 5
 item replace block -4484 65 -2460 container.3 with zombie:ammo 12
@@ -1079,6 +1102,7 @@ item replace block -4461 81 -2461 container.1 with zombie:iron_shard 5
 item replace block -4461 81 -2461 container.2 with zombie:ammo 12
 setblock -4467 65 -2467 minecraft:crafting_table
 setblock -4461 65 -2467 minecraft:barrel
+setblock -4460 65 -2460 minecraft:chest
 item replace block -4460 65 -2460 container.1 with zombie:mutant_flesh 1
 item replace block -4460 65 -2460 container.2 with zombie:iron_shard 5
 item replace block -4460 65 -2460 container.3 with zombie:ammo 12
@@ -1132,6 +1156,7 @@ item replace block -4437 93 -2461 container.1 with zombie:iron_shard 5
 item replace block -4437 93 -2461 container.2 with zombie:ammo 12
 setblock -4443 65 -2467 minecraft:crafting_table
 setblock -4437 65 -2467 minecraft:barrel
+setblock -4436 65 -2460 minecraft:chest
 item replace block -4436 65 -2460 container.1 with zombie:mutant_flesh 1
 item replace block -4436 65 -2460 container.2 with zombie:iron_shard 5
 item replace block -4436 65 -2460 container.3 with zombie:ammo 12
@@ -1185,6 +1210,7 @@ item replace block -4557 93 -2437 container.1 with zombie:iron_shard 5
 item replace block -4557 93 -2437 container.2 with zombie:ammo 12
 setblock -4563 65 -2443 minecraft:crafting_table
 setblock -4557 65 -2443 minecraft:barrel
+setblock -4556 65 -2436 minecraft:chest
 item replace block -4556 65 -2436 container.1 with zombie:mutant_flesh 1
 item replace block -4556 65 -2436 container.2 with zombie:iron_shard 5
 item replace block -4556 65 -2436 container.3 with zombie:ammo 12
@@ -1233,6 +1259,7 @@ item replace block -4533 89 -2437 container.1 with zombie:iron_shard 5
 item replace block -4533 89 -2437 container.2 with zombie:ammo 12
 setblock -4539 65 -2443 minecraft:crafting_table
 setblock -4533 65 -2443 minecraft:barrel
+setblock -4532 65 -2436 minecraft:chest
 item replace block -4532 65 -2436 container.1 with zombie:mutant_flesh 1
 item replace block -4532 65 -2436 container.2 with zombie:iron_shard 5
 item replace block -4532 65 -2436 container.3 with zombie:ammo 12
@@ -1276,6 +1303,7 @@ item replace block -4509 85 -2437 container.1 with zombie:iron_shard 5
 item replace block -4509 85 -2437 container.2 with zombie:ammo 12
 setblock -4515 65 -2443 minecraft:crafting_table
 setblock -4509 65 -2443 minecraft:barrel
+setblock -4508 65 -2436 minecraft:chest
 item replace block -4508 65 -2436 container.1 with zombie:mutant_flesh 1
 item replace block -4508 65 -2436 container.2 with zombie:iron_shard 5
 item replace block -4508 65 -2436 container.3 with zombie:ammo 12
@@ -1314,6 +1342,7 @@ item replace block -4485 81 -2437 container.1 with zombie:iron_shard 5
 item replace block -4485 81 -2437 container.2 with zombie:ammo 12
 setblock -4491 65 -2443 minecraft:crafting_table
 setblock -4485 65 -2443 minecraft:barrel
+setblock -4484 65 -2436 minecraft:chest
 item replace block -4484 65 -2436 container.1 with zombie:mutant_flesh 1
 item replace block -4484 65 -2436 container.2 with zombie:iron_shard 5
 item replace block -4484 65 -2436 container.3 with zombie:ammo 12
@@ -1367,6 +1396,7 @@ item replace block -4461 93 -2437 container.1 with zombie:iron_shard 5
 item replace block -4461 93 -2437 container.2 with zombie:ammo 12
 setblock -4467 65 -2443 minecraft:crafting_table
 setblock -4461 65 -2443 minecraft:barrel
+setblock -4460 65 -2436 minecraft:chest
 item replace block -4460 65 -2436 container.1 with zombie:mutant_flesh 1
 item replace block -4460 65 -2436 container.2 with zombie:iron_shard 5
 item replace block -4460 65 -2436 container.3 with zombie:ammo 12
@@ -1415,6 +1445,7 @@ item replace block -4437 89 -2437 container.1 with zombie:iron_shard 5
 item replace block -4437 89 -2437 container.2 with zombie:ammo 12
 setblock -4443 65 -2443 minecraft:crafting_table
 setblock -4437 65 -2443 minecraft:barrel
+setblock -4436 65 -2436 minecraft:chest
 item replace block -4436 65 -2436 container.1 with zombie:mutant_flesh 1
 item replace block -4436 65 -2436 container.2 with zombie:iron_shard 5
 item replace block -4436 65 -2436 container.3 with zombie:ammo 12

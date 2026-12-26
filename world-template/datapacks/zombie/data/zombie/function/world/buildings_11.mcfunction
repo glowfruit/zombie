@@ -40,6 +40,7 @@ item replace block 4467 85 -5057 container.1 with zombie:blank_syringe 2
 item replace block 4467 85 -5057 container.2 with minecraft:paper 4
 setblock 4461 65 -5063 minecraft:crafting_table
 setblock 4467 65 -5063 minecraft:barrel
+setblock 4468 65 -5056 minecraft:chest
 item replace block 4468 65 -5056 container.1 with zombie:city_map 1
 item replace block 4468 65 -5056 container.2 with zombie:blank_syringe 2
 item replace block 4468 65 -5056 container.3 with minecraft:paper 4
@@ -98,6 +99,7 @@ item replace block 4491 97 -5057 container.1 with zombie:blank_syringe 2
 item replace block 4491 97 -5057 container.2 with minecraft:paper 4
 setblock 4485 65 -5063 minecraft:crafting_table
 setblock 4491 65 -5063 minecraft:barrel
+setblock 4492 65 -5056 minecraft:chest
 item replace block 4492 65 -5056 container.1 with zombie:city_map 1
 item replace block 4492 65 -5056 container.2 with zombie:blank_syringe 2
 item replace block 4492 65 -5056 container.3 with minecraft:paper 4
@@ -151,6 +153,7 @@ item replace block 4515 93 -5057 container.1 with zombie:blank_syringe 2
 item replace block 4515 93 -5057 container.2 with minecraft:paper 4
 setblock 4509 65 -5063 minecraft:crafting_table
 setblock 4515 65 -5063 minecraft:barrel
+setblock 4516 65 -5056 minecraft:chest
 item replace block 4516 65 -5056 container.1 with zombie:city_map 1
 item replace block 4516 65 -5056 container.2 with zombie:blank_syringe 2
 item replace block 4516 65 -5056 container.3 with minecraft:paper 4
@@ -199,6 +202,7 @@ item replace block 4539 89 -5057 container.1 with zombie:blank_syringe 2
 item replace block 4539 89 -5057 container.2 with minecraft:paper 4
 setblock 4533 65 -5063 minecraft:crafting_table
 setblock 4539 65 -5063 minecraft:barrel
+setblock 4540 65 -5056 minecraft:chest
 item replace block 4540 65 -5056 container.1 with zombie:city_map 1
 item replace block 4540 65 -5056 container.2 with zombie:blank_syringe 2
 item replace block 4540 65 -5056 container.3 with minecraft:paper 4
@@ -242,6 +246,7 @@ item replace block 4563 85 -5057 container.1 with zombie:blank_syringe 2
 item replace block 4563 85 -5057 container.2 with minecraft:paper 4
 setblock 4557 65 -5063 minecraft:crafting_table
 setblock 4563 65 -5063 minecraft:barrel
+setblock 4564 65 -5056 minecraft:chest
 item replace block 4564 65 -5056 container.1 with zombie:city_map 1
 item replace block 4564 65 -5056 container.2 with zombie:blank_syringe 2
 item replace block 4564 65 -5056 container.3 with minecraft:paper 4
@@ -285,6 +290,7 @@ item replace block 4443 85 -5033 container.1 with zombie:blank_syringe 2
 item replace block 4443 85 -5033 container.2 with minecraft:paper 4
 setblock 4437 65 -5039 minecraft:crafting_table
 setblock 4443 65 -5039 minecraft:barrel
+setblock 4444 65 -5032 minecraft:chest
 item replace block 4444 65 -5032 container.1 with zombie:city_map 1
 item replace block 4444 65 -5032 container.2 with zombie:blank_syringe 2
 item replace block 4444 65 -5032 container.3 with minecraft:paper 4
@@ -343,6 +349,7 @@ item replace block 4467 97 -5033 container.1 with zombie:blank_syringe 2
 item replace block 4467 97 -5033 container.2 with minecraft:paper 4
 setblock 4461 65 -5039 minecraft:crafting_table
 setblock 4467 65 -5039 minecraft:barrel
+setblock 4468 65 -5032 minecraft:chest
 item replace block 4468 65 -5032 container.1 with zombie:city_map 1
 item replace block 4468 65 -5032 container.2 with zombie:blank_syringe 2
 item replace block 4468 65 -5032 container.3 with minecraft:paper 4
@@ -396,6 +403,7 @@ item replace block 4491 93 -5033 container.1 with zombie:blank_syringe 2
 item replace block 4491 93 -5033 container.2 with minecraft:paper 4
 setblock 4485 65 -5039 minecraft:crafting_table
 setblock 4491 65 -5039 minecraft:barrel
+setblock 4492 65 -5032 minecraft:chest
 item replace block 4492 65 -5032 container.1 with zombie:city_map 1
 item replace block 4492 65 -5032 container.2 with zombie:blank_syringe 2
 item replace block 4492 65 -5032 container.3 with minecraft:paper 4
@@ -444,6 +452,7 @@ item replace block 4515 89 -5033 container.1 with zombie:blank_syringe 2
 item replace block 4515 89 -5033 container.2 with minecraft:paper 4
 setblock 4509 65 -5039 minecraft:crafting_table
 setblock 4515 65 -5039 minecraft:barrel
+setblock 4516 65 -5032 minecraft:chest
 item replace block 4516 65 -5032 container.1 with zombie:city_map 1
 item replace block 4516 65 -5032 container.2 with zombie:blank_syringe 2
 item replace block 4516 65 -5032 container.3 with minecraft:paper 4
@@ -487,6 +496,7 @@ item replace block 4539 85 -5033 container.1 with zombie:blank_syringe 2
 item replace block 4539 85 -5033 container.2 with minecraft:paper 4
 setblock 4533 65 -5039 minecraft:crafting_table
 setblock 4539 65 -5039 minecraft:barrel
+setblock 4540 65 -5032 minecraft:chest
 item replace block 4540 65 -5032 container.1 with zombie:city_map 1
 item replace block 4540 65 -5032 container.2 with zombie:blank_syringe 2
 item replace block 4540 65 -5032 container.3 with minecraft:paper 4
@@ -545,6 +555,7 @@ item replace block 4563 97 -5033 container.1 with zombie:blank_syringe 2
 item replace block 4563 97 -5033 container.2 with minecraft:paper 4
 setblock 4557 65 -5039 minecraft:crafting_table
 setblock 4563 65 -5039 minecraft:barrel
+setblock 4564 65 -5032 minecraft:chest
 item replace block 4564 65 -5032 container.1 with zombie:city_map 1
 item replace block 4564 65 -5032 container.2 with zombie:blank_syringe 2
 item replace block 4564 65 -5032 container.3 with minecraft:paper 4
@@ -603,6 +614,7 @@ item replace block 4443 97 -5009 container.1 with zombie:blank_syringe 2
 item replace block 4443 97 -5009 container.2 with minecraft:paper 4
 setblock 4437 65 -5015 minecraft:crafting_table
 setblock 4443 65 -5015 minecraft:barrel
+setblock 4444 65 -5008 minecraft:chest
 item replace block 4444 65 -5008 container.1 with zombie:city_map 1
 item replace block 4444 65 -5008 container.2 with zombie:blank_syringe 2
 item replace block 4444 65 -5008 container.3 with minecraft:paper 4
@@ -656,6 +668,7 @@ item replace block 4467 93 -5009 container.1 with zombie:blank_syringe 2
 item replace block 4467 93 -5009 container.2 with minecraft:paper 4
 setblock 4461 65 -5015 minecraft:crafting_table
 setblock 4467 65 -5015 minecraft:barrel
+setblock 4468 65 -5008 minecraft:chest
 item replace block 4468 65 -5008 container.1 with zombie:city_map 1
 item replace block 4468 65 -5008 container.2 with zombie:blank_syringe 2
 item replace block 4468 65 -5008 container.3 with minecraft:paper 4
@@ -714,6 +727,7 @@ item replace block 4539 97 -5009 container.1 with zombie:blank_syringe 2
 item replace block 4539 97 -5009 container.2 with minecraft:paper 4
 setblock 4533 65 -5015 minecraft:crafting_table
 setblock 4539 65 -5015 minecraft:barrel
+setblock 4540 65 -5008 minecraft:chest
 item replace block 4540 65 -5008 container.1 with zombie:city_map 1
 item replace block 4540 65 -5008 container.2 with zombie:blank_syringe 2
 item replace block 4540 65 -5008 container.3 with minecraft:paper 4
@@ -767,6 +781,7 @@ item replace block 4563 93 -5009 container.1 with zombie:blank_syringe 2
 item replace block 4563 93 -5009 container.2 with minecraft:paper 4
 setblock 4557 65 -5015 minecraft:crafting_table
 setblock 4563 65 -5015 minecraft:barrel
+setblock 4564 65 -5008 minecraft:chest
 item replace block 4564 65 -5008 container.1 with zombie:city_map 1
 item replace block 4564 65 -5008 container.2 with zombie:blank_syringe 2
 item replace block 4564 65 -5008 container.3 with minecraft:paper 4
@@ -820,6 +835,7 @@ item replace block 4443 93 -4985 container.1 with zombie:blank_syringe 2
 item replace block 4443 93 -4985 container.2 with minecraft:paper 4
 setblock 4437 65 -4991 minecraft:crafting_table
 setblock 4443 65 -4991 minecraft:barrel
+setblock 4444 65 -4984 minecraft:chest
 item replace block 4444 65 -4984 container.1 with zombie:city_map 1
 item replace block 4444 65 -4984 container.2 with zombie:blank_syringe 2
 item replace block 4444 65 -4984 container.3 with minecraft:paper 4
@@ -868,6 +884,7 @@ item replace block 4467 89 -4985 container.1 with zombie:blank_syringe 2
 item replace block 4467 89 -4985 container.2 with minecraft:paper 4
 setblock 4461 65 -4991 minecraft:crafting_table
 setblock 4467 65 -4991 minecraft:barrel
+setblock 4468 65 -4984 minecraft:chest
 item replace block 4468 65 -4984 container.1 with zombie:city_map 1
 item replace block 4468 65 -4984 container.2 with zombie:blank_syringe 2
 item replace block 4468 65 -4984 container.3 with minecraft:paper 4
@@ -921,6 +938,7 @@ item replace block 4539 93 -4985 container.1 with zombie:blank_syringe 2
 item replace block 4539 93 -4985 container.2 with minecraft:paper 4
 setblock 4533 65 -4991 minecraft:crafting_table
 setblock 4539 65 -4991 minecraft:barrel
+setblock 4540 65 -4984 minecraft:chest
 item replace block 4540 65 -4984 container.1 with zombie:city_map 1
 item replace block 4540 65 -4984 container.2 with zombie:blank_syringe 2
 item replace block 4540 65 -4984 container.3 with minecraft:paper 4
@@ -969,6 +987,7 @@ item replace block 4563 89 -4985 container.1 with zombie:blank_syringe 2
 item replace block 4563 89 -4985 container.2 with minecraft:paper 4
 setblock 4557 65 -4991 minecraft:crafting_table
 setblock 4563 65 -4991 minecraft:barrel
+setblock 4564 65 -4984 minecraft:chest
 item replace block 4564 65 -4984 container.1 with zombie:city_map 1
 item replace block 4564 65 -4984 container.2 with zombie:blank_syringe 2
 item replace block 4564 65 -4984 container.3 with minecraft:paper 4
@@ -1017,6 +1036,7 @@ item replace block 4443 89 -4961 container.1 with zombie:blank_syringe 2
 item replace block 4443 89 -4961 container.2 with minecraft:paper 4
 setblock 4437 65 -4967 minecraft:crafting_table
 setblock 4443 65 -4967 minecraft:barrel
+setblock 4444 65 -4960 minecraft:chest
 item replace block 4444 65 -4960 container.1 with zombie:city_map 1
 item replace block 4444 65 -4960 container.2 with zombie:blank_syringe 2
 item replace block 4444 65 -4960 container.3 with minecraft:paper 4
@@ -1060,6 +1080,7 @@ item replace block 4467 85 -4961 container.1 with zombie:blank_syringe 2
 item replace block 4467 85 -4961 container.2 with minecraft:paper 4
 setblock 4461 65 -4967 minecraft:crafting_table
 setblock 4467 65 -4967 minecraft:barrel
+setblock 4468 65 -4960 minecraft:chest
 item replace block 4468 65 -4960 container.1 with zombie:city_map 1
 item replace block 4468 65 -4960 container.2 with zombie:blank_syringe 2
 item replace block 4468 65 -4960 container.3 with minecraft:paper 4
@@ -1118,6 +1139,7 @@ item replace block 4491 97 -4961 container.1 with zombie:blank_syringe 2
 item replace block 4491 97 -4961 container.2 with minecraft:paper 4
 setblock 4485 65 -4967 minecraft:crafting_table
 setblock 4491 65 -4967 minecraft:barrel
+setblock 4492 65 -4960 minecraft:chest
 item replace block 4492 65 -4960 container.1 with zombie:city_map 1
 item replace block 4492 65 -4960 container.2 with zombie:blank_syringe 2
 item replace block 4492 65 -4960 container.3 with minecraft:paper 4
@@ -1171,6 +1193,7 @@ item replace block 4515 93 -4961 container.1 with zombie:blank_syringe 2
 item replace block 4515 93 -4961 container.2 with minecraft:paper 4
 setblock 4509 65 -4967 minecraft:crafting_table
 setblock 4515 65 -4967 minecraft:barrel
+setblock 4516 65 -4960 minecraft:chest
 item replace block 4516 65 -4960 container.1 with zombie:city_map 1
 item replace block 4516 65 -4960 container.2 with zombie:blank_syringe 2
 item replace block 4516 65 -4960 container.3 with minecraft:paper 4
@@ -1219,6 +1242,7 @@ item replace block 4539 89 -4961 container.1 with zombie:blank_syringe 2
 item replace block 4539 89 -4961 container.2 with minecraft:paper 4
 setblock 4533 65 -4967 minecraft:crafting_table
 setblock 4539 65 -4967 minecraft:barrel
+setblock 4540 65 -4960 minecraft:chest
 item replace block 4540 65 -4960 container.1 with zombie:city_map 1
 item replace block 4540 65 -4960 container.2 with zombie:blank_syringe 2
 item replace block 4540 65 -4960 container.3 with minecraft:paper 4
@@ -1262,6 +1286,7 @@ item replace block 4563 85 -4961 container.1 with zombie:blank_syringe 2
 item replace block 4563 85 -4961 container.2 with minecraft:paper 4
 setblock 4557 65 -4967 minecraft:crafting_table
 setblock 4563 65 -4967 minecraft:barrel
+setblock 4564 65 -4960 minecraft:chest
 item replace block 4564 65 -4960 container.1 with zombie:city_map 1
 item replace block 4564 65 -4960 container.2 with zombie:blank_syringe 2
 item replace block 4564 65 -4960 container.3 with minecraft:paper 4
@@ -1305,6 +1330,7 @@ item replace block 4443 85 -4937 container.1 with zombie:blank_syringe 2
 item replace block 4443 85 -4937 container.2 with minecraft:paper 4
 setblock 4437 65 -4943 minecraft:crafting_table
 setblock 4443 65 -4943 minecraft:barrel
+setblock 4444 65 -4936 minecraft:chest
 item replace block 4444 65 -4936 container.1 with zombie:city_map 1
 item replace block 4444 65 -4936 container.2 with zombie:blank_syringe 2
 item replace block 4444 65 -4936 container.3 with minecraft:paper 4
@@ -1363,6 +1389,7 @@ item replace block 4467 97 -4937 container.1 with zombie:blank_syringe 2
 item replace block 4467 97 -4937 container.2 with minecraft:paper 4
 setblock 4461 65 -4943 minecraft:crafting_table
 setblock 4467 65 -4943 minecraft:barrel
+setblock 4468 65 -4936 minecraft:chest
 item replace block 4468 65 -4936 container.1 with zombie:city_map 1
 item replace block 4468 65 -4936 container.2 with zombie:blank_syringe 2
 item replace block 4468 65 -4936 container.3 with minecraft:paper 4
@@ -1416,6 +1443,7 @@ item replace block 4491 93 -4937 container.1 with zombie:blank_syringe 2
 item replace block 4491 93 -4937 container.2 with minecraft:paper 4
 setblock 4485 65 -4943 minecraft:crafting_table
 setblock 4491 65 -4943 minecraft:barrel
+setblock 4492 65 -4936 minecraft:chest
 item replace block 4492 65 -4936 container.1 with zombie:city_map 1
 item replace block 4492 65 -4936 container.2 with zombie:blank_syringe 2
 item replace block 4492 65 -4936 container.3 with minecraft:paper 4
@@ -1464,6 +1492,7 @@ item replace block 4515 89 -4937 container.1 with zombie:blank_syringe 2
 item replace block 4515 89 -4937 container.2 with minecraft:paper 4
 setblock 4509 65 -4943 minecraft:crafting_table
 setblock 4515 65 -4943 minecraft:barrel
+setblock 4516 65 -4936 minecraft:chest
 item replace block 4516 65 -4936 container.1 with zombie:city_map 1
 item replace block 4516 65 -4936 container.2 with zombie:blank_syringe 2
 item replace block 4516 65 -4936 container.3 with minecraft:paper 4
@@ -1507,6 +1536,7 @@ item replace block 4539 85 -4937 container.1 with zombie:blank_syringe 2
 item replace block 4539 85 -4937 container.2 with minecraft:paper 4
 setblock 4533 65 -4943 minecraft:crafting_table
 setblock 4539 65 -4943 minecraft:barrel
+setblock 4540 65 -4936 minecraft:chest
 item replace block 4540 65 -4936 container.1 with zombie:city_map 1
 item replace block 4540 65 -4936 container.2 with zombie:blank_syringe 2
 item replace block 4540 65 -4936 container.3 with minecraft:paper 4
@@ -1565,6 +1595,7 @@ item replace block 4563 97 -4937 container.1 with zombie:blank_syringe 2
 item replace block 4563 97 -4937 container.2 with minecraft:paper 4
 setblock 4557 65 -4943 minecraft:crafting_table
 setblock 4563 65 -4943 minecraft:barrel
+setblock 4564 65 -4936 minecraft:chest
 item replace block 4564 65 -4936 container.1 with zombie:city_map 1
 item replace block 4564 65 -4936 container.2 with zombie:blank_syringe 2
 item replace block 4564 65 -4936 container.3 with minecraft:paper 4

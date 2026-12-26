@@ -20,6 +20,7 @@ item replace block -6497 69 -6521 container.1 with zombie:suppressant 1
 item replace block -6497 69 -6521 container.2 with zombie:blank_syringe 2
 setblock -6503 65 -6527 minecraft:crafting_table
 setblock -6497 65 -6527 minecraft:barrel
+setblock -6496 65 -6520 minecraft:chest
 item replace block -6496 65 -6520 container.1 with zombie:bandage 3
 item replace block -6496 65 -6520 container.2 with zombie:suppressant 1
 item replace block -6496 65 -6520 container.3 with zombie:blank_syringe 2
@@ -58,6 +59,7 @@ item replace block -6473 81 -6521 container.1 with zombie:suppressant 1
 item replace block -6473 81 -6521 container.2 with zombie:blank_syringe 2
 setblock -6479 65 -6527 minecraft:crafting_table
 setblock -6473 65 -6527 minecraft:barrel
+setblock -6472 65 -6520 minecraft:chest
 item replace block -6472 65 -6520 container.1 with zombie:bandage 3
 item replace block -6472 65 -6520 container.2 with zombie:suppressant 1
 item replace block -6472 65 -6520 container.3 with zombie:blank_syringe 2
@@ -81,6 +83,7 @@ item replace block -6521 69 -6497 container.1 with zombie:suppressant 1
 item replace block -6521 69 -6497 container.2 with zombie:blank_syringe 2
 setblock -6527 65 -6503 minecraft:crafting_table
 setblock -6521 65 -6503 minecraft:barrel
+setblock -6520 65 -6496 minecraft:chest
 item replace block -6520 65 -6496 container.1 with zombie:bandage 3
 item replace block -6520 65 -6496 container.2 with zombie:suppressant 1
 item replace block -6520 65 -6496 container.3 with zombie:blank_syringe 2
@@ -114,6 +117,7 @@ item replace block -6473 77 -6497 container.1 with zombie:suppressant 1
 item replace block -6473 77 -6497 container.2 with zombie:blank_syringe 2
 setblock -6479 65 -6503 minecraft:crafting_table
 setblock -6473 65 -6503 minecraft:barrel
+setblock -6472 65 -6496 minecraft:chest
 item replace block -6472 65 -6496 container.1 with zombie:bandage 3
 item replace block -6472 65 -6496 container.2 with zombie:suppressant 1
 item replace block -6472 65 -6496 container.3 with zombie:blank_syringe 2
@@ -152,6 +156,7 @@ item replace block -6521 81 -6473 container.1 with zombie:suppressant 1
 item replace block -6521 81 -6473 container.2 with zombie:blank_syringe 2
 setblock -6527 65 -6479 minecraft:crafting_table
 setblock -6521 65 -6479 minecraft:barrel
+setblock -6520 65 -6472 minecraft:chest
 item replace block -6520 65 -6472 container.1 with zombie:bandage 3
 item replace block -6520 65 -6472 container.2 with zombie:suppressant 1
 item replace block -6520 65 -6472 container.3 with zombie:blank_syringe 2
@@ -185,6 +190,7 @@ item replace block -6497 77 -6473 container.1 with zombie:suppressant 1
 item replace block -6497 77 -6473 container.2 with zombie:blank_syringe 2
 setblock -6503 65 -6479 minecraft:crafting_table
 setblock -6497 65 -6479 minecraft:barrel
+setblock -6496 65 -6472 minecraft:chest
 item replace block -6496 65 -6472 container.1 with zombie:bandage 3
 item replace block -6496 65 -6472 container.2 with zombie:suppressant 1
 item replace block -6496 65 -6472 container.3 with zombie:blank_syringe 2
@@ -213,6 +219,7 @@ item replace block -6473 73 -6473 container.1 with zombie:suppressant 1
 item replace block -6473 73 -6473 container.2 with zombie:blank_syringe 2
 setblock -6479 65 -6479 minecraft:crafting_table
 setblock -6473 65 -6479 minecraft:barrel
+setblock -6472 65 -6472 minecraft:chest
 item replace block -6472 65 -6472 container.1 with zombie:bandage 3
 item replace block -6472 65 -6472 container.2 with zombie:suppressant 1
 item replace block -6472 65 -6472 container.3 with zombie:blank_syringe 2

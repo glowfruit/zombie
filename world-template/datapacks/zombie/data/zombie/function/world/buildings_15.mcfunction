@@ -60,6 +60,7 @@ item replace block 7443 101 6419 container.1 with zombie:tomato_can 2
 item replace block 7443 101 6419 container.2 with zombie:ammo 8
 setblock 7437 65 6413 minecraft:crafting_table
 setblock 7443 65 6413 minecraft:barrel
+setblock 7444 65 6420 minecraft:chest
 item replace block 7444 65 6420 container.1 with zombie:suppressant 1
 item replace block 7444 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6420 container.3 with zombie:ammo 8
@@ -118,6 +119,7 @@ item replace block 7467 97 6419 container.1 with zombie:tomato_can 2
 item replace block 7467 97 6419 container.2 with zombie:ammo 8
 setblock 7461 65 6413 minecraft:crafting_table
 setblock 7467 65 6413 minecraft:barrel
+setblock 7468 65 6420 minecraft:chest
 item replace block 7468 65 6420 container.1 with zombie:suppressant 1
 item replace block 7468 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6420 container.3 with zombie:ammo 8
@@ -171,6 +173,7 @@ item replace block 7491 93 6419 container.1 with zombie:tomato_can 2
 item replace block 7491 93 6419 container.2 with zombie:ammo 8
 setblock 7485 65 6413 minecraft:crafting_table
 setblock 7491 65 6413 minecraft:barrel
+setblock 7492 65 6420 minecraft:chest
 item replace block 7492 65 6420 container.1 with zombie:suppressant 1
 item replace block 7492 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7492 65 6420 container.3 with zombie:ammo 8
@@ -239,6 +242,7 @@ item replace block 7515 105 6419 container.1 with zombie:tomato_can 2
 item replace block 7515 105 6419 container.2 with zombie:ammo 8
 setblock 7509 65 6413 minecraft:crafting_table
 setblock 7515 65 6413 minecraft:barrel
+setblock 7516 65 6420 minecraft:chest
 item replace block 7516 65 6420 container.1 with zombie:suppressant 1
 item replace block 7516 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7516 65 6420 container.3 with zombie:ammo 8
@@ -302,6 +306,7 @@ item replace block 7539 101 6419 container.1 with zombie:tomato_can 2
 item replace block 7539 101 6419 container.2 with zombie:ammo 8
 setblock 7533 65 6413 minecraft:crafting_table
 setblock 7539 65 6413 minecraft:barrel
+setblock 7540 65 6420 minecraft:chest
 item replace block 7540 65 6420 container.1 with zombie:suppressant 1
 item replace block 7540 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6420 container.3 with zombie:ammo 8
@@ -360,6 +365,7 @@ item replace block 7563 97 6419 container.1 with zombie:tomato_can 2
 item replace block 7563 97 6419 container.2 with zombie:ammo 8
 setblock 7557 65 6413 minecraft:crafting_table
 setblock 7563 65 6413 minecraft:barrel
+setblock 7564 65 6420 minecraft:chest
 item replace block 7564 65 6420 container.1 with zombie:suppressant 1
 item replace block 7564 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6420 container.3 with zombie:ammo 8
@@ -413,6 +419,7 @@ item replace block 7587 93 6419 container.1 with zombie:tomato_can 2
 item replace block 7587 93 6419 container.2 with zombie:ammo 8
 setblock 7581 65 6413 minecraft:crafting_table
 setblock 7587 65 6413 minecraft:barrel
+setblock 7588 65 6420 minecraft:chest
 item replace block 7588 65 6420 container.1 with zombie:suppressant 1
 item replace block 7588 65 6420 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6420 container.3 with zombie:ammo 8
@@ -476,6 +483,7 @@ item replace block 7419 101 6443 container.1 with zombie:tomato_can 2
 item replace block 7419 101 6443 container.2 with zombie:ammo 8
 setblock 7413 65 6437 minecraft:crafting_table
 setblock 7419 65 6437 minecraft:barrel
+setblock 7420 65 6444 minecraft:chest
 item replace block 7420 65 6444 container.1 with zombie:suppressant 1
 item replace block 7420 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6444 container.3 with zombie:ammo 8
@@ -534,6 +542,7 @@ item replace block 7443 97 6443 container.1 with zombie:tomato_can 2
 item replace block 7443 97 6443 container.2 with zombie:ammo 8
 setblock 7437 65 6437 minecraft:crafting_table
 setblock 7443 65 6437 minecraft:barrel
+setblock 7444 65 6444 minecraft:chest
 item replace block 7444 65 6444 container.1 with zombie:suppressant 1
 item replace block 7444 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6444 container.3 with zombie:ammo 8
@@ -587,6 +596,7 @@ item replace block 7467 93 6443 container.1 with zombie:tomato_can 2
 item replace block 7467 93 6443 container.2 with zombie:ammo 8
 setblock 7461 65 6437 minecraft:crafting_table
 setblock 7467 65 6437 minecraft:barrel
+setblock 7468 65 6444 minecraft:chest
 item replace block 7468 65 6444 container.1 with zombie:suppressant 1
 item replace block 7468 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6444 container.3 with zombie:ammo 8
@@ -655,6 +665,7 @@ item replace block 7491 105 6443 container.1 with zombie:tomato_can 2
 item replace block 7491 105 6443 container.2 with zombie:ammo 8
 setblock 7485 65 6437 minecraft:crafting_table
 setblock 7491 65 6437 minecraft:barrel
+setblock 7492 65 6444 minecraft:chest
 item replace block 7492 65 6444 container.1 with zombie:suppressant 1
 item replace block 7492 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7492 65 6444 container.3 with zombie:ammo 8
@@ -718,6 +729,7 @@ item replace block 7515 101 6443 container.1 with zombie:tomato_can 2
 item replace block 7515 101 6443 container.2 with zombie:ammo 8
 setblock 7509 65 6437 minecraft:crafting_table
 setblock 7515 65 6437 minecraft:barrel
+setblock 7516 65 6444 minecraft:chest
 item replace block 7516 65 6444 container.1 with zombie:suppressant 1
 item replace block 7516 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7516 65 6444 container.3 with zombie:ammo 8
@@ -776,6 +788,7 @@ item replace block 7539 97 6443 container.1 with zombie:tomato_can 2
 item replace block 7539 97 6443 container.2 with zombie:ammo 8
 setblock 7533 65 6437 minecraft:crafting_table
 setblock 7539 65 6437 minecraft:barrel
+setblock 7540 65 6444 minecraft:chest
 item replace block 7540 65 6444 container.1 with zombie:suppressant 1
 item replace block 7540 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6444 container.3 with zombie:ammo 8
@@ -829,6 +842,7 @@ item replace block 7563 93 6443 container.1 with zombie:tomato_can 2
 item replace block 7563 93 6443 container.2 with zombie:ammo 8
 setblock 7557 65 6437 minecraft:crafting_table
 setblock 7563 65 6437 minecraft:barrel
+setblock 7564 65 6444 minecraft:chest
 item replace block 7564 65 6444 container.1 with zombie:suppressant 1
 item replace block 7564 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6444 container.3 with zombie:ammo 8
@@ -897,6 +911,7 @@ item replace block 7587 105 6443 container.1 with zombie:tomato_can 2
 item replace block 7587 105 6443 container.2 with zombie:ammo 8
 setblock 7581 65 6437 minecraft:crafting_table
 setblock 7587 65 6437 minecraft:barrel
+setblock 7588 65 6444 minecraft:chest
 item replace block 7588 65 6444 container.1 with zombie:suppressant 1
 item replace block 7588 65 6444 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6444 container.3 with zombie:ammo 8
@@ -955,6 +970,7 @@ item replace block 7419 97 6467 container.1 with zombie:tomato_can 2
 item replace block 7419 97 6467 container.2 with zombie:ammo 8
 setblock 7413 65 6461 minecraft:crafting_table
 setblock 7419 65 6461 minecraft:barrel
+setblock 7420 65 6468 minecraft:chest
 item replace block 7420 65 6468 container.1 with zombie:suppressant 1
 item replace block 7420 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6468 container.3 with zombie:ammo 8
@@ -1008,6 +1024,7 @@ item replace block 7443 93 6467 container.1 with zombie:tomato_can 2
 item replace block 7443 93 6467 container.2 with zombie:ammo 8
 setblock 7437 65 6461 minecraft:crafting_table
 setblock 7443 65 6461 minecraft:barrel
+setblock 7444 65 6468 minecraft:chest
 item replace block 7444 65 6468 container.1 with zombie:suppressant 1
 item replace block 7444 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6468 container.3 with zombie:ammo 8
@@ -1076,6 +1093,7 @@ item replace block 7467 105 6467 container.1 with zombie:tomato_can 2
 item replace block 7467 105 6467 container.2 with zombie:ammo 8
 setblock 7461 65 6461 minecraft:crafting_table
 setblock 7467 65 6461 minecraft:barrel
+setblock 7468 65 6468 minecraft:chest
 item replace block 7468 65 6468 container.1 with zombie:suppressant 1
 item replace block 7468 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6468 container.3 with zombie:ammo 8
@@ -1139,6 +1157,7 @@ item replace block 7491 101 6467 container.1 with zombie:tomato_can 2
 item replace block 7491 101 6467 container.2 with zombie:ammo 8
 setblock 7485 65 6461 minecraft:crafting_table
 setblock 7491 65 6461 minecraft:barrel
+setblock 7492 65 6468 minecraft:chest
 item replace block 7492 65 6468 container.1 with zombie:suppressant 1
 item replace block 7492 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7492 65 6468 container.3 with zombie:ammo 8
@@ -1197,6 +1216,7 @@ item replace block 7515 97 6467 container.1 with zombie:tomato_can 2
 item replace block 7515 97 6467 container.2 with zombie:ammo 8
 setblock 7509 65 6461 minecraft:crafting_table
 setblock 7515 65 6461 minecraft:barrel
+setblock 7516 65 6468 minecraft:chest
 item replace block 7516 65 6468 container.1 with zombie:suppressant 1
 item replace block 7516 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7516 65 6468 container.3 with zombie:ammo 8
@@ -1250,6 +1270,7 @@ item replace block 7539 93 6467 container.1 with zombie:tomato_can 2
 item replace block 7539 93 6467 container.2 with zombie:ammo 8
 setblock 7533 65 6461 minecraft:crafting_table
 setblock 7539 65 6461 minecraft:barrel
+setblock 7540 65 6468 minecraft:chest
 item replace block 7540 65 6468 container.1 with zombie:suppressant 1
 item replace block 7540 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6468 container.3 with zombie:ammo 8
@@ -1318,6 +1339,7 @@ item replace block 7563 105 6467 container.1 with zombie:tomato_can 2
 item replace block 7563 105 6467 container.2 with zombie:ammo 8
 setblock 7557 65 6461 minecraft:crafting_table
 setblock 7563 65 6461 minecraft:barrel
+setblock 7564 65 6468 minecraft:chest
 item replace block 7564 65 6468 container.1 with zombie:suppressant 1
 item replace block 7564 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6468 container.3 with zombie:ammo 8
@@ -1381,6 +1403,7 @@ item replace block 7587 101 6467 container.1 with zombie:tomato_can 2
 item replace block 7587 101 6467 container.2 with zombie:ammo 8
 setblock 7581 65 6461 minecraft:crafting_table
 setblock 7587 65 6461 minecraft:barrel
+setblock 7588 65 6468 minecraft:chest
 item replace block 7588 65 6468 container.1 with zombie:suppressant 1
 item replace block 7588 65 6468 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6468 container.3 with zombie:ammo 8
@@ -1434,6 +1457,7 @@ item replace block 7419 93 6491 container.1 with zombie:tomato_can 2
 item replace block 7419 93 6491 container.2 with zombie:ammo 8
 setblock 7413 65 6485 minecraft:crafting_table
 setblock 7419 65 6485 minecraft:barrel
+setblock 7420 65 6492 minecraft:chest
 item replace block 7420 65 6492 container.1 with zombie:suppressant 1
 item replace block 7420 65 6492 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6492 container.3 with zombie:ammo 8
@@ -1502,6 +1526,7 @@ item replace block 7443 105 6491 container.1 with zombie:tomato_can 2
 item replace block 7443 105 6491 container.2 with zombie:ammo 8
 setblock 7437 65 6485 minecraft:crafting_table
 setblock 7443 65 6485 minecraft:barrel
+setblock 7444 65 6492 minecraft:chest
 item replace block 7444 65 6492 container.1 with zombie:suppressant 1
 item replace block 7444 65 6492 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6492 container.3 with zombie:ammo 8
@@ -1565,6 +1590,7 @@ item replace block 7467 101 6491 container.1 with zombie:tomato_can 2
 item replace block 7467 101 6491 container.2 with zombie:ammo 8
 setblock 7461 65 6485 minecraft:crafting_table
 setblock 7467 65 6485 minecraft:barrel
+setblock 7468 65 6492 minecraft:chest
 item replace block 7468 65 6492 container.1 with zombie:suppressant 1
 item replace block 7468 65 6492 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6492 container.3 with zombie:ammo 8
@@ -1633,6 +1659,7 @@ item replace block 7539 105 6491 container.1 with zombie:tomato_can 2
 item replace block 7539 105 6491 container.2 with zombie:ammo 8
 setblock 7533 65 6485 minecraft:crafting_table
 setblock 7539 65 6485 minecraft:barrel
+setblock 7540 65 6492 minecraft:chest
 item replace block 7540 65 6492 container.1 with zombie:suppressant 1
 item replace block 7540 65 6492 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6492 container.3 with zombie:ammo 8
@@ -1696,6 +1723,7 @@ item replace block 7563 101 6491 container.1 with zombie:tomato_can 2
 item replace block 7563 101 6491 container.2 with zombie:ammo 8
 setblock 7557 65 6485 minecraft:crafting_table
 setblock 7563 65 6485 minecraft:barrel
+setblock 7564 65 6492 minecraft:chest
 item replace block 7564 65 6492 container.1 with zombie:suppressant 1
 item replace block 7564 65 6492 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6492 container.3 with zombie:ammo 8
@@ -1754,6 +1782,7 @@ item replace block 7587 97 6491 container.1 with zombie:tomato_can 2
 item replace block 7587 97 6491 container.2 with zombie:ammo 8
 setblock 7581 65 6485 minecraft:crafting_table
 setblock 7587 65 6485 minecraft:barrel
+setblock 7588 65 6492 minecraft:chest
 item replace block 7588 65 6492 container.1 with zombie:suppressant 1
 item replace block 7588 65 6492 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6492 container.3 with zombie:ammo 8
@@ -1822,6 +1851,7 @@ item replace block 7419 105 6515 container.1 with zombie:tomato_can 2
 item replace block 7419 105 6515 container.2 with zombie:ammo 8
 setblock 7413 65 6509 minecraft:crafting_table
 setblock 7419 65 6509 minecraft:barrel
+setblock 7420 65 6516 minecraft:chest
 item replace block 7420 65 6516 container.1 with zombie:suppressant 1
 item replace block 7420 65 6516 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6516 container.3 with zombie:ammo 8
@@ -1885,6 +1915,7 @@ item replace block 7443 101 6515 container.1 with zombie:tomato_can 2
 item replace block 7443 101 6515 container.2 with zombie:ammo 8
 setblock 7437 65 6509 minecraft:crafting_table
 setblock 7443 65 6509 minecraft:barrel
+setblock 7444 65 6516 minecraft:chest
 item replace block 7444 65 6516 container.1 with zombie:suppressant 1
 item replace block 7444 65 6516 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6516 container.3 with zombie:ammo 8
@@ -1943,6 +1974,7 @@ item replace block 7467 97 6515 container.1 with zombie:tomato_can 2
 item replace block 7467 97 6515 container.2 with zombie:ammo 8
 setblock 7461 65 6509 minecraft:crafting_table
 setblock 7467 65 6509 minecraft:barrel
+setblock 7468 65 6516 minecraft:chest
 item replace block 7468 65 6516 container.1 with zombie:suppressant 1
 item replace block 7468 65 6516 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6516 container.3 with zombie:ammo 8
@@ -2006,6 +2038,7 @@ item replace block 7539 101 6515 container.1 with zombie:tomato_can 2
 item replace block 7539 101 6515 container.2 with zombie:ammo 8
 setblock 7533 65 6509 minecraft:crafting_table
 setblock 7539 65 6509 minecraft:barrel
+setblock 7540 65 6516 minecraft:chest
 item replace block 7540 65 6516 container.1 with zombie:suppressant 1
 item replace block 7540 65 6516 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6516 container.3 with zombie:ammo 8
@@ -2064,6 +2097,7 @@ item replace block 7563 97 6515 container.1 with zombie:tomato_can 2
 item replace block 7563 97 6515 container.2 with zombie:ammo 8
 setblock 7557 65 6509 minecraft:crafting_table
 setblock 7563 65 6509 minecraft:barrel
+setblock 7564 65 6516 minecraft:chest
 item replace block 7564 65 6516 container.1 with zombie:suppressant 1
 item replace block 7564 65 6516 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6516 container.3 with zombie:ammo 8
@@ -2117,6 +2151,7 @@ item replace block 7587 93 6515 container.1 with zombie:tomato_can 2
 item replace block 7587 93 6515 container.2 with zombie:ammo 8
 setblock 7581 65 6509 minecraft:crafting_table
 setblock 7587 65 6509 minecraft:barrel
+setblock 7588 65 6516 minecraft:chest
 item replace block 7588 65 6516 container.1 with zombie:suppressant 1
 item replace block 7588 65 6516 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6516 container.3 with zombie:ammo 8
@@ -2180,6 +2215,7 @@ item replace block 7419 101 6539 container.1 with zombie:tomato_can 2
 item replace block 7419 101 6539 container.2 with zombie:ammo 8
 setblock 7413 65 6533 minecraft:crafting_table
 setblock 7419 65 6533 minecraft:barrel
+setblock 7420 65 6540 minecraft:chest
 item replace block 7420 65 6540 container.1 with zombie:suppressant 1
 item replace block 7420 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6540 container.3 with zombie:ammo 8
@@ -2238,6 +2274,7 @@ item replace block 7443 97 6539 container.1 with zombie:tomato_can 2
 item replace block 7443 97 6539 container.2 with zombie:ammo 8
 setblock 7437 65 6533 minecraft:crafting_table
 setblock 7443 65 6533 minecraft:barrel
+setblock 7444 65 6540 minecraft:chest
 item replace block 7444 65 6540 container.1 with zombie:suppressant 1
 item replace block 7444 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6540 container.3 with zombie:ammo 8
@@ -2291,6 +2328,7 @@ item replace block 7467 93 6539 container.1 with zombie:tomato_can 2
 item replace block 7467 93 6539 container.2 with zombie:ammo 8
 setblock 7461 65 6533 minecraft:crafting_table
 setblock 7467 65 6533 minecraft:barrel
+setblock 7468 65 6540 minecraft:chest
 item replace block 7468 65 6540 container.1 with zombie:suppressant 1
 item replace block 7468 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6540 container.3 with zombie:ammo 8
@@ -2359,6 +2397,7 @@ item replace block 7491 105 6539 container.1 with zombie:tomato_can 2
 item replace block 7491 105 6539 container.2 with zombie:ammo 8
 setblock 7485 65 6533 minecraft:crafting_table
 setblock 7491 65 6533 minecraft:barrel
+setblock 7492 65 6540 minecraft:chest
 item replace block 7492 65 6540 container.1 with zombie:suppressant 1
 item replace block 7492 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7492 65 6540 container.3 with zombie:ammo 8
@@ -2422,6 +2461,7 @@ item replace block 7515 101 6539 container.1 with zombie:tomato_can 2
 item replace block 7515 101 6539 container.2 with zombie:ammo 8
 setblock 7509 65 6533 minecraft:crafting_table
 setblock 7515 65 6533 minecraft:barrel
+setblock 7516 65 6540 minecraft:chest
 item replace block 7516 65 6540 container.1 with zombie:suppressant 1
 item replace block 7516 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7516 65 6540 container.3 with zombie:ammo 8
@@ -2480,6 +2520,7 @@ item replace block 7539 97 6539 container.1 with zombie:tomato_can 2
 item replace block 7539 97 6539 container.2 with zombie:ammo 8
 setblock 7533 65 6533 minecraft:crafting_table
 setblock 7539 65 6533 minecraft:barrel
+setblock 7540 65 6540 minecraft:chest
 item replace block 7540 65 6540 container.1 with zombie:suppressant 1
 item replace block 7540 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6540 container.3 with zombie:ammo 8
@@ -2533,6 +2574,7 @@ item replace block 7563 93 6539 container.1 with zombie:tomato_can 2
 item replace block 7563 93 6539 container.2 with zombie:ammo 8
 setblock 7557 65 6533 minecraft:crafting_table
 setblock 7563 65 6533 minecraft:barrel
+setblock 7564 65 6540 minecraft:chest
 item replace block 7564 65 6540 container.1 with zombie:suppressant 1
 item replace block 7564 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6540 container.3 with zombie:ammo 8
@@ -2601,6 +2643,7 @@ item replace block 7587 105 6539 container.1 with zombie:tomato_can 2
 item replace block 7587 105 6539 container.2 with zombie:ammo 8
 setblock 7581 65 6533 minecraft:crafting_table
 setblock 7587 65 6533 minecraft:barrel
+setblock 7588 65 6540 minecraft:chest
 item replace block 7588 65 6540 container.1 with zombie:suppressant 1
 item replace block 7588 65 6540 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6540 container.3 with zombie:ammo 8
@@ -2659,6 +2702,7 @@ item replace block 7419 97 6563 container.1 with zombie:tomato_can 2
 item replace block 7419 97 6563 container.2 with zombie:ammo 8
 setblock 7413 65 6557 minecraft:crafting_table
 setblock 7419 65 6557 minecraft:barrel
+setblock 7420 65 6564 minecraft:chest
 item replace block 7420 65 6564 container.1 with zombie:suppressant 1
 item replace block 7420 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6564 container.3 with zombie:ammo 8
@@ -2712,6 +2756,7 @@ item replace block 7443 93 6563 container.1 with zombie:tomato_can 2
 item replace block 7443 93 6563 container.2 with zombie:ammo 8
 setblock 7437 65 6557 minecraft:crafting_table
 setblock 7443 65 6557 minecraft:barrel
+setblock 7444 65 6564 minecraft:chest
 item replace block 7444 65 6564 container.1 with zombie:suppressant 1
 item replace block 7444 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6564 container.3 with zombie:ammo 8
@@ -2780,6 +2825,7 @@ item replace block 7467 105 6563 container.1 with zombie:tomato_can 2
 item replace block 7467 105 6563 container.2 with zombie:ammo 8
 setblock 7461 65 6557 minecraft:crafting_table
 setblock 7467 65 6557 minecraft:barrel
+setblock 7468 65 6564 minecraft:chest
 item replace block 7468 65 6564 container.1 with zombie:suppressant 1
 item replace block 7468 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6564 container.3 with zombie:ammo 8
@@ -2843,6 +2889,7 @@ item replace block 7491 101 6563 container.1 with zombie:tomato_can 2
 item replace block 7491 101 6563 container.2 with zombie:ammo 8
 setblock 7485 65 6557 minecraft:crafting_table
 setblock 7491 65 6557 minecraft:barrel
+setblock 7492 65 6564 minecraft:chest
 item replace block 7492 65 6564 container.1 with zombie:suppressant 1
 item replace block 7492 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7492 65 6564 container.3 with zombie:ammo 8
@@ -2901,6 +2948,7 @@ item replace block 7515 97 6563 container.1 with zombie:tomato_can 2
 item replace block 7515 97 6563 container.2 with zombie:ammo 8
 setblock 7509 65 6557 minecraft:crafting_table
 setblock 7515 65 6557 minecraft:barrel
+setblock 7516 65 6564 minecraft:chest
 item replace block 7516 65 6564 container.1 with zombie:suppressant 1
 item replace block 7516 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7516 65 6564 container.3 with zombie:ammo 8
@@ -2954,6 +3002,7 @@ item replace block 7539 93 6563 container.1 with zombie:tomato_can 2
 item replace block 7539 93 6563 container.2 with zombie:ammo 8
 setblock 7533 65 6557 minecraft:crafting_table
 setblock 7539 65 6557 minecraft:barrel
+setblock 7540 65 6564 minecraft:chest
 item replace block 7540 65 6564 container.1 with zombie:suppressant 1
 item replace block 7540 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6564 container.3 with zombie:ammo 8
@@ -3022,6 +3071,7 @@ item replace block 7563 105 6563 container.1 with zombie:tomato_can 2
 item replace block 7563 105 6563 container.2 with zombie:ammo 8
 setblock 7557 65 6557 minecraft:crafting_table
 setblock 7563 65 6557 minecraft:barrel
+setblock 7564 65 6564 minecraft:chest
 item replace block 7564 65 6564 container.1 with zombie:suppressant 1
 item replace block 7564 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6564 container.3 with zombie:ammo 8
@@ -3085,6 +3135,7 @@ item replace block 7587 101 6563 container.1 with zombie:tomato_can 2
 item replace block 7587 101 6563 container.2 with zombie:ammo 8
 setblock 7581 65 6557 minecraft:crafting_table
 setblock 7587 65 6557 minecraft:barrel
+setblock 7588 65 6564 minecraft:chest
 item replace block 7588 65 6564 container.1 with zombie:suppressant 1
 item replace block 7588 65 6564 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6564 container.3 with zombie:ammo 8
@@ -3138,6 +3189,7 @@ item replace block 7419 93 6587 container.1 with zombie:tomato_can 2
 item replace block 7419 93 6587 container.2 with zombie:ammo 8
 setblock 7413 65 6581 minecraft:crafting_table
 setblock 7419 65 6581 minecraft:barrel
+setblock 7420 65 6588 minecraft:chest
 item replace block 7420 65 6588 container.1 with zombie:suppressant 1
 item replace block 7420 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7420 65 6588 container.3 with zombie:ammo 8
@@ -3206,6 +3258,7 @@ item replace block 7443 105 6587 container.1 with zombie:tomato_can 2
 item replace block 7443 105 6587 container.2 with zombie:ammo 8
 setblock 7437 65 6581 minecraft:crafting_table
 setblock 7443 65 6581 minecraft:barrel
+setblock 7444 65 6588 minecraft:chest
 item replace block 7444 65 6588 container.1 with zombie:suppressant 1
 item replace block 7444 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7444 65 6588 container.3 with zombie:ammo 8
@@ -3269,6 +3322,7 @@ item replace block 7467 101 6587 container.1 with zombie:tomato_can 2
 item replace block 7467 101 6587 container.2 with zombie:ammo 8
 setblock 7461 65 6581 minecraft:crafting_table
 setblock 7467 65 6581 minecraft:barrel
+setblock 7468 65 6588 minecraft:chest
 item replace block 7468 65 6588 container.1 with zombie:suppressant 1
 item replace block 7468 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7468 65 6588 container.3 with zombie:ammo 8
@@ -3327,6 +3381,7 @@ item replace block 7491 97 6587 container.1 with zombie:tomato_can 2
 item replace block 7491 97 6587 container.2 with zombie:ammo 8
 setblock 7485 65 6581 minecraft:crafting_table
 setblock 7491 65 6581 minecraft:barrel
+setblock 7492 65 6588 minecraft:chest
 item replace block 7492 65 6588 container.1 with zombie:suppressant 1
 item replace block 7492 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7492 65 6588 container.3 with zombie:ammo 8
@@ -3380,6 +3435,7 @@ item replace block 7515 93 6587 container.1 with zombie:tomato_can 2
 item replace block 7515 93 6587 container.2 with zombie:ammo 8
 setblock 7509 65 6581 minecraft:crafting_table
 setblock 7515 65 6581 minecraft:barrel
+setblock 7516 65 6588 minecraft:chest
 item replace block 7516 65 6588 container.1 with zombie:suppressant 1
 item replace block 7516 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7516 65 6588 container.3 with zombie:ammo 8
@@ -3448,6 +3504,7 @@ item replace block 7539 105 6587 container.1 with zombie:tomato_can 2
 item replace block 7539 105 6587 container.2 with zombie:ammo 8
 setblock 7533 65 6581 minecraft:crafting_table
 setblock 7539 65 6581 minecraft:barrel
+setblock 7540 65 6588 minecraft:chest
 item replace block 7540 65 6588 container.1 with zombie:suppressant 1
 item replace block 7540 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7540 65 6588 container.3 with zombie:ammo 8
@@ -3511,6 +3568,7 @@ item replace block 7563 101 6587 container.1 with zombie:tomato_can 2
 item replace block 7563 101 6587 container.2 with zombie:ammo 8
 setblock 7557 65 6581 minecraft:crafting_table
 setblock 7563 65 6581 minecraft:barrel
+setblock 7564 65 6588 minecraft:chest
 item replace block 7564 65 6588 container.1 with zombie:suppressant 1
 item replace block 7564 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7564 65 6588 container.3 with zombie:ammo 8
@@ -3569,6 +3627,7 @@ item replace block 7587 97 6587 container.1 with zombie:tomato_can 2
 item replace block 7587 97 6587 container.2 with zombie:ammo 8
 setblock 7581 65 6581 minecraft:crafting_table
 setblock 7587 65 6581 minecraft:barrel
+setblock 7588 65 6588 minecraft:chest
 item replace block 7588 65 6588 container.1 with zombie:suppressant 1
 item replace block 7588 65 6588 container.2 with zombie:tomato_can 2
 item replace block 7588 65 6588 container.3 with zombie:ammo 8

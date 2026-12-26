@@ -50,6 +50,7 @@ item replace block -533 93 -7557 container.1 with zombie:city_map 1
 item replace block -533 93 -7557 container.2 with zombie:bandage 2
 setblock -539 65 -7563 minecraft:crafting_table
 setblock -533 65 -7563 minecraft:barrel
+setblock -532 65 -7556 minecraft:chest
 item replace block -532 65 -7556 container.1 with zombie:ammo 12
 item replace block -532 65 -7556 container.2 with zombie:city_map 1
 item replace block -532 65 -7556 container.3 with zombie:bandage 2
@@ -98,6 +99,7 @@ item replace block -509 89 -7557 container.1 with zombie:city_map 1
 item replace block -509 89 -7557 container.2 with zombie:bandage 2
 setblock -515 65 -7563 minecraft:crafting_table
 setblock -509 65 -7563 minecraft:barrel
+setblock -508 65 -7556 minecraft:chest
 item replace block -508 65 -7556 container.1 with zombie:ammo 12
 item replace block -508 65 -7556 container.2 with zombie:city_map 1
 item replace block -508 65 -7556 container.3 with zombie:bandage 2
@@ -141,6 +143,7 @@ item replace block -485 85 -7557 container.1 with zombie:city_map 1
 item replace block -485 85 -7557 container.2 with zombie:bandage 2
 setblock -491 65 -7563 minecraft:crafting_table
 setblock -485 65 -7563 minecraft:barrel
+setblock -484 65 -7556 minecraft:chest
 item replace block -484 65 -7556 container.1 with zombie:ammo 12
 item replace block -484 65 -7556 container.2 with zombie:city_map 1
 item replace block -484 65 -7556 container.3 with zombie:bandage 2
@@ -179,6 +182,7 @@ item replace block -461 81 -7557 container.1 with zombie:city_map 1
 item replace block -461 81 -7557 container.2 with zombie:bandage 2
 setblock -467 65 -7563 minecraft:crafting_table
 setblock -461 65 -7563 minecraft:barrel
+setblock -460 65 -7556 minecraft:chest
 item replace block -460 65 -7556 container.1 with zombie:ammo 12
 item replace block -460 65 -7556 container.2 with zombie:city_map 1
 item replace block -460 65 -7556 container.3 with zombie:bandage 2
@@ -232,6 +236,7 @@ item replace block -437 93 -7557 container.1 with zombie:city_map 1
 item replace block -437 93 -7557 container.2 with zombie:bandage 2
 setblock -443 65 -7563 minecraft:crafting_table
 setblock -437 65 -7563 minecraft:barrel
+setblock -436 65 -7556 minecraft:chest
 item replace block -436 65 -7556 container.1 with zombie:ammo 12
 item replace block -436 65 -7556 container.2 with zombie:city_map 1
 item replace block -436 65 -7556 container.3 with zombie:bandage 2
@@ -285,6 +290,7 @@ item replace block -557 93 -7533 container.1 with zombie:city_map 1
 item replace block -557 93 -7533 container.2 with zombie:bandage 2
 setblock -563 65 -7539 minecraft:crafting_table
 setblock -557 65 -7539 minecraft:barrel
+setblock -556 65 -7532 minecraft:chest
 item replace block -556 65 -7532 container.1 with zombie:ammo 12
 item replace block -556 65 -7532 container.2 with zombie:city_map 1
 item replace block -556 65 -7532 container.3 with zombie:bandage 2
@@ -333,6 +339,7 @@ item replace block -533 89 -7533 container.1 with zombie:city_map 1
 item replace block -533 89 -7533 container.2 with zombie:bandage 2
 setblock -539 65 -7539 minecraft:crafting_table
 setblock -533 65 -7539 minecraft:barrel
+setblock -532 65 -7532 minecraft:chest
 item replace block -532 65 -7532 container.1 with zombie:ammo 12
 item replace block -532 65 -7532 container.2 with zombie:city_map 1
 item replace block -532 65 -7532 container.3 with zombie:bandage 2
@@ -376,6 +383,7 @@ item replace block -509 85 -7533 container.1 with zombie:city_map 1
 item replace block -509 85 -7533 container.2 with zombie:bandage 2
 setblock -515 65 -7539 minecraft:crafting_table
 setblock -509 65 -7539 minecraft:barrel
+setblock -508 65 -7532 minecraft:chest
 item replace block -508 65 -7532 container.1 with zombie:ammo 12
 item replace block -508 65 -7532 container.2 with zombie:city_map 1
 item replace block -508 65 -7532 container.3 with zombie:bandage 2
@@ -414,6 +422,7 @@ item replace block -485 81 -7533 container.1 with zombie:city_map 1
 item replace block -485 81 -7533 container.2 with zombie:bandage 2
 setblock -491 65 -7539 minecraft:crafting_table
 setblock -485 65 -7539 minecraft:barrel
+setblock -484 65 -7532 minecraft:chest
 item replace block -484 65 -7532 container.1 with zombie:ammo 12
 item replace block -484 65 -7532 container.2 with zombie:city_map 1
 item replace block -484 65 -7532 container.3 with zombie:bandage 2
@@ -467,6 +476,7 @@ item replace block -461 93 -7533 container.1 with zombie:city_map 1
 item replace block -461 93 -7533 container.2 with zombie:bandage 2
 setblock -467 65 -7539 minecraft:crafting_table
 setblock -461 65 -7539 minecraft:barrel
+setblock -460 65 -7532 minecraft:chest
 item replace block -460 65 -7532 container.1 with zombie:ammo 12
 item replace block -460 65 -7532 container.2 with zombie:city_map 1
 item replace block -460 65 -7532 container.3 with zombie:bandage 2
@@ -515,6 +525,7 @@ item replace block -437 89 -7533 container.1 with zombie:city_map 1
 item replace block -437 89 -7533 container.2 with zombie:bandage 2
 setblock -443 65 -7539 minecraft:crafting_table
 setblock -437 65 -7539 minecraft:barrel
+setblock -436 65 -7532 minecraft:chest
 item replace block -436 65 -7532 container.1 with zombie:ammo 12
 item replace block -436 65 -7532 container.2 with zombie:city_map 1
 item replace block -436 65 -7532 container.3 with zombie:bandage 2
@@ -563,6 +574,7 @@ item replace block -557 89 -7509 container.1 with zombie:city_map 1
 item replace block -557 89 -7509 container.2 with zombie:bandage 2
 setblock -563 65 -7515 minecraft:crafting_table
 setblock -557 65 -7515 minecraft:barrel
+setblock -556 65 -7508 minecraft:chest
 item replace block -556 65 -7508 container.1 with zombie:ammo 12
 item replace block -556 65 -7508 container.2 with zombie:city_map 1
 item replace block -556 65 -7508 container.3 with zombie:bandage 2
@@ -606,6 +618,7 @@ item replace block -533 85 -7509 container.1 with zombie:city_map 1
 item replace block -533 85 -7509 container.2 with zombie:bandage 2
 setblock -539 65 -7515 minecraft:crafting_table
 setblock -533 65 -7515 minecraft:barrel
+setblock -532 65 -7508 minecraft:chest
 item replace block -532 65 -7508 container.1 with zombie:ammo 12
 item replace block -532 65 -7508 container.2 with zombie:city_map 1
 item replace block -532 65 -7508 container.3 with zombie:bandage 2
@@ -654,6 +667,7 @@ item replace block -461 89 -7509 container.1 with zombie:city_map 1
 item replace block -461 89 -7509 container.2 with zombie:bandage 2
 setblock -467 65 -7515 minecraft:crafting_table
 setblock -461 65 -7515 minecraft:barrel
+setblock -460 65 -7508 minecraft:chest
 item replace block -460 65 -7508 container.1 with zombie:ammo 12
 item replace block -460 65 -7508 container.2 with zombie:city_map 1
 item replace block -460 65 -7508 container.3 with zombie:bandage 2
@@ -697,6 +711,7 @@ item replace block -437 85 -7509 container.1 with zombie:city_map 1
 item replace block -437 85 -7509 container.2 with zombie:bandage 2
 setblock -443 65 -7515 minecraft:crafting_table
 setblock -437 65 -7515 minecraft:barrel
+setblock -436 65 -7508 minecraft:chest
 item replace block -436 65 -7508 container.1 with zombie:ammo 12
 item replace block -436 65 -7508 container.2 with zombie:city_map 1
 item replace block -436 65 -7508 container.3 with zombie:bandage 2
@@ -740,6 +755,7 @@ item replace block -557 85 -7485 container.1 with zombie:city_map 1
 item replace block -557 85 -7485 container.2 with zombie:bandage 2
 setblock -563 65 -7491 minecraft:crafting_table
 setblock -557 65 -7491 minecraft:barrel
+setblock -556 65 -7484 minecraft:chest
 item replace block -556 65 -7484 container.1 with zombie:ammo 12
 item replace block -556 65 -7484 container.2 with zombie:city_map 1
 item replace block -556 65 -7484 container.3 with zombie:bandage 2
@@ -778,6 +794,7 @@ item replace block -533 81 -7485 container.1 with zombie:city_map 1
 item replace block -533 81 -7485 container.2 with zombie:bandage 2
 setblock -539 65 -7491 minecraft:crafting_table
 setblock -533 65 -7491 minecraft:barrel
+setblock -532 65 -7484 minecraft:chest
 item replace block -532 65 -7484 container.1 with zombie:ammo 12
 item replace block -532 65 -7484 container.2 with zombie:city_map 1
 item replace block -532 65 -7484 container.3 with zombie:bandage 2
@@ -821,6 +838,7 @@ item replace block -461 85 -7485 container.1 with zombie:city_map 1
 item replace block -461 85 -7485 container.2 with zombie:bandage 2
 setblock -467 65 -7491 minecraft:crafting_table
 setblock -461 65 -7491 minecraft:barrel
+setblock -460 65 -7484 minecraft:chest
 item replace block -460 65 -7484 container.1 with zombie:ammo 12
 item replace block -460 65 -7484 container.2 with zombie:city_map 1
 item replace block -460 65 -7484 container.3 with zombie:bandage 2
@@ -859,6 +877,7 @@ item replace block -437 81 -7485 container.1 with zombie:city_map 1
 item replace block -437 81 -7485 container.2 with zombie:bandage 2
 setblock -443 65 -7491 minecraft:crafting_table
 setblock -437 65 -7491 minecraft:barrel
+setblock -436 65 -7484 minecraft:chest
 item replace block -436 65 -7484 container.1 with zombie:ammo 12
 item replace block -436 65 -7484 container.2 with zombie:city_map 1
 item replace block -436 65 -7484 container.3 with zombie:bandage 2
@@ -897,6 +916,7 @@ item replace block -557 81 -7461 container.1 with zombie:city_map 1
 item replace block -557 81 -7461 container.2 with zombie:bandage 2
 setblock -563 65 -7467 minecraft:crafting_table
 setblock -557 65 -7467 minecraft:barrel
+setblock -556 65 -7460 minecraft:chest
 item replace block -556 65 -7460 container.1 with zombie:ammo 12
 item replace block -556 65 -7460 container.2 with zombie:city_map 1
 item replace block -556 65 -7460 container.3 with zombie:bandage 2
@@ -950,6 +970,7 @@ item replace block -533 93 -7461 container.1 with zombie:city_map 1
 item replace block -533 93 -7461 container.2 with zombie:bandage 2
 setblock -539 65 -7467 minecraft:crafting_table
 setblock -533 65 -7467 minecraft:barrel
+setblock -532 65 -7460 minecraft:chest
 item replace block -532 65 -7460 container.1 with zombie:ammo 12
 item replace block -532 65 -7460 container.2 with zombie:city_map 1
 item replace block -532 65 -7460 container.3 with zombie:bandage 2
@@ -998,6 +1019,7 @@ item replace block -509 89 -7461 container.1 with zombie:city_map 1
 item replace block -509 89 -7461 container.2 with zombie:bandage 2
 setblock -515 65 -7467 minecraft:crafting_table
 setblock -509 65 -7467 minecraft:barrel
+setblock -508 65 -7460 minecraft:chest
 item replace block -508 65 -7460 container.1 with zombie:ammo 12
 item replace block -508 65 -7460 container.2 with zombie:city_map 1
 item replace block -508 65 -7460 container.3 with zombie:bandage 2
@@ -1041,6 +1063,7 @@ item replace block -485 85 -7461 container.1 with zombie:city_map 1
 item replace block -485 85 -7461 container.2 with zombie:bandage 2
 setblock -491 65 -7467 minecraft:crafting_table
 setblock -485 65 -7467 minecraft:barrel
+setblock -484 65 -7460 minecraft:chest
 item replace block -484 65 -7460 container.1 with zombie:ammo 12
 item replace block -484 65 -7460 container.2 with zombie:city_map 1
 item replace block -484 65 -7460 container.3 with zombie:bandage 2
@@ -1079,6 +1102,7 @@ item replace block -461 81 -7461 container.1 with zombie:city_map 1
 item replace block -461 81 -7461 container.2 with zombie:bandage 2
 setblock -467 65 -7467 minecraft:crafting_table
 setblock -461 65 -7467 minecraft:barrel
+setblock -460 65 -7460 minecraft:chest
 item replace block -460 65 -7460 container.1 with zombie:ammo 12
 item replace block -460 65 -7460 container.2 with zombie:city_map 1
 item replace block -460 65 -7460 container.3 with zombie:bandage 2
@@ -1132,6 +1156,7 @@ item replace block -437 93 -7461 container.1 with zombie:city_map 1
 item replace block -437 93 -7461 container.2 with zombie:bandage 2
 setblock -443 65 -7467 minecraft:crafting_table
 setblock -437 65 -7467 minecraft:barrel
+setblock -436 65 -7460 minecraft:chest
 item replace block -436 65 -7460 container.1 with zombie:ammo 12
 item replace block -436 65 -7460 container.2 with zombie:city_map 1
 item replace block -436 65 -7460 container.3 with zombie:bandage 2
@@ -1185,6 +1210,7 @@ item replace block -557 93 -7437 container.1 with zombie:city_map 1
 item replace block -557 93 -7437 container.2 with zombie:bandage 2
 setblock -563 65 -7443 minecraft:crafting_table
 setblock -557 65 -7443 minecraft:barrel
+setblock -556 65 -7436 minecraft:chest
 item replace block -556 65 -7436 container.1 with zombie:ammo 12
 item replace block -556 65 -7436 container.2 with zombie:city_map 1
 item replace block -556 65 -7436 container.3 with zombie:bandage 2
@@ -1233,6 +1259,7 @@ item replace block -533 89 -7437 container.1 with zombie:city_map 1
 item replace block -533 89 -7437 container.2 with zombie:bandage 2
 setblock -539 65 -7443 minecraft:crafting_table
 setblock -533 65 -7443 minecraft:barrel
+setblock -532 65 -7436 minecraft:chest
 item replace block -532 65 -7436 container.1 with zombie:ammo 12
 item replace block -532 65 -7436 container.2 with zombie:city_map 1
 item replace block -532 65 -7436 container.3 with zombie:bandage 2
@@ -1276,6 +1303,7 @@ item replace block -509 85 -7437 container.1 with zombie:city_map 1
 item replace block -509 85 -7437 container.2 with zombie:bandage 2
 setblock -515 65 -7443 minecraft:crafting_table
 setblock -509 65 -7443 minecraft:barrel
+setblock -508 65 -7436 minecraft:chest
 item replace block -508 65 -7436 container.1 with zombie:ammo 12
 item replace block -508 65 -7436 container.2 with zombie:city_map 1
 item replace block -508 65 -7436 container.3 with zombie:bandage 2
@@ -1314,6 +1342,7 @@ item replace block -485 81 -7437 container.1 with zombie:city_map 1
 item replace block -485 81 -7437 container.2 with zombie:bandage 2
 setblock -491 65 -7443 minecraft:crafting_table
 setblock -485 65 -7443 minecraft:barrel
+setblock -484 65 -7436 minecraft:chest
 item replace block -484 65 -7436 container.1 with zombie:ammo 12
 item replace block -484 65 -7436 container.2 with zombie:city_map 1
 item replace block -484 65 -7436 container.3 with zombie:bandage 2
@@ -1367,6 +1396,7 @@ item replace block -461 93 -7437 container.1 with zombie:city_map 1
 item replace block -461 93 -7437 container.2 with zombie:bandage 2
 setblock -467 65 -7443 minecraft:crafting_table
 setblock -461 65 -7443 minecraft:barrel
+setblock -460 65 -7436 minecraft:chest
 item replace block -460 65 -7436 container.1 with zombie:ammo 12
 item replace block -460 65 -7436 container.2 with zombie:city_map 1
 item replace block -460 65 -7436 container.3 with zombie:bandage 2
@@ -1415,6 +1445,7 @@ item replace block -437 89 -7437 container.1 with zombie:city_map 1
 item replace block -437 89 -7437 container.2 with zombie:bandage 2
 setblock -443 65 -7443 minecraft:crafting_table
 setblock -437 65 -7443 minecraft:barrel
+setblock -436 65 -7436 minecraft:chest
 item replace block -436 65 -7436 container.1 with zombie:ammo 12
 item replace block -436 65 -7436 container.2 with zombie:city_map 1
 item replace block -436 65 -7436 container.3 with zombie:bandage 2

@@ -70,6 +70,7 @@ item replace block -57 109 -81 container.1 with zombie:city_map 1
 item replace block -57 109 -81 container.2 with minecraft:iron_ingot 4
 setblock -63 65 -87 minecraft:crafting_table
 setblock -57 65 -87 minecraft:barrel
+setblock -56 65 -80 minecraft:chest
 item replace block -56 65 -80 container.1 with zombie:ammo 16
 item replace block -56 65 -80 container.2 with zombie:city_map 1
 item replace block -56 65 -80 container.3 with minecraft:iron_ingot 4
@@ -138,6 +139,7 @@ item replace block -33 105 -81 container.1 with zombie:city_map 1
 item replace block -33 105 -81 container.2 with minecraft:iron_ingot 4
 setblock -39 65 -87 minecraft:crafting_table
 setblock -33 65 -87 minecraft:barrel
+setblock -32 65 -80 minecraft:chest
 item replace block -32 65 -80 container.1 with zombie:ammo 16
 item replace block -32 65 -80 container.2 with zombie:city_map 1
 item replace block -32 65 -80 container.3 with minecraft:iron_ingot 4
@@ -201,6 +203,7 @@ item replace block -9 101 -81 container.1 with zombie:city_map 1
 item replace block -9 101 -81 container.2 with minecraft:iron_ingot 4
 setblock -15 65 -87 minecraft:crafting_table
 setblock -9 65 -87 minecraft:barrel
+setblock -8 65 -80 minecraft:chest
 item replace block -8 65 -80 container.1 with zombie:ammo 16
 item replace block -8 65 -80 container.2 with zombie:city_map 1
 item replace block -8 65 -80 container.3 with minecraft:iron_ingot 4
@@ -259,6 +262,7 @@ item replace block 15 97 -81 container.1 with zombie:city_map 1
 item replace block 15 97 -81 container.2 with minecraft:iron_ingot 4
 setblock 9 65 -87 minecraft:crafting_table
 setblock 15 65 -87 minecraft:barrel
+setblock 16 65 -80 minecraft:chest
 item replace block 16 65 -80 container.1 with zombie:ammo 16
 item replace block 16 65 -80 container.2 with zombie:city_map 1
 item replace block 16 65 -80 container.3 with minecraft:iron_ingot 4
@@ -332,6 +336,7 @@ item replace block 39 109 -81 container.1 with zombie:city_map 1
 item replace block 39 109 -81 container.2 with minecraft:iron_ingot 4
 setblock 33 65 -87 minecraft:crafting_table
 setblock 39 65 -87 minecraft:barrel
+setblock 40 65 -80 minecraft:chest
 item replace block 40 65 -80 container.1 with zombie:ammo 16
 item replace block 40 65 -80 container.2 with zombie:city_map 1
 item replace block 40 65 -80 container.3 with minecraft:iron_ingot 4
@@ -400,6 +405,7 @@ item replace block 63 105 -81 container.1 with zombie:city_map 1
 item replace block 63 105 -81 container.2 with minecraft:iron_ingot 4
 setblock 57 65 -87 minecraft:crafting_table
 setblock 63 65 -87 minecraft:barrel
+setblock 64 65 -80 minecraft:chest
 item replace block 64 65 -80 container.1 with zombie:ammo 16
 item replace block 64 65 -80 container.2 with zombie:city_map 1
 item replace block 64 65 -80 container.3 with minecraft:iron_ingot 4
@@ -463,6 +469,7 @@ item replace block 87 101 -81 container.1 with zombie:city_map 1
 item replace block 87 101 -81 container.2 with minecraft:iron_ingot 4
 setblock 81 65 -87 minecraft:crafting_table
 setblock 87 65 -87 minecraft:barrel
+setblock 88 65 -80 minecraft:chest
 item replace block 88 65 -80 container.1 with zombie:ammo 16
 item replace block 88 65 -80 container.2 with zombie:city_map 1
 item replace block 88 65 -80 container.3 with minecraft:iron_ingot 4
@@ -536,6 +543,7 @@ item replace block -81 109 -57 container.1 with zombie:city_map 1
 item replace block -81 109 -57 container.2 with minecraft:iron_ingot 4
 setblock -87 65 -63 minecraft:crafting_table
 setblock -81 65 -63 minecraft:barrel
+setblock -80 65 -56 minecraft:chest
 item replace block -80 65 -56 container.1 with zombie:ammo 16
 item replace block -80 65 -56 container.2 with zombie:city_map 1
 item replace block -80 65 -56 container.3 with minecraft:iron_ingot 4
@@ -604,6 +612,7 @@ item replace block -57 105 -57 container.1 with zombie:city_map 1
 item replace block -57 105 -57 container.2 with minecraft:iron_ingot 4
 setblock -63 65 -63 minecraft:crafting_table
 setblock -57 65 -63 minecraft:barrel
+setblock -56 65 -56 minecraft:chest
 item replace block -56 65 -56 container.1 with zombie:ammo 16
 item replace block -56 65 -56 container.2 with zombie:city_map 1
 item replace block -56 65 -56 container.3 with minecraft:iron_ingot 4
@@ -667,6 +676,7 @@ item replace block -33 101 -57 container.1 with zombie:city_map 1
 item replace block -33 101 -57 container.2 with minecraft:iron_ingot 4
 setblock -39 65 -63 minecraft:crafting_table
 setblock -33 65 -63 minecraft:barrel
+setblock -32 65 -56 minecraft:chest
 item replace block -32 65 -56 container.1 with zombie:ammo 16
 item replace block -32 65 -56 container.2 with zombie:city_map 1
 item replace block -32 65 -56 container.3 with minecraft:iron_ingot 4
@@ -725,6 +735,7 @@ item replace block -9 97 -57 container.1 with zombie:city_map 1
 item replace block -9 97 -57 container.2 with minecraft:iron_ingot 4
 setblock -15 65 -63 minecraft:crafting_table
 setblock -9 65 -63 minecraft:barrel
+setblock -8 65 -56 minecraft:chest
 item replace block -8 65 -56 container.1 with zombie:ammo 16
 item replace block -8 65 -56 container.2 with zombie:city_map 1
 item replace block -8 65 -56 container.3 with minecraft:iron_ingot 4
@@ -798,6 +809,7 @@ item replace block 15 109 -57 container.1 with zombie:city_map 1
 item replace block 15 109 -57 container.2 with minecraft:iron_ingot 4
 setblock 9 65 -63 minecraft:crafting_table
 setblock 15 65 -63 minecraft:barrel
+setblock 16 65 -56 minecraft:chest
 item replace block 16 65 -56 container.1 with zombie:ammo 16
 item replace block 16 65 -56 container.2 with zombie:city_map 1
 item replace block 16 65 -56 container.3 with minecraft:iron_ingot 4
@@ -866,6 +878,7 @@ item replace block 39 105 -57 container.1 with zombie:city_map 1
 item replace block 39 105 -57 container.2 with minecraft:iron_ingot 4
 setblock 33 65 -63 minecraft:crafting_table
 setblock 39 65 -63 minecraft:barrel
+setblock 40 65 -56 minecraft:chest
 item replace block 40 65 -56 container.1 with zombie:ammo 16
 item replace block 40 65 -56 container.2 with zombie:city_map 1
 item replace block 40 65 -56 container.3 with minecraft:iron_ingot 4
@@ -929,6 +942,7 @@ item replace block 63 101 -57 container.1 with zombie:city_map 1
 item replace block 63 101 -57 container.2 with minecraft:iron_ingot 4
 setblock 57 65 -63 minecraft:crafting_table
 setblock 63 65 -63 minecraft:barrel
+setblock 64 65 -56 minecraft:chest
 item replace block 64 65 -56 container.1 with zombie:ammo 16
 item replace block 64 65 -56 container.2 with zombie:city_map 1
 item replace block 64 65 -56 container.3 with minecraft:iron_ingot 4
@@ -987,6 +1001,7 @@ item replace block 87 97 -57 container.1 with zombie:city_map 1
 item replace block 87 97 -57 container.2 with minecraft:iron_ingot 4
 setblock 81 65 -63 minecraft:crafting_table
 setblock 87 65 -63 minecraft:barrel
+setblock 88 65 -56 minecraft:chest
 item replace block 88 65 -56 container.1 with zombie:ammo 16
 item replace block 88 65 -56 container.2 with zombie:city_map 1
 item replace block 88 65 -56 container.3 with minecraft:iron_ingot 4
@@ -1055,6 +1070,7 @@ item replace block -81 105 -33 container.1 with zombie:city_map 1
 item replace block -81 105 -33 container.2 with minecraft:iron_ingot 4
 setblock -87 65 -39 minecraft:crafting_table
 setblock -81 65 -39 minecraft:barrel
+setblock -80 65 -32 minecraft:chest
 item replace block -80 65 -32 container.1 with zombie:ammo 16
 item replace block -80 65 -32 container.2 with zombie:city_map 1
 item replace block -80 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1118,6 +1134,7 @@ item replace block -57 101 -33 container.1 with zombie:city_map 1
 item replace block -57 101 -33 container.2 with minecraft:iron_ingot 4
 setblock -63 65 -39 minecraft:crafting_table
 setblock -57 65 -39 minecraft:barrel
+setblock -56 65 -32 minecraft:chest
 item replace block -56 65 -32 container.1 with zombie:ammo 16
 item replace block -56 65 -32 container.2 with zombie:city_map 1
 item replace block -56 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1176,6 +1193,7 @@ item replace block -33 97 -33 container.1 with zombie:city_map 1
 item replace block -33 97 -33 container.2 with minecraft:iron_ingot 4
 setblock -39 65 -39 minecraft:crafting_table
 setblock -33 65 -39 minecraft:barrel
+setblock -32 65 -32 minecraft:chest
 item replace block -32 65 -32 container.1 with zombie:ammo 16
 item replace block -32 65 -32 container.2 with zombie:city_map 1
 item replace block -32 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1249,6 +1267,7 @@ item replace block -9 109 -33 container.1 with zombie:city_map 1
 item replace block -9 109 -33 container.2 with minecraft:iron_ingot 4
 setblock -15 65 -39 minecraft:crafting_table
 setblock -9 65 -39 minecraft:barrel
+setblock -8 65 -32 minecraft:chest
 item replace block -8 65 -32 container.1 with zombie:ammo 16
 item replace block -8 65 -32 container.2 with zombie:city_map 1
 item replace block -8 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1317,6 +1336,7 @@ item replace block 15 105 -33 container.1 with zombie:city_map 1
 item replace block 15 105 -33 container.2 with minecraft:iron_ingot 4
 setblock 9 65 -39 minecraft:crafting_table
 setblock 15 65 -39 minecraft:barrel
+setblock 16 65 -32 minecraft:chest
 item replace block 16 65 -32 container.1 with zombie:ammo 16
 item replace block 16 65 -32 container.2 with zombie:city_map 1
 item replace block 16 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1380,6 +1400,7 @@ item replace block 39 101 -33 container.1 with zombie:city_map 1
 item replace block 39 101 -33 container.2 with minecraft:iron_ingot 4
 setblock 33 65 -39 minecraft:crafting_table
 setblock 39 65 -39 minecraft:barrel
+setblock 40 65 -32 minecraft:chest
 item replace block 40 65 -32 container.1 with zombie:ammo 16
 item replace block 40 65 -32 container.2 with zombie:city_map 1
 item replace block 40 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1438,6 +1459,7 @@ item replace block 63 97 -33 container.1 with zombie:city_map 1
 item replace block 63 97 -33 container.2 with minecraft:iron_ingot 4
 setblock 57 65 -39 minecraft:crafting_table
 setblock 63 65 -39 minecraft:barrel
+setblock 64 65 -32 minecraft:chest
 item replace block 64 65 -32 container.1 with zombie:ammo 16
 item replace block 64 65 -32 container.2 with zombie:city_map 1
 item replace block 64 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1511,6 +1533,7 @@ item replace block 87 109 -33 container.1 with zombie:city_map 1
 item replace block 87 109 -33 container.2 with minecraft:iron_ingot 4
 setblock 81 65 -39 minecraft:crafting_table
 setblock 87 65 -39 minecraft:barrel
+setblock 88 65 -32 minecraft:chest
 item replace block 88 65 -32 container.1 with zombie:ammo 16
 item replace block 88 65 -32 container.2 with zombie:city_map 1
 item replace block 88 65 -32 container.3 with minecraft:iron_ingot 4
@@ -1574,6 +1597,7 @@ item replace block -81 101 -9 container.1 with zombie:city_map 1
 item replace block -81 101 -9 container.2 with minecraft:iron_ingot 4
 setblock -87 65 -15 minecraft:crafting_table
 setblock -81 65 -15 minecraft:barrel
+setblock -80 65 -8 minecraft:chest
 item replace block -80 65 -8 container.1 with zombie:ammo 16
 item replace block -80 65 -8 container.2 with zombie:city_map 1
 item replace block -80 65 -8 container.3 with minecraft:iron_ingot 4
@@ -1632,6 +1656,7 @@ item replace block -57 97 -9 container.1 with zombie:city_map 1
 item replace block -57 97 -9 container.2 with minecraft:iron_ingot 4
 setblock -63 65 -15 minecraft:crafting_table
 setblock -57 65 -15 minecraft:barrel
+setblock -56 65 -8 minecraft:chest
 item replace block -56 65 -8 container.1 with zombie:ammo 16
 item replace block -56 65 -8 container.2 with zombie:city_map 1
 item replace block -56 65 -8 container.3 with minecraft:iron_ingot 4
@@ -1705,6 +1730,7 @@ item replace block -33 109 -9 container.1 with zombie:city_map 1
 item replace block -33 109 -9 container.2 with minecraft:iron_ingot 4
 setblock -39 65 -15 minecraft:crafting_table
 setblock -33 65 -15 minecraft:barrel
+setblock -32 65 -8 minecraft:chest
 item replace block -32 65 -8 container.1 with zombie:ammo 16
 item replace block -32 65 -8 container.2 with zombie:city_map 1
 item replace block -32 65 -8 container.3 with minecraft:iron_ingot 4
@@ -1763,6 +1789,7 @@ item replace block 39 97 -9 container.1 with zombie:city_map 1
 item replace block 39 97 -9 container.2 with minecraft:iron_ingot 4
 setblock 33 65 -15 minecraft:crafting_table
 setblock 39 65 -15 minecraft:barrel
+setblock 40 65 -8 minecraft:chest
 item replace block 40 65 -8 container.1 with zombie:ammo 16
 item replace block 40 65 -8 container.2 with zombie:city_map 1
 item replace block 40 65 -8 container.3 with minecraft:iron_ingot 4
@@ -1836,6 +1863,7 @@ item replace block 63 109 -9 container.1 with zombie:city_map 1
 item replace block 63 109 -9 container.2 with minecraft:iron_ingot 4
 setblock 57 65 -15 minecraft:crafting_table
 setblock 63 65 -15 minecraft:barrel
+setblock 64 65 -8 minecraft:chest
 item replace block 64 65 -8 container.1 with zombie:ammo 16
 item replace block 64 65 -8 container.2 with zombie:city_map 1
 item replace block 64 65 -8 container.3 with minecraft:iron_ingot 4
@@ -1904,6 +1932,7 @@ item replace block 87 105 -9 container.1 with zombie:city_map 1
 item replace block 87 105 -9 container.2 with minecraft:iron_ingot 4
 setblock 81 65 -15 minecraft:crafting_table
 setblock 87 65 -15 minecraft:barrel
+setblock 88 65 -8 minecraft:chest
 item replace block 88 65 -8 container.1 with zombie:ammo 16
 item replace block 88 65 -8 container.2 with zombie:city_map 1
 item replace block 88 65 -8 container.3 with minecraft:iron_ingot 4
@@ -1962,6 +1991,7 @@ item replace block -81 97 15 container.1 with zombie:city_map 1
 item replace block -81 97 15 container.2 with minecraft:iron_ingot 4
 setblock -87 65 9 minecraft:crafting_table
 setblock -81 65 9 minecraft:barrel
+setblock -80 65 16 minecraft:chest
 item replace block -80 65 16 container.1 with zombie:ammo 16
 item replace block -80 65 16 container.2 with zombie:city_map 1
 item replace block -80 65 16 container.3 with minecraft:iron_ingot 4
@@ -2035,6 +2065,7 @@ item replace block -57 109 15 container.1 with zombie:city_map 1
 item replace block -57 109 15 container.2 with minecraft:iron_ingot 4
 setblock -63 65 9 minecraft:crafting_table
 setblock -57 65 9 minecraft:barrel
+setblock -56 65 16 minecraft:chest
 item replace block -56 65 16 container.1 with zombie:ammo 16
 item replace block -56 65 16 container.2 with zombie:city_map 1
 item replace block -56 65 16 container.3 with minecraft:iron_ingot 4
@@ -2103,6 +2134,7 @@ item replace block -33 105 15 container.1 with zombie:city_map 1
 item replace block -33 105 15 container.2 with minecraft:iron_ingot 4
 setblock -39 65 9 minecraft:crafting_table
 setblock -33 65 9 minecraft:barrel
+setblock -32 65 16 minecraft:chest
 item replace block -32 65 16 container.1 with zombie:ammo 16
 item replace block -32 65 16 container.2 with zombie:city_map 1
 item replace block -32 65 16 container.3 with minecraft:iron_ingot 4
@@ -2176,6 +2208,7 @@ item replace block 39 109 15 container.1 with zombie:city_map 1
 item replace block 39 109 15 container.2 with minecraft:iron_ingot 4
 setblock 33 65 9 minecraft:crafting_table
 setblock 39 65 9 minecraft:barrel
+setblock 40 65 16 minecraft:chest
 item replace block 40 65 16 container.1 with zombie:ammo 16
 item replace block 40 65 16 container.2 with zombie:city_map 1
 item replace block 40 65 16 container.3 with minecraft:iron_ingot 4
@@ -2244,6 +2277,7 @@ item replace block 63 105 15 container.1 with zombie:city_map 1
 item replace block 63 105 15 container.2 with minecraft:iron_ingot 4
 setblock 57 65 9 minecraft:crafting_table
 setblock 63 65 9 minecraft:barrel
+setblock 64 65 16 minecraft:chest
 item replace block 64 65 16 container.1 with zombie:ammo 16
 item replace block 64 65 16 container.2 with zombie:city_map 1
 item replace block 64 65 16 container.3 with minecraft:iron_ingot 4
@@ -2307,6 +2341,7 @@ item replace block 87 101 15 container.1 with zombie:city_map 1
 item replace block 87 101 15 container.2 with minecraft:iron_ingot 4
 setblock 81 65 9 minecraft:crafting_table
 setblock 87 65 9 minecraft:barrel
+setblock 88 65 16 minecraft:chest
 item replace block 88 65 16 container.1 with zombie:ammo 16
 item replace block 88 65 16 container.2 with zombie:city_map 1
 item replace block 88 65 16 container.3 with minecraft:iron_ingot 4
@@ -2380,6 +2415,7 @@ item replace block -81 109 39 container.1 with zombie:city_map 1
 item replace block -81 109 39 container.2 with minecraft:iron_ingot 4
 setblock -87 65 33 minecraft:crafting_table
 setblock -81 65 33 minecraft:barrel
+setblock -80 65 40 minecraft:chest
 item replace block -80 65 40 container.1 with zombie:ammo 16
 item replace block -80 65 40 container.2 with zombie:city_map 1
 item replace block -80 65 40 container.3 with minecraft:iron_ingot 4
@@ -2448,6 +2484,7 @@ item replace block -57 105 39 container.1 with zombie:city_map 1
 item replace block -57 105 39 container.2 with minecraft:iron_ingot 4
 setblock -63 65 33 minecraft:crafting_table
 setblock -57 65 33 minecraft:barrel
+setblock -56 65 40 minecraft:chest
 item replace block -56 65 40 container.1 with zombie:ammo 16
 item replace block -56 65 40 container.2 with zombie:city_map 1
 item replace block -56 65 40 container.3 with minecraft:iron_ingot 4
@@ -2511,6 +2548,7 @@ item replace block -33 101 39 container.1 with zombie:city_map 1
 item replace block -33 101 39 container.2 with minecraft:iron_ingot 4
 setblock -39 65 33 minecraft:crafting_table
 setblock -33 65 33 minecraft:barrel
+setblock -32 65 40 minecraft:chest
 item replace block -32 65 40 container.1 with zombie:ammo 16
 item replace block -32 65 40 container.2 with zombie:city_map 1
 item replace block -32 65 40 container.3 with minecraft:iron_ingot 4
@@ -2569,6 +2607,7 @@ item replace block -9 97 39 container.1 with zombie:city_map 1
 item replace block -9 97 39 container.2 with minecraft:iron_ingot 4
 setblock -15 65 33 minecraft:crafting_table
 setblock -9 65 33 minecraft:barrel
+setblock -8 65 40 minecraft:chest
 item replace block -8 65 40 container.1 with zombie:ammo 16
 item replace block -8 65 40 container.2 with zombie:city_map 1
 item replace block -8 65 40 container.3 with minecraft:iron_ingot 4
@@ -2642,6 +2681,7 @@ item replace block 15 109 39 container.1 with zombie:city_map 1
 item replace block 15 109 39 container.2 with minecraft:iron_ingot 4
 setblock 9 65 33 minecraft:crafting_table
 setblock 15 65 33 minecraft:barrel
+setblock 16 65 40 minecraft:chest
 item replace block 16 65 40 container.1 with zombie:ammo 16
 item replace block 16 65 40 container.2 with zombie:city_map 1
 item replace block 16 65 40 container.3 with minecraft:iron_ingot 4
@@ -2710,6 +2750,7 @@ item replace block 39 105 39 container.1 with zombie:city_map 1
 item replace block 39 105 39 container.2 with minecraft:iron_ingot 4
 setblock 33 65 33 minecraft:crafting_table
 setblock 39 65 33 minecraft:barrel
+setblock 40 65 40 minecraft:chest
 item replace block 40 65 40 container.1 with zombie:ammo 16
 item replace block 40 65 40 container.2 with zombie:city_map 1
 item replace block 40 65 40 container.3 with minecraft:iron_ingot 4
@@ -2773,6 +2814,7 @@ item replace block 63 101 39 container.1 with zombie:city_map 1
 item replace block 63 101 39 container.2 with minecraft:iron_ingot 4
 setblock 57 65 33 minecraft:crafting_table
 setblock 63 65 33 minecraft:barrel
+setblock 64 65 40 minecraft:chest
 item replace block 64 65 40 container.1 with zombie:ammo 16
 item replace block 64 65 40 container.2 with zombie:city_map 1
 item replace block 64 65 40 container.3 with minecraft:iron_ingot 4
@@ -2831,6 +2873,7 @@ item replace block 87 97 39 container.1 with zombie:city_map 1
 item replace block 87 97 39 container.2 with minecraft:iron_ingot 4
 setblock 81 65 33 minecraft:crafting_table
 setblock 87 65 33 minecraft:barrel
+setblock 88 65 40 minecraft:chest
 item replace block 88 65 40 container.1 with zombie:ammo 16
 item replace block 88 65 40 container.2 with zombie:city_map 1
 item replace block 88 65 40 container.3 with minecraft:iron_ingot 4
@@ -2899,6 +2942,7 @@ item replace block -81 105 63 container.1 with zombie:city_map 1
 item replace block -81 105 63 container.2 with minecraft:iron_ingot 4
 setblock -87 65 57 minecraft:crafting_table
 setblock -81 65 57 minecraft:barrel
+setblock -80 65 64 minecraft:chest
 item replace block -80 65 64 container.1 with zombie:ammo 16
 item replace block -80 65 64 container.2 with zombie:city_map 1
 item replace block -80 65 64 container.3 with minecraft:iron_ingot 4
@@ -2962,6 +3006,7 @@ item replace block -57 101 63 container.1 with zombie:city_map 1
 item replace block -57 101 63 container.2 with minecraft:iron_ingot 4
 setblock -63 65 57 minecraft:crafting_table
 setblock -57 65 57 minecraft:barrel
+setblock -56 65 64 minecraft:chest
 item replace block -56 65 64 container.1 with zombie:ammo 16
 item replace block -56 65 64 container.2 with zombie:city_map 1
 item replace block -56 65 64 container.3 with minecraft:iron_ingot 4
@@ -3020,6 +3065,7 @@ item replace block -33 97 63 container.1 with zombie:city_map 1
 item replace block -33 97 63 container.2 with minecraft:iron_ingot 4
 setblock -39 65 57 minecraft:crafting_table
 setblock -33 65 57 minecraft:barrel
+setblock -32 65 64 minecraft:chest
 item replace block -32 65 64 container.1 with zombie:ammo 16
 item replace block -32 65 64 container.2 with zombie:city_map 1
 item replace block -32 65 64 container.3 with minecraft:iron_ingot 4
@@ -3093,6 +3139,7 @@ item replace block -9 109 63 container.1 with zombie:city_map 1
 item replace block -9 109 63 container.2 with minecraft:iron_ingot 4
 setblock -15 65 57 minecraft:crafting_table
 setblock -9 65 57 minecraft:barrel
+setblock -8 65 64 minecraft:chest
 item replace block -8 65 64 container.1 with zombie:ammo 16
 item replace block -8 65 64 container.2 with zombie:city_map 1
 item replace block -8 65 64 container.3 with minecraft:iron_ingot 4
@@ -3161,6 +3208,7 @@ item replace block 15 105 63 container.1 with zombie:city_map 1
 item replace block 15 105 63 container.2 with minecraft:iron_ingot 4
 setblock 9 65 57 minecraft:crafting_table
 setblock 15 65 57 minecraft:barrel
+setblock 16 65 64 minecraft:chest
 item replace block 16 65 64 container.1 with zombie:ammo 16
 item replace block 16 65 64 container.2 with zombie:city_map 1
 item replace block 16 65 64 container.3 with minecraft:iron_ingot 4
@@ -3224,6 +3272,7 @@ item replace block 39 101 63 container.1 with zombie:city_map 1
 item replace block 39 101 63 container.2 with minecraft:iron_ingot 4
 setblock 33 65 57 minecraft:crafting_table
 setblock 39 65 57 minecraft:barrel
+setblock 40 65 64 minecraft:chest
 item replace block 40 65 64 container.1 with zombie:ammo 16
 item replace block 40 65 64 container.2 with zombie:city_map 1
 item replace block 40 65 64 container.3 with minecraft:iron_ingot 4
@@ -3282,6 +3331,7 @@ item replace block 63 97 63 container.1 with zombie:city_map 1
 item replace block 63 97 63 container.2 with minecraft:iron_ingot 4
 setblock 57 65 57 minecraft:crafting_table
 setblock 63 65 57 minecraft:barrel
+setblock 64 65 64 minecraft:chest
 item replace block 64 65 64 container.1 with zombie:ammo 16
 item replace block 64 65 64 container.2 with zombie:city_map 1
 item replace block 64 65 64 container.3 with minecraft:iron_ingot 4
@@ -3355,6 +3405,7 @@ item replace block 87 109 63 container.1 with zombie:city_map 1
 item replace block 87 109 63 container.2 with minecraft:iron_ingot 4
 setblock 81 65 57 minecraft:crafting_table
 setblock 87 65 57 minecraft:barrel
+setblock 88 65 64 minecraft:chest
 item replace block 88 65 64 container.1 with zombie:ammo 16
 item replace block 88 65 64 container.2 with zombie:city_map 1
 item replace block 88 65 64 container.3 with minecraft:iron_ingot 4
@@ -3418,6 +3469,7 @@ item replace block -81 101 87 container.1 with zombie:city_map 1
 item replace block -81 101 87 container.2 with minecraft:iron_ingot 4
 setblock -87 65 81 minecraft:crafting_table
 setblock -81 65 81 minecraft:barrel
+setblock -80 65 88 minecraft:chest
 item replace block -80 65 88 container.1 with zombie:ammo 16
 item replace block -80 65 88 container.2 with zombie:city_map 1
 item replace block -80 65 88 container.3 with minecraft:iron_ingot 4
@@ -3476,6 +3528,7 @@ item replace block -57 97 87 container.1 with zombie:city_map 1
 item replace block -57 97 87 container.2 with minecraft:iron_ingot 4
 setblock -63 65 81 minecraft:crafting_table
 setblock -57 65 81 minecraft:barrel
+setblock -56 65 88 minecraft:chest
 item replace block -56 65 88 container.1 with zombie:ammo 16
 item replace block -56 65 88 container.2 with zombie:city_map 1
 item replace block -56 65 88 container.3 with minecraft:iron_ingot 4
@@ -3549,6 +3602,7 @@ item replace block -33 109 87 container.1 with zombie:city_map 1
 item replace block -33 109 87 container.2 with minecraft:iron_ingot 4
 setblock -39 65 81 minecraft:crafting_table
 setblock -33 65 81 minecraft:barrel
+setblock -32 65 88 minecraft:chest
 item replace block -32 65 88 container.1 with zombie:ammo 16
 item replace block -32 65 88 container.2 with zombie:city_map 1
 item replace block -32 65 88 container.3 with minecraft:iron_ingot 4
@@ -3617,6 +3671,7 @@ item replace block -9 105 87 container.1 with zombie:city_map 1
 item replace block -9 105 87 container.2 with minecraft:iron_ingot 4
 setblock -15 65 81 minecraft:crafting_table
 setblock -9 65 81 minecraft:barrel
+setblock -8 65 88 minecraft:chest
 item replace block -8 65 88 container.1 with zombie:ammo 16
 item replace block -8 65 88 container.2 with zombie:city_map 1
 item replace block -8 65 88 container.3 with minecraft:iron_ingot 4
@@ -3680,6 +3735,7 @@ item replace block 15 101 87 container.1 with zombie:city_map 1
 item replace block 15 101 87 container.2 with minecraft:iron_ingot 4
 setblock 9 65 81 minecraft:crafting_table
 setblock 15 65 81 minecraft:barrel
+setblock 16 65 88 minecraft:chest
 item replace block 16 65 88 container.1 with zombie:ammo 16
 item replace block 16 65 88 container.2 with zombie:city_map 1
 item replace block 16 65 88 container.3 with minecraft:iron_ingot 4
@@ -3738,6 +3794,7 @@ item replace block 39 97 87 container.1 with zombie:city_map 1
 item replace block 39 97 87 container.2 with minecraft:iron_ingot 4
 setblock 33 65 81 minecraft:crafting_table
 setblock 39 65 81 minecraft:barrel
+setblock 40 65 88 minecraft:chest
 item replace block 40 65 88 container.1 with zombie:ammo 16
 item replace block 40 65 88 container.2 with zombie:city_map 1
 item replace block 40 65 88 container.3 with minecraft:iron_ingot 4
@@ -3811,6 +3868,7 @@ item replace block 63 109 87 container.1 with zombie:city_map 1
 item replace block 63 109 87 container.2 with minecraft:iron_ingot 4
 setblock 57 65 81 minecraft:crafting_table
 setblock 63 65 81 minecraft:barrel
+setblock 64 65 88 minecraft:chest
 item replace block 64 65 88 container.1 with zombie:ammo 16
 item replace block 64 65 88 container.2 with zombie:city_map 1
 item replace block 64 65 88 container.3 with minecraft:iron_ingot 4
@@ -3879,6 +3937,7 @@ item replace block 87 105 87 container.1 with zombie:city_map 1
 item replace block 87 105 87 container.2 with minecraft:iron_ingot 4
 setblock 81 65 81 minecraft:crafting_table
 setblock 87 65 81 minecraft:barrel
+setblock 88 65 88 minecraft:chest
 item replace block 88 65 88 container.1 with zombie:ammo 16
 item replace block 88 65 88 container.2 with zombie:city_map 1
 item replace block 88 65 88 container.3 with minecraft:iron_ingot 4
