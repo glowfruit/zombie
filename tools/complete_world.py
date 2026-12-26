@@ -374,11 +374,14 @@ def build_landmarks():
     end(bounds)
 
     # Port Garrison: the dock basin, container stacks and loading crane.
-    bounds = (-352, -7616, -96, -7384)
+    bounds = (-352, -7616, -112, -7384)
     begin("PORT GARRISON — harbor and container yard", bounds)
     lines.extend([
         "fill -280 59 -7600 -120 59 -7400 minecraft:gravel",
-        "fill -280 60 -7600 -120 62 -7400 minecraft:water",
+        "fill -280 60 -7600 -120 62 -7551 minecraft:water",
+        "fill -280 60 -7550 -120 62 -7501 minecraft:water",
+        "fill -280 60 -7500 -120 62 -7451 minecraft:water",
+        "fill -280 60 -7450 -120 62 -7400 minecraft:water",
         "fill -370 63 -7560 -280 63 -7548 minecraft:stone_bricks",
         "fill -370 64 -7560 -280 64 -7548 minecraft:spruce_planks",
         "fill -370 63 -7452 -280 63 -7440 minecraft:stone_bricks",
@@ -523,7 +526,7 @@ def build_landmarks():
     end(bounds)
 
     # West Metro: maintenance sidings and a derailed carriage.
-    bounds = (-7680, -4352, -7360, -4176)
+    bounds = (-7680, -4352, -7377, -4176)
     begin("WEST METRO — rail yard and derailed carriage", bounds)
     lines.extend([
         "fill -7660 63 -4300 -7380 63 -4300 minecraft:gravel",
