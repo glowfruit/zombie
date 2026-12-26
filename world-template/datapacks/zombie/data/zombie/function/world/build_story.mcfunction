@@ -123,3 +123,15 @@ item replace block 6075 65 150 container.1 with zombie:blank_syringe 2
 setblock 6042 65 142 minecraft:barrel
 item replace block 6042 65 142 container.0 with minecraft:paper 1
 forceload remove 6018 118 6082 182
+
+# ASHFALL evacuation beacon beside the airport terminal
+forceload add 4456 -5076 4484 -5044
+fill 4460 64 -5070 4480 64 -5050 minecraft:iron_block
+fill 4462 65 -5068 4478 69 -5052 minecraft:air
+setblock 4470 65 -5060 minecraft:beacon
+setblock 4467 65 -5060 minecraft:soul_campfire[lit=true]
+setblock 4473 65 -5060 minecraft:soul_campfire[lit=true]
+setblock 4470 66 -5060 minecraft:sea_lantern
+setblock 4464 65 -5064 minecraft:lodestone
+setblock 4476 65 -5056 minecraft:lodestone
+forceload remove 4456 -5076 4484 -5044
