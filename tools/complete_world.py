@@ -320,7 +320,7 @@ def build_landmarks():
     end(bounds)
 
     # Lakeside: a shore, fishing pier, storage hut and working light points.
-    bounds = (5584, 3408, 5760, 3552)
+    bounds = (5520, 3408, 5760, 3552)
     begin("LAKESIDE — lake and fishing pier", bounds)
     lines.extend([
         "fill 5650 59 3440 5750 59 3540 minecraft:gravel",
@@ -347,7 +347,7 @@ def build_landmarks():
     end(bounds)
 
     # Airport Metro: a proper runway, edge lights and a damaged service aircraft.
-    bounds = (4608, -5032, 4928, -4968)
+    bounds = (4608, -5056, 4928, -4968)
     begin("AIRPORT METRO — runway and aircraft wreck", bounds)
     lines.extend([
         "fill 4620 63 -5012 4900 63 -4988 minecraft:gray_concrete",
@@ -374,7 +374,7 @@ def build_landmarks():
     end(bounds)
 
     # Port Garrison: the dock basin, container stacks and loading crane.
-    bounds = (-352, -7616, -112, -7384)
+    bounds = (-384, -7600, -113, -7400)
     begin("PORT GARRISON — harbor and container yard", bounds)
     lines.extend([
         "fill -280 59 -7600 -120 59 -7400 minecraft:gravel",
@@ -575,7 +575,7 @@ def build_landmarks():
     end(bounds)
 
     # West Borough: a bus depot and a damaged public transport shelter.
-    bounds = (6144, -128, 6336, 128)
+    bounds = (6112, -64, 6320, 64)
     begin("WEST BOROUGH — bus depot", bounds)
     lines.extend([
         "fill 6128 63 -56 6320 63 56 minecraft:gray_concrete",
