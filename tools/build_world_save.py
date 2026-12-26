@@ -177,7 +177,7 @@ def main() -> None:
     mod_candidates = sorted((BUILD / "libs").glob("zero-hour-*.jar"))
     mod_candidates = [p for p in mod_candidates if not p.name.endswith("-sources.jar")]
     if not mod_candidates:
-        raise FileNotFoundError("Gradle did not produce build/libs/zero-hour-0.2.0.jar")
+        raise FileNotFoundError("Gradle did not produce a zero-hour-0.2.1.jar build")
     mod_jar = mod_candidates[0]
 
     eula = SERVER_DIR / "eula.txt"
