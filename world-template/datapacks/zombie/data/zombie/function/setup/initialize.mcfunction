@@ -7,3 +7,13 @@ scoreboard players set #capitol zh_quest 0
 scoreboard players set #hospital zh_quest 0
 scoreboard players set #spawn zh_clock 0
 scoreboard players set #bossclock zh_clock 0
+scoreboard players set #army_cd zh_clock 0
+scoreboard players set #factory_cd zh_clock 0
+scoreboard players set #lab_cd zh_clock 0
+scoreboard players set #capitol_cd zh_clock 0
+scoreboard players set #hospital_cd zh_clock 0
+scoreboard players set #army_hp zh_clock 0
+scoreboard players set #factory_hp zh_clock 0
+scoreboard players set #lab_hp zh_clock 0
+scoreboard players set #capitol_hp zh_clock 0
+scoreboard players set #hospital_hp zh_clock 0
