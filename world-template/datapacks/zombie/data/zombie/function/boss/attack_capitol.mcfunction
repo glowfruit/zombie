@@ -8,6 +8,6 @@ effect give @a[distance=..16,gamemode=survival] minecraft:weakness 4 0 true
 execute unless entity @e[tag=zh_boss_add,distance=..18,limit=1] run summon minecraft:zombie ~2 ~ ~2 {CustomName:'{"text":"광신 감염자","color":"red"}',Tags:["zh_boss_add"],PersistenceRequired:1b}
 
 execute if entity @s[tag=zh_phase_two] run particle minecraft:sonic_boom ~ ~1 ~ 1.1 0.25 1.1 0 2 force
-execute if entity @s[tag=zh_phase_two] run damage @a[distance=..17,gamemode=survival] 5 minecraft:magic by @s
+execute if entity @s[tag=zh_phase_two] as @a[distance=..17,gamemode=survival] at @s run damage @s 5 minecraft:magic by @e[tag=zh_boss_capitol,limit=1]
 execute if entity @s[tag=zh_phase_two] run effect give @a[distance=..17,gamemode=survival] minecraft:weakness 5 1 true
 execute if entity @s[tag=zh_phase_two] unless entity @e[tag=zh_capitol_zealot,distance=..20,limit=1] run summon minecraft:zombie ~-2 ~ ~2 {CustomName:'{"text":"광신 수호자","color":"red"}',Tags:["zh_boss_add","zh_capitol_zealot"],PersistenceRequired:1b}

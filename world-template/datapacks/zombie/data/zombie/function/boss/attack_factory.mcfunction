@@ -9,6 +9,6 @@ execute unless entity @e[tag=zh_boss_add,distance=..16,limit=1] run summon minec
 execute if score #factory_hp zh_clock matches ..40 run effect give @s minecraft:resistance 4 1 true
 
 execute if entity @s[tag=zh_phase_two] run particle minecraft:large_smoke ~ ~1 ~ 2.2 0.9 2.2 0.04 80 force
-execute if entity @s[tag=zh_phase_two] run damage @a[distance=..13,gamemode=survival] 4 minecraft:magic by @s
+execute if entity @s[tag=zh_phase_two] as @a[distance=..13,gamemode=survival] at @s run damage @s 4 minecraft:magic by @e[tag=zh_boss_factory,limit=1]
 execute if entity @s[tag=zh_phase_two] run effect give @a[distance=..13,gamemode=survival] minecraft:poison 6 1 true
 execute if entity @s[tag=zh_phase_two] unless entity @e[tag=zh_factory_spawn,distance=..18,limit=1] run summon minecraft:zombie ~3 ~ ~-2 {IsBaby:1b,Tags:["zh_boss_add","zh_factory_spawn"],PersistenceRequired:1b}
