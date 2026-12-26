@@ -61,7 +61,7 @@ jobs:
               assert len(pngs) >= 33, f"Expected all custom texture PNGs, found {len(pngs)}"
               for name in pngs:
                   raw = z.read(name)
-                  assert raw[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"Invalid PNG: {name}"
+                  assert raw[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10)), f"Invalid PNG: {name}"
                   width, height = struct.unpack(">II", raw[16:24])
                   assert (width, height) == (64, 64), f"Texture is not 64x64: {name} ({width}x{height})"
           with zipfile.ZipFile("build/distributions/ZeroHour_Data_Pack_26.4.1.zip") as z:
