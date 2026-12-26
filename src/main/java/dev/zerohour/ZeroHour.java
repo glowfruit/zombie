@@ -24,6 +24,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -76,7 +77,8 @@ public final class ZeroHour implements ModInitializer {
     public static final Item CURE = register("cure", new CureItem(properties("cure").stacksTo(1)));
     public static final Item ENGINEERING_TABLE = item("engineering_table", 64);
     public static final Item ENGINE = item("engine", 1);
-    public static final Item MOTORCYCLE = item("motorcycle", 1);
+    public static final Item MOTORCYCLE = register("motorcycle", new MotorcycleItem(properties("motorcycle").stacksTo(1)));
+    public static final Item FUEL_CAN = register("fuel_can", new FuelCanItem(properties("fuel_can").stacksTo(16)));
     public static final Item CITY_MAP = register("city_map", new RouteMapItem(properties("city_map").stacksTo(1)));
 
     private static final Map<UUID, Long> LAST_SHOT = new HashMap<>();
@@ -117,6 +119,16 @@ public final class ZeroHour implements ModInitializer {
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             ItemStack held = player.getItemInHand(hand);
+            if (!level.isClientSide() && held.is(FUEL_CAN)
+                    && entity instanceof Horse bike && bike.entityTags().contains("zh_motorcycle")) {
+                if (MotorcycleItem.addFuel(bike, 7200)) {
+                    held.shrink(1);
+                    player.sendSystemMessage(Component.literal("연료통을 주입했다. 오토바이 연료가 보충되었다."));
+                } else {
+                    player.sendSystemMessage(Component.literal("연료가 이미 가득 차 있다."));
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (!level.isClientSide() && held.is(BLANK_SYRINGE)
                     && entity instanceof Zombie zombie && zombie.isAlive()) {
                 held.shrink(1);
@@ -135,8 +147,17 @@ public final class ZeroHour implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             tickWeaponReloads(server);
             tickInfection(server);
+            tickMotorcycles(server);
         });
         LOGGER.info("ZERO HOUR 0.2.0 for Minecraft 26.4.1 loaded.");
+    }
+
+    private static void tickMotorcycles(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (player.getVehicle() instanceof Horse bike && bike.entityTags().contains("zh_motorcycle")) {
+                MotorcycleItem.tick(bike, player);
+            }
+        }
     }
 
     private static void reload(ServerPlayer player) {

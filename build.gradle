@@ -30,7 +30,7 @@ tasks.register("generateZeroHourAssets") {
             bandage:"Bandage", blank_syringe:"Empty Syringe", blood_syringe:"Infected Blood Sample",
             suppressant:"Infection Suppressant", mutant_flesh:"Mutant Tissue",
             stabilizer:"Expansion Agent", cure:"Final Antidote", engineering_table:"Engineering Workbench",
-            engine:"Motorcycle Engine", motorcycle:"Motorcycle", city_map:"City Route Map"
+            engine:"Motorcycle Engine", motorcycle:"Motorcycle", fuel_can:"Fuel Can", city_map:"City Route Map"
         ]
         def weapons = ["v9","k47","m60","m24","s14","h50","p12","d12","a12"] as Set
         // Shared 64x64 material atlas for the 3D firearm meshes. Each 16px tile is one material.
@@ -124,9 +124,48 @@ tasks.register("generateZeroHourAssets") {
                     elements:elements,
                     display:display
                 ]))
+            } else if (id == "motorcycle") {
+                def elements = []
+                def addBikeBox = { List from, List to, String material ->
+                    def tile = gunMaterialTiles[material]
+                    def uv = [tile[0] * 16, tile[1] * 16, (tile[0] + 1) * 16, (tile[1] + 1) * 16]
+                    def faces = [:]
+                    ["north","south","east","west","up","down"].each { face ->
+                        faces[face] = [uv:uv, texture:"#material"]
+                    }
+                    elements << [from:from, to:to, faces:faces]
+                }
+                // Compact side-profile motorcycle: wheels, frame, engine, fuel tank, seat and handlebars.
+                addBikeBox([0,1,5], [4,6,11], "black")
+                addBikeBox([12,1,5], [16,6,11], "black")
+                addBikeBox([1,2,4], [3,5,12], "steel")
+                addBikeBox([13,2,4], [15,5,12], "steel")
+                addBikeBox([3,5,7], [13,7,9], "steel")
+                addBikeBox([6,3,6], [10,7,10], "brass")
+                addBikeBox([5,7,5], [11,11,11], "red")
+                addBikeBox([6,10,6], [12,11,9], "black")
+                addBikeBox([2,8,7], [4,12,9], "steel")
+                addBikeBox([1,8,6], [3,10,10], "brass")
+                addBikeBox([12,6,7], [14,11,9], "steel")
+                addBikeBox([8,2,2], [14,3,4], "steel")
+                addBikeBox([5,5,4], [8,7,6], "dark")
+                def display = [
+                    thirdperson_righthand:[rotation:[0,-90,25], translation:[0,2,0], scale:[0.8,0.8,0.8]],
+                    thirdperson_lefthand:[rotation:[0,90,-25], translation:[0,2,0], scale:[0.8,0.8,0.8]],
+                    firstperson_righthand:[rotation:[0,-90,15], translation:[1.0,2.5,1.0], scale:[0.75,0.75,0.75]],
+                    firstperson_lefthand:[rotation:[0,90,-15], translation:[1.0,2.5,1.0], scale:[0.75,0.75,0.75]],
+                    gui:[rotation:[25,135,0], translation:[0,0,0], scale:[0.7,0.7,0.7]],
+                    ground:[translation:[0,2,0], scale:[0.6,0.6,0.6]],
+                    fixed:[rotation:[0,90,0], translation:[0,0,0], scale:[0.95,0.95,0.95]]
+                ]
+                modelFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                    textures:[layer0:"zombie:item/${id}", material:"zombie:item/gun_materials"],
+                    elements:elements,
+                    display:display
+                ]))
             } else {
                 modelFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
-                    parent: (["motorcycle","engine","engineering_table"].contains(id)) ? "minecraft:item/handheld" : "minecraft:item/generated",
+                    parent: (["motorcycle","engine","engineering_table","fuel_can"].contains(id)) ? "minecraft:item/handheld" : "minecraft:item/generated",
                     textures:[layer0:"zombie:item/${id}"]
                 ]))
             }
@@ -177,6 +216,7 @@ tasks.register("generateZeroHourAssets") {
                     case "engineering_table": g.setColor(steel); g.fillRect(12,17,40,25); g.setColor(dark); g.fillRect(16,42,5,10); g.fillRect(43,42,5,10); break
                     case "engine": g.setColor(steel); g.fillRect(14,19,36,30); g.setColor(dark); g.fillRect(21,14,22,8); g.setColor(brass); g.fillRect(25,26,14,13); break
                     case "motorcycle": g.setColor(dark); g.fillRect(10,35,44,5); g.fillRect(14,26,8,16); g.fillRect(43,26,8,16); g.setColor(steel); g.fillRect(21,24,22,10); g.setColor(red); g.fillRect(30,19,12,5); break
+                    case "fuel_can": g.setColor(brass); g.fillRect(18,14,28,40); g.setColor(steel); g.fillRect(21,10,22,8); g.setColor(red); g.fillRect(23,25,18,12); break
                     case "cure": g.setColor(new java.awt.Color(52,96,72)); g.fillRect(16,12,32,42); g.setColor(new java.awt.Color(192,198,176)); g.fillRect(22,8,20,8); g.setColor(new java.awt.Color(160,35,28)); g.fillRect(29,21,6,23); g.fillRect(21,29,22,6); break
                     case "city_map": g.setColor(new java.awt.Color(95,112,85)); g.fillRect(9,8,46,48); g.setColor(new java.awt.Color(55,67,52)); g.fillRect(13,12,12,9); g.fillRect(31,11,17,13); g.fillRect(16,32,16,17); g.setColor(new java.awt.Color(42,94,132)); g.fillRect(38,30,10,20); g.setColor(new java.awt.Color(191,172,125)); g.fillRect(27,8,3,48); g.fillRect(9,27,46,3); g.setColor(red); g.fillRect(34,20,5,5); break
                 }
@@ -196,7 +236,7 @@ tasks.register("generateZeroHourAssets") {
             blood_syringe:"감염체 혈액 주사기", suppressant:"감염 억제제",
             mutant_flesh:"변이 좀비 살점", stabilizer:"확장제", cure:"최종 치료제",
             engineering_table:"공학 제작대", engine:"오토바이 엔진",
-            motorcycle:"오토바이", city_map:"도시 지도"
+            motorcycle:"오토바이", fuel_can:"연료통", city_map:"도시 지도"
         ]
         File lang = new File(root, "assets/zombie/lang/ko_kr.json")
         lang.parentFile.mkdirs()

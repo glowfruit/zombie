@@ -32,7 +32,7 @@ setblock 6485 65 -2539 minecraft:crafting_table
 setblock 6491 65 -2539 minecraft:barrel
 item replace block 6492 65 -2532 container.1 with zombie:engine 1
 item replace block 6492 65 -2532 container.2 with zombie:iron_shard 5
-item replace block 6492 65 -2532 container.3 with zombie:ammo 6
+item replace block 6492 65 -2532 container.3 with zombie:fuel_can 1
 setblock 6511 65 -2543 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6511 66 -2543 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6512 65 -2543 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -60,7 +60,7 @@ setblock 6509 65 -2539 minecraft:crafting_table
 setblock 6515 65 -2539 minecraft:barrel
 item replace block 6516 65 -2532 container.1 with zombie:engine 1
 item replace block 6516 65 -2532 container.2 with zombie:iron_shard 5
-item replace block 6516 65 -2532 container.3 with zombie:ammo 6
+item replace block 6516 65 -2532 container.3 with zombie:fuel_can 1
 setblock 6535 65 -2543 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6535 66 -2543 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6536 65 -2543 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -103,7 +103,7 @@ setblock 6533 65 -2539 minecraft:crafting_table
 setblock 6539 65 -2539 minecraft:barrel
 item replace block 6540 65 -2532 container.1 with zombie:engine 1
 item replace block 6540 65 -2532 container.2 with zombie:iron_shard 5
-item replace block 6540 65 -2532 container.3 with zombie:ammo 6
+item replace block 6540 65 -2532 container.3 with zombie:fuel_can 1
 setblock 6463 65 -2519 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6463 66 -2519 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6464 65 -2519 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -136,7 +136,7 @@ setblock 6461 65 -2515 minecraft:crafting_table
 setblock 6467 65 -2515 minecraft:barrel
 item replace block 6468 65 -2508 container.1 with zombie:engine 1
 item replace block 6468 65 -2508 container.2 with zombie:iron_shard 5
-item replace block 6468 65 -2508 container.3 with zombie:ammo 6
+item replace block 6468 65 -2508 container.3 with zombie:fuel_can 1
 setblock 6535 65 -2519 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6535 66 -2519 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6536 65 -2519 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -174,7 +174,7 @@ setblock 6533 65 -2515 minecraft:crafting_table
 setblock 6539 65 -2515 minecraft:barrel
 item replace block 6540 65 -2508 container.1 with zombie:engine 1
 item replace block 6540 65 -2508 container.2 with zombie:iron_shard 5
-item replace block 6540 65 -2508 container.3 with zombie:ammo 6
+item replace block 6540 65 -2508 container.3 with zombie:fuel_can 1
 setblock 6463 65 -2495 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6463 66 -2495 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6464 65 -2495 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -202,7 +202,7 @@ setblock 6461 65 -2491 minecraft:crafting_table
 setblock 6467 65 -2491 minecraft:barrel
 item replace block 6468 65 -2484 container.1 with zombie:engine 1
 item replace block 6468 65 -2484 container.2 with zombie:iron_shard 5
-item replace block 6468 65 -2484 container.3 with zombie:ammo 6
+item replace block 6468 65 -2484 container.3 with zombie:fuel_can 1
 setblock 6535 65 -2495 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6535 66 -2495 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6536 65 -2495 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -235,7 +235,7 @@ setblock 6533 65 -2491 minecraft:crafting_table
 setblock 6539 65 -2491 minecraft:barrel
 item replace block 6540 65 -2484 container.1 with zombie:engine 1
 item replace block 6540 65 -2484 container.2 with zombie:iron_shard 5
-item replace block 6540 65 -2484 container.3 with zombie:ammo 6
+item replace block 6540 65 -2484 container.3 with zombie:fuel_can 1
 setblock 6463 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6463 66 -2471 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6464 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -278,7 +278,7 @@ setblock 6461 65 -2467 minecraft:crafting_table
 setblock 6467 65 -2467 minecraft:barrel
 item replace block 6468 65 -2460 container.1 with zombie:engine 1
 item replace block 6468 65 -2460 container.2 with zombie:iron_shard 5
-item replace block 6468 65 -2460 container.3 with zombie:ammo 6
+item replace block 6468 65 -2460 container.3 with zombie:fuel_can 1
 setblock 6487 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6487 66 -2471 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6488 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -316,7 +316,7 @@ setblock 6485 65 -2467 minecraft:crafting_table
 setblock 6491 65 -2467 minecraft:barrel
 item replace block 6492 65 -2460 container.1 with zombie:engine 1
 item replace block 6492 65 -2460 container.2 with zombie:iron_shard 5
-item replace block 6492 65 -2460 container.3 with zombie:ammo 6
+item replace block 6492 65 -2460 container.3 with zombie:fuel_can 1
 setblock 6511 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6511 66 -2471 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6512 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -349,7 +349,7 @@ setblock 6509 65 -2467 minecraft:crafting_table
 setblock 6515 65 -2467 minecraft:barrel
 item replace block 6516 65 -2460 container.1 with zombie:engine 1
 item replace block 6516 65 -2460 container.2 with zombie:iron_shard 5
-item replace block 6516 65 -2460 container.3 with zombie:ammo 6
+item replace block 6516 65 -2460 container.3 with zombie:fuel_can 1
 setblock 6535 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]
 setblock 6535 66 -2471 minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]
 setblock 6536 65 -2471 minecraft:oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]
@@ -377,5 +377,5 @@ setblock 6533 65 -2467 minecraft:crafting_table
 setblock 6539 65 -2467 minecraft:barrel
 item replace block 6540 65 -2460 container.1 with zombie:engine 1
 item replace block 6540 65 -2460 container.2 with zombie:iron_shard 5
-item replace block 6540 65 -2460 container.3 with zombie:ammo 6
+item replace block 6540 65 -2460 container.3 with zombie:fuel_can 1
 forceload remove 6404 -2596 6596 -2404
