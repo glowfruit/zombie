@@ -16,9 +16,9 @@
 - Map item with route coordinates and a 3×3 map recipe.
 - Datapack-driven zombie encounter templates for ten named types, with distinct vanilla entity bases for some variants.
 - Five story bosses: Iron Company Commander, Cultivation Mother, Specimen 00, Agitator and Surgery Supervisor. Each arena activates its boss on entry, shows an arena-local boss bar tied to current HP, and uses a distinct cooldown-based attack pattern. Low-health phases intensify attacks; periodic reinforcements are locally capped. Victory removes arena adds, opens the sealed reward room and grants boss-specific loot.
-- A real generated Minecraft world save is created in CI with a level.dat, region chunks and datapack already in the correct world/datapacks folder.
+- The Windows full-build script creates a real Minecraft world save with level.dat, non-empty Overworld region chunks and the datapack in the correct world/datapacks folder. The GitHub Actions artifact is intentionally base-only and does not contain the world save.
 - Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large) and all 396 generated building shells. Every building now receives role-based room furniture, a searchable supply barrel, a roof safety edge, rooftop service equipment and an antenna; each hub also receives lit corners, pedestrian crossings, planters and benches. Regional landmarks add a Riverbend flood channel and bridge, Lakeside fishing pier, Airport Metro runway and aircraft wreck, Port Garrison harbor, Quarrytown pit, Redfield farm, Pinecrest forest, industrial spill, Dry Creek camp, West Metro rail yard, Central Metro evacuation square and East Metro quarantine gate.
-- Build-time 64×64 item icons and zombie/husk/drowned/villager-zombie family texture overrides.
+- Build-time 64×64 textures for all registered ZERO HOUR item icons and zombie/husk/drowned/villager-zombie family overrides. The current mod registers no standalone custom blocks, and vanilla block/item textures are not globally replaced.
 
 ## Zombie combat and behaviour pass
 
@@ -55,5 +55,5 @@
 
 ## CI verification notes
 - Java/Gradle compilation must succeed before a fresh install bundle is published.
-- The world-save pipeline is a separate step after compilation. It builds the level.dat/region save and validates the ZIP layout; an early mod-and-packs artifact may exist before the world-save step completes.
+- GitHub Actions compiles and verifies the mod, resource pack, datapack and base installation bundle. It does not create the large world save. Run tools/build_world_windows.bat on Windows to create and verify the world, then combine it with the base bundle as ZeroHour_26.4.1_Complete_Pack.zip.
 - In-game behavior has not been play-tested by the project owner yet. The build checks are compile/archive/structure checks, not a substitute for the final in-game test.
