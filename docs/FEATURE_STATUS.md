@@ -17,7 +17,7 @@
 - Datapack-driven zombie encounter templates for ten named types, with distinct vanilla entity bases for some variants.
 - Five story bosses: Iron Company Commander, Cultivation Mother, Specimen 00, Agitator and Surgery Supervisor. Each arena activates its boss on entry, shows an arena-local boss bar tied to current HP, and uses a distinct cooldown-based attack pattern. Low-health phases intensify attacks; periodic reinforcements are locally capped. Victory removes arena adds, opens the sealed reward room and grants boss-specific loot.
 - A real generated Minecraft world save is created in CI with a level.dat, region chunks and datapack already in the correct world/datapacks folder.
-- Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large), 396 generated building shells, 15 role-specific key interiors, and doors/ladders/lighting/furniture/supplies for the remaining buildings; asphalt links, rivers, a broken iron bridge, a rocky ridge and abandoned vehicle props.
+- Fifteen settlement/metro hubs (2 villages, 6 small, 4 medium, 3 large) and all 396 generated building shells. Every building now receives role-based room furniture, a searchable supply barrel, a roof safety edge, rooftop service equipment and an antenna; each hub also receives lit corners, pedestrian crossings, planters and benches. Regional landmarks add a Riverbend flood channel and bridge, Lakeside fishing pier, Airport Metro runway and aircraft wreck, Port Garrison harbor, Quarrytown pit, Redfield farm, Pinecrest forest, industrial spill, Dry Creek camp, West Metro rail yard, Central Metro evacuation square and East Metro quarantine gate.
 - Build-time 64×64 item icons and zombie/husk/drowned/villager-zombie family texture overrides.
 
 ## Zombie combat and behaviour pass
@@ -39,7 +39,7 @@
 - Weapon classes currently use different vanilla sound events/pitches. Custom-recorded firearm sound assets and layered indoor/outdoor sound attenuation are not complete.
 - Ten infected types remain based on vanilla zombie-family entities. Named variants now have client-side pose and body-part scale offsets plus lazily attached 3D details (spiked shoulders, acid tendrils, a bloater belly, climbing/crawling claws, a howler throat sac and an ambusher dorsal ridge) (runner lean, brute shoulders, acid aiming, bloater slump, climber reach, crawler prone, howler call, ambusher hunch) in addition to their server-side special behaviours. Common and elite infected share a population tag; nearby horde waves count tagged entities before spawning and cap the local group at 18. Howlers call one local reinforcement at a time. Original per-variant mesh geometry and final balance tuning remain incomplete.
 - Boss bodies still use the vanilla zombie/husk/drowned humanoid rig, but now receive boss-specific 3D geometry, custom poses, second-phase stance and brief hit reactions. Fully independent skeletal rigs and cinematic cutscenes are not included.
-- Generated buildings have exterior shells, repeated floor plates, glass windows and loot containers. They are not fully furnished interiors and every chest is not yet matched to a detailed shop/room-specific loot table.
+- The 396 generated buildings now have accessible interiors with role-based furnishing, supplies and rooftop equipment. Their layouts are procedural variants rather than individually hand-sculpted room plans; the 15 key buildings still carry the most specialized layouts.
 - The map is a 15-hub playable region, not a pre-generated 30,000,000 × 30,000,000 city map. The boundary is set to the requested size; unvisited terrain remains vanilla-generated.
 - Motorcycle: the motorcycle item spawns a rideable horse-based mount hidden under a custom item-display stand-in, with fuel consumption, refuelling canisters, speed reduction when empty, parking/reboarding and a generated low-poly motorcycle model. It is a single-seat prototype, not a bespoke vehicle physics entity.
 - Story progression: five one-time facility investigation records, boss-clear flags and boss-specific treatment ingredients lead to crafting and using the final cure. Once all five bosses are defeated and the cure is used, reaching the Airport Metro beacon triggers the one-time 'THE LAST FLIGHT' extraction ending.
@@ -48,7 +48,8 @@
 
 
 ## Current world and building pass
-- Fifteen connected settlement/metro hubs contain 396 shell buildings. Every shell receives an accessible two-block entrance, internal ladder shaft, ceiling lighting, furnishing clusters and role-based supply containers; fifteen key buildings also have specialized interiors.
+- Fifteen connected settlement/metro hubs contain 396 shell buildings. Every shell receives an accessible two-block entrance, internal ladder shaft, ceiling lighting, multiple role-based furniture clusters, a searchable supply barrel, roof safety railing, rooftop service equipment and an antenna. The city centres receive street lamps, crosswalks, planters and benches.
+- Eleven regional landmarks add a river and damaged bridge, fishing lake and pier, runway and aircraft wreck, port basin and container yard, quarry pit, irrigated farm, evergreen forest, chemical spill site, dry creek camp, rail yard, evacuation square and quarantine gate.
 - The world-save build is split into four road commands and eighteen interior batches, each flushed to disk during generation, to avoid the previous long-running RCON road command timeout.
 
 

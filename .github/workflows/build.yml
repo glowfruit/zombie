@@ -30,7 +30,7 @@ jobs:
         with:
           gradle-version: '9.9.4'
       - name: Compile Fabric mod and resource/data packs
-        run: gradle --no-daemon clean build
+        run: python3 tools/complete_world.py && gradle --no-daemon clean build
       - name: Upload installable mod and packs early
         uses: actions/upload-artifact@v7
         with:

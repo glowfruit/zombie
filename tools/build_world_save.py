@@ -152,6 +152,7 @@ def run_server_batch(launch_jar: Path, batch_name: str, commands: list[tuple[str
 
 
 def main() -> None:
+    subprocess.run([sys.executable, str(ROOT / "tools" / "complete_world.py")], check=True)
     DIST.mkdir(parents=True, exist_ok=True)
     SERVER_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -257,6 +258,7 @@ def main() -> None:
     final_functions = [
         ("terrain", "function zombie:world/terrain"),
         ("story facilities and extraction beacon", "function zombie:world/build_story"),
+        ("regional landmarks and roadside points of interest", "function zombie:world/landmarks"),
         ("key interiors 1/3", "function zombie:world/interiors_01"),
         ("key interiors 2/3", "function zombie:world/interiors_02"),
         ("key interiors 3/3", "function zombie:world/interiors_03"),
