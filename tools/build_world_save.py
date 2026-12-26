@@ -73,7 +73,7 @@ def rcon_connect():
     for _ in range(60):
         try:
             sock = socket.create_connection(("127.0.0.1", RCON_PORT), timeout=5)
-            sock.settimeout(900)
+            sock.settimeout(1800)
             send_packet(sock, 71, 3, RCON_PASSWORD)
             response_id, _, message = receive_packet(sock)
             if response_id == -1:
@@ -256,9 +256,12 @@ def main() -> None:
                 # This limits one command chain's transient memory and flushes chunks
                 # between roads, terrain and the five story facilities.
                 for label, command, request_id in (
-                    ("roads", "function zombie:world/roads", 100),
-                    ("terrain", "function zombie:world/terrain", 101),
-                    ("story facilities", "function zombie:world/build_story", 102),
+                    ("roads 1/4", "function zombie:world/roads_01", 100),
+                    ("roads 2/4", "function zombie:world/roads_02", 101),
+                    ("roads 3/4", "function zombie:world/roads_03", 102),
+                    ("roads 4/4", "function zombie:world/roads_04", 103),
+                    ("terrain", "function zombie:world/terrain", 104),
+                    ("story facilities", "function zombie:world/build_story", 105),
                 ):
                     result = rcon_command(sock, command, request_id)
                     if any(marker in result for marker in ("Unknown function", "Failed", "Unknown or incomplete command", "Incorrect argument")):
