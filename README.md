@@ -41,6 +41,6 @@ The world border is 30,000,000 × 30,000,000. Fifteen named city/village hubs (2
 - Right click: aim (red-dot reticle on regular firearms, 4× scope on sniper rifles).
 - Firearms now use low-poly 3D item meshes, per-class muzzle sounds, view recoil/recovery, muzzle flash, casing particles and 8-pellet shotgun spread.
 - Right click city map: open the city-route screen. Press Esc to close.
-- Use the motorcycle item to spawn/board the rideable bike. Use a fuel can while near it to refill; the single-seat vehicle slows when empty.
+- Use the motorcycle item to spawn/board the bike. Reuse the item to dismount or reboard a nearby parked bike. Fuel is consumed while moving; a fuel can refills it. Press H for the horn and L for headlights. A fuel gauge appears while riding.
 
 See `docs/FEATURE_STATUS.md` for the precise implemented/prototype status. The motorcycle is a horse-based rideable prototype with a custom visual, not a custom physics vehicle. Zombie-system changes are checked by the Java 25 / Fabric 26.4.1 CI build before a new install bundle is published.

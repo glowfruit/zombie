@@ -5,6 +5,7 @@ import dev.zerohour.GunFirePayload;
 import dev.zerohour.GunItem;
 import dev.zerohour.GunReloadPayload;
 import dev.zerohour.GunStatePayload;
+import dev.zerohour.MotorcycleActionPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -12,11 +13,19 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.resources.Identifier;
 
 public final class ZeroHourClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath("zombie", "weapons"));
+    private static final KeyMapping.Category VEHICLE_CATEGORY =
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("zombie", "vehicles"));
+    private static final KeyMapping HORN_KEY =
+            new KeyMapping("key.zombie.vehicle_horn", InputConstants.KEY_H, VEHICLE_CATEGORY);
+    private static final KeyMapping LIGHTS_KEY =
+            new KeyMapping("key.zombie.vehicle_lights", InputConstants.KEY_L, VEHICLE_CATEGORY);
+
     private static final KeyMapping RELOAD_KEY =
             new KeyMapping("key.zombie.reload", InputConstants.KEY_R, CATEGORY);
 
@@ -36,6 +45,8 @@ public final class ZeroHourClient implements ClientModInitializer {
     public void onInitializeClient() {
         AimingHud.register();
         KeyMappingHelper.registerKeyMapping(RELOAD_KEY);
+        KeyMappingHelper.registerKeyMapping(HORN_KEY);
+        KeyMappingHelper.registerKeyMapping(LIGHTS_KEY);
         ClientPlayNetworking.registerGlobalReceiver(
                 GunStatePayload.TYPE,
                 (payload, context) -> receiveGunState(payload)
@@ -66,6 +77,19 @@ public final class ZeroHourClient implements ClientModInitializer {
                 float recovery = Math.max(-0.045F, Math.min(0.045F, recoilYawRecovery));
                 client.player.setYRot(client.player.getYRot() + recovery);
                 recoilYawRecovery -= recovery;
+            }
+
+            if (client.player.getVehicle() instanceof Horse bike
+                    && bike.entityTags().contains("zh_motorcycle")) {
+                if (HORN_KEY.consumeClick()) {
+                    ClientPlayNetworking.send(new MotorcycleActionPayload(1));
+                }
+                if (LIGHTS_KEY.consumeClick()) {
+                    ClientPlayNetworking.send(new MotorcycleActionPayload(2));
+                }
+            } else {
+                HORN_KEY.consumeClick();
+                LIGHTS_KEY.consumeClick();
             }
 
             if (RELOAD_KEY.consumeClick()) {

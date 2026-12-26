@@ -16,3 +16,8 @@ bossbar set zombie:factory value 80
 bossbar set zombie:factory color red
 bossbar set zombie:factory style progress
 playsound minecraft:entity.warden.roar master @a 2550 66 6050 1 0.7
+
+title @a[x=2550,y=66,z=6050,distance=..48] times 10 70 20
+title @a[x=2550,y=66,z=6050,distance=..48] title {"text":"BOSS ALERT","color":"dark_purple","bold":true}
+title @a[x=2550,y=66,z=6050,distance=..48] subtitle {"text":"공장 배양 모체","color":"white"}
+playsound minecraft:entity.warden.roar hostile @a[x=2550,y=66,z=6050,distance=..48] 2550 66 6050 1.35 0.65

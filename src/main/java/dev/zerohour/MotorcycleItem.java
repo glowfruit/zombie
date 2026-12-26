@@ -1,6 +1,8 @@
 package dev.zerohour;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -103,11 +105,16 @@ public final class MotorcycleItem extends Item {
         long now = bike.level().getGameTime();
         long last = readTag(bike, "zh_fuel_tick_", now);
         int fuel = (int) readTag(bike, "zh_fuel_", START_FUEL);
-        if (now - last >= 20L) {
+        double motionX = bike.getDeltaMovement().x;
+        double motionZ = bike.getDeltaMovement().z;
+        boolean moving = motionX * motionX + motionZ * motionZ > 0.0004D;
+        if (moving && now - last >= 20L) {
             long elapsedSeconds = (now - last) / 20L;
             fuel = Math.max(0, fuel - (int) elapsedSeconds);
             setTag(bike, "zh_fuel_", fuel);
-            setTag(bike, "zh_fuel_tick_", last + elapsedSeconds * 20L);
+            setTag(bike, "zh_fuel_tick_", now);
+        } else if (!moving && now != last) {
+            setTag(bike, "zh_fuel_tick_", now);
         }
 
         setSpeed(bike, fuel > 0 ? RIDE_SPEED : EMPTY_SPEED);
@@ -119,6 +126,16 @@ public final class MotorcycleItem extends Item {
         }
 
         if (bike.level() instanceof ServerLevel level) {
+            if (bike.entityTags().contains("zh_motorcycle_lights") && now % 4L == 0L) {
+                net.minecraft.world.phys.Vec3 direction = bike.getLookAngle();
+                for (int distance = 2; distance <= 12; distance += 2) {
+                    double x = bike.getX() + direction.x * distance;
+                    double y = bike.getY() + 0.55D + direction.y * distance;
+                    double z = bike.getZ() + direction.z * distance;
+                    level.sendParticles(ParticleTypes.END_ROD, x, y, z,
+                            1, 0.015D, 0.015D, 0.015D, 0.0D);
+                }
+            }
             String tag = visualTag(bike);
             ArmorStand visual = level.getEntitiesOfClass(ArmorStand.class, bike.getBoundingBox().inflate(4.0D),
                     entity -> entity.entityTags().contains(tag)).stream().findFirst().orElse(null);
@@ -126,6 +143,35 @@ public final class MotorcycleItem extends Item {
                 visual.setPos(bike.getX(), bike.getY() - 0.65D, bike.getZ());
                 visual.setYRot(bike.getYRot());
                 visual.setYHeadRot(bike.getYRot());
+            }
+        }
+    }
+
+    public static int fuelLevel(Horse bike) {
+        return (int) readTag(bike, "zh_fuel_", START_FUEL);
+    }
+
+    public static int maximumFuel() {
+        return MAX_FUEL;
+    }
+
+    public static void handleAction(ServerPlayer player, int action) {
+        if (!(player.getVehicle() instanceof Horse bike)
+                || !bike.entityTags().contains("zh_motorcycle")) {
+            player.sendSystemMessage(Component.literal("오토바이에 탑승한 상태에서만 사용할 수 있다."), true);
+            return;
+        }
+        if (action == 1) {
+            player.level().playSound(null, bike.blockPosition(), SoundEvents.RAVAGER_ROAR,
+                    SoundSource.NEUTRAL, 0.72F, 1.25F);
+            player.sendSystemMessage(Component.literal("경적을 울렸다."), true);
+        } else if (action == 2) {
+            if (bike.entityTags().contains("zh_motorcycle_lights")) {
+                bike.removeTag("zh_motorcycle_lights");
+                player.sendSystemMessage(Component.literal("전조등을 껐다."), true);
+            } else {
+                bike.addTag("zh_motorcycle_lights");
+                player.sendSystemMessage(Component.literal("전조등을 켰다."), true);
             }
         }
     }

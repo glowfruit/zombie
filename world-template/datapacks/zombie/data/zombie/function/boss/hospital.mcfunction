@@ -16,3 +16,8 @@ bossbar set zombie:hospital value 52
 bossbar set zombie:hospital color red
 bossbar set zombie:hospital style progress
 playsound minecraft:entity.warden.roar master @a 6050 66 150 1 0.7
+
+title @a[x=6050,y=66,z=150,distance=..48] times 10 70 20
+title @a[x=6050,y=66,z=150,distance=..48] title {"text":"BOSS ALERT","color":"red","bold":true}
+title @a[x=6050,y=66,z=150,distance=..48] subtitle {"text":"병원 수술 감독관","color":"white"}
+playsound minecraft:entity.ravager.roar hostile @a[x=6050,y=66,z=150,distance=..48] 6050 66 150 1.35 0.65

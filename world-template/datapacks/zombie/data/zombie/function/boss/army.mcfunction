@@ -19,3 +19,8 @@ bossbar set zombie:army value 60
 bossbar set zombie:army color red
 bossbar set zombie:army style progress
 playsound minecraft:entity.warden.roar master @a -4450 66 -2450 1 0.7
+
+title @a[x=-4450,y=66,z=-2450,distance=..48] times 10 70 20
+title @a[x=-4450,y=66,z=-2450,distance=..48] title {"text":"BOSS ALERT","color":"dark_red","bold":true}
+title @a[x=-4450,y=66,z=-2450,distance=..48] subtitle {"text":"군사기지 지휘관","color":"white"}
+playsound minecraft:entity.warden.roar hostile @a[x=-4450,y=66,z=-2450,distance=..48] -4450 66 -2450 1.35 0.65

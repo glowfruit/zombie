@@ -243,6 +243,9 @@ tasks.register("generateZeroHourAssets") {
         def koreanTranslations = koreanLabels.collectEntries { k,v -> ["item.zombie.${k}":v] }
         koreanTranslations["key.zombie.reload"] = "재장전"
         koreanTranslations["key.category.zombie.weapons"] = "무기"
+        koreanTranslations["key.zombie.vehicle_horn"] = "오토바이 경적"
+        koreanTranslations["key.zombie.vehicle_lights"] = "오토바이 전조등"
+        koreanTranslations["key.category.zombie.vehicles"] = "차량"
         lang.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(koreanTranslations))
         // Original 64x64 pixel-art infected body skins for the zombie family.
         def palettes = [
@@ -292,6 +295,9 @@ tasks.register("generateZeroHourAssets") {
         def englishTranslations = labels.collectEntries { k,v -> ["item.zombie.${k}":v] }
         englishTranslations["key.zombie.reload"] = "Reload"
         englishTranslations["key.category.zombie.weapons"] = "Weapons"
+        englishTranslations["key.zombie.vehicle_horn"] = "Motorcycle horn"
+        englishTranslations["key.zombie.vehicle_lights"] = "Motorcycle headlights"
+        englishTranslations["key.category.zombie.vehicles"] = "Vehicles"
         english.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(englishTranslations))
     }
 }

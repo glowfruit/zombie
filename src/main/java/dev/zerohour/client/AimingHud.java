@@ -1,10 +1,12 @@
 package dev.zerohour.client;
 
 import dev.zerohour.GunItem;
+import dev.zerohour.MotorcycleItem;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.animal.equine.Horse;
 
 /** Weapon optic, ammunition counter and reload feedback. */
 public final class AimingHud {
@@ -25,6 +27,20 @@ public final class AimingHud {
         int height = mc.getWindow().getGuiScaledHeight();
         int cx = width / 2;
         int cy = height / 2;
+
+        if (mc.player.getVehicle() instanceof Horse bike
+                && bike.entityTags().contains("zh_motorcycle")) {
+            int fuel = MotorcycleItem.fuelLevel(bike);
+            int percent = Math.max(0, Math.min(100,
+                    Math.round(100.0F * fuel / MotorcycleItem.maximumFuel())));
+            String dashboard = "오토바이   연료 " + percent + "%   H 경적   L 전조등";
+            graphics.text(mc.font, dashboard,
+                    cx - mc.font.width(dashboard) / 2, height - 42, 0xFFFFD28A);
+            graphics.fill(cx - 62, height - 30, cx + 62, height - 26, 0xCC17191A);
+            graphics.fill(cx - 61, height - 29,
+                    cx - 61 + Math.round(122 * percent / 100.0F), height - 27,
+                    percent > 20 ? 0xFFE0A45B : 0xFFFF4B40);
+        }
 
         if (mc.player.getMainHandItem().getItem() instanceof GunItem heldGun) {
             int remaining = ZeroHourClient.reloadTicksRemaining(mc);

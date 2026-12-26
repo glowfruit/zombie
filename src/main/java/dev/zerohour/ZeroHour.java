@@ -116,9 +116,12 @@ public final class ZeroHour implements ModInitializer {
         ZombieSystem.register();
         PayloadTypeRegistry.serverboundPlay().register(GunFirePayload.TYPE, GunFirePayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(GunReloadPayload.TYPE, GunReloadPayload.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(MotorcycleActionPayload.TYPE, MotorcycleActionPayload.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(GunStatePayload.TYPE, GunStatePayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(GunFirePayload.TYPE, (payload, context) -> fire(context.player()));
         ServerPlayNetworking.registerGlobalReceiver(GunReloadPayload.TYPE, (payload, context) -> reload(context.player()));
+        ServerPlayNetworking.registerGlobalReceiver(MotorcycleActionPayload.TYPE,
+                (payload, context) -> MotorcycleItem.handleAction(context.player(), payload.action()));
 
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             ItemStack held = player.getItemInHand(hand);

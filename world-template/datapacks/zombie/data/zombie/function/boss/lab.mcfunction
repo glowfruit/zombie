@@ -15,3 +15,8 @@ bossbar set zombie:lab value 52
 bossbar set zombie:lab color purple
 bossbar set zombie:lab style progress
 playsound minecraft:entity.warden.roar master @a -450 66 -7450 1 0.7
+
+title @a[x=-450,y=66,z=-7450,distance=..48] times 10 70 20
+title @a[x=-450,y=66,z=-7450,distance=..48] title {"text":"BOSS ALERT","color":"light_purple","bold":true}
+title @a[x=-450,y=66,z=-7450,distance=..48] subtitle {"text":"연구소 실험체 00","color":"white"}
+playsound minecraft:entity.enderman.scream hostile @a[x=-450,y=66,z=-7450,distance=..48] -450 66 -7450 1.35 0.65
